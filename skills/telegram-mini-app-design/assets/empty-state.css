@@ -1,0 +1,41 @@
+/* The parent reserves the header and dock. Only the free middle row goes here. */
+.tma-empty-area {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 16px;
+  container: tma-empty / size;
+}
+.tma-empty-group {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: min(100%, 22rem);
+  margin: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.tma-empty-group > * { margin: 0; max-inline-size: 100% }
+.tma-empty-sticker {
+  display: block;
+  inline-size: 144px;
+  inline-size: clamp(112px, 23cqh, 176px);
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-block-end: 20px;
+  pointer-events: none;
+}
+.tma-empty-group > p { margin-block-start: 10px; max-inline-size: min(100%, 17rem) }
+.tma-empty-group > button { margin-block-start: 22px; min-block-size: 44px }
+@container tma-empty (height < 470px) {
+  .tma-empty-sticker { inline-size: clamp(88px, 30cqh, 120px); margin-block-end: 14px }
+  .tma-empty-group > button { margin-block-start: 16px }
+}
+@container tma-empty (height < 320px) {
+  .tma-empty-sticker { inline-size: 72px; margin-block-end: 10px }
+}

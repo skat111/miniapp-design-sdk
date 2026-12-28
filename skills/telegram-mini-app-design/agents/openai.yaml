@@ -1,0 +1,4 @@
+interface:
+  display_name: "Telegram Mini App Design"
+  short_description: "Design Telegram Mini Apps with Liquid Glass and Heroicons"
+  default_prompt: "Use $telegram-mini-app-design to design a Telegram Mini App with glass controls, Heroicons and floating bottom navigation."

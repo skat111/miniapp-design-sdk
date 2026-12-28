@@ -1,0 +1,43 @@
+# Telegram Mini App Design
+
+A Codex skill for designing, building and reviewing Telegram Mini Apps. It covers white and dark themes, Liquid Glass controls, floating navigation, Cyrillic typography, gestures, safe areas, rendering performance and visual regression checks.
+
+[Русский](../README.md) · [Skill instructions](../skills/telegram-mini-app-design/SKILL.md) · [Download the skill](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/telegram-mini-app-design.zip)
+
+<img src="booking.png" width="700" alt="A tennis court booking example in light and dark modes">
+
+## Install
+
+Send this message to Codex.
+
+```text
+$skill-installer install https://github.com/skat111/miniapp-design-sdk/tree/main/skills/telegram-mini-app-design
+```
+
+Alternatively, extract the release ZIP into `$CODEX_HOME/skills` or the default `~/.codex/skills`. The resulting path should end in `skills/telegram-mini-app-design/SKILL.md`.
+
+In a new conversation, try this request.
+
+```text
+$telegram-mini-app-design Build an offline prototype for booking a tennis court.
+Keep the selected time and total together. When the date changes, reset the
+time and disable confirmation until the user picks a new slot.
+Check both themes at phone size and review the rendered screens.
+```
+
+## Try the example
+
+Open [the local HTML example](../examples/booking/index.html) from a checkout. It runs without a build or account. It uses synthetic data and never sends a reservation.
+
+To run the optional browser checks, use a Python 3.10+ virtual environment from the repository root.
+
+```sh
+python -m pip install playwright pillow
+python -m playwright install chromium
+python skills/telegram-mini-app-design/scripts/selftest.py
+python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
+```
+
+Open `work/review/index.html` to compare screenshots, flag small targets and inspect the results of each action. Review translucent surfaces visually. Test host gestures, keyboards and haptics in a real Telegram client.
+
+[Audit guide](../skills/telegram-mini-app-design/references/audit.md) · [Product patterns](../skills/telegram-mini-app-design/references/products.md) · [Third-party notices](../README.md#источники-и-лицензии-компонентов)

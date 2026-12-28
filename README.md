@@ -1,0 +1,77 @@
+# Telegram Mini App Design
+
+Скилл для Codex, который помогает спроектировать Telegram Mini App, собрать интерфейс и проверить, удобно ли им пользоваться на телефоне. Работает с новыми проектами и существующими приложениями.
+
+[Установка](#установка) · [Пример](#пример) · [Проверка интерфейса](#проверка-интерфейса) · [English](docs/english.md)
+
+<p align="center">
+  <img src="docs/booking.png" width="740" alt="Бронирование корта в белой и тёмной темах. Выбор длительности меняет итоговую стоимость.">
+</p>
+
+## Установка
+
+Отправьте в Codex одно сообщение.
+
+```text
+$skill-installer установи скилл из https://github.com/skat111/miniapp-design-sdk/tree/main/skills/telegram-mini-app-design
+```
+
+Или скачайте [ZIP скилла](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/telegram-mini-app-design.zip) и распакуйте папку `telegram-mini-app-design` в `$CODEX_HOME/skills`. Если `CODEX_HOME` не задан, используйте `~/.codex/skills` на macOS и Linux или `%USERPROFILE%\.codex\skills` на Windows. Проверьте, что файл `SKILL.md` лежит сразу внутри папки скилла.
+
+В новом чате вызовите скилл по имени.
+
+```text
+$telegram-mini-app-design Собери прототип аренды номеров +888.
+Покажи цену за день, минимальный срок и итог до подтверждения.
+Сделай поиск, избранное и выбор срока в выдвижной панели.
+Используй тестовые данные. Проверь обе темы и экран шириной 320 px.
+```
+
+Для ревью готового приложения можно начать с более узкой задачи.
+
+```text
+$telegram-mini-app-design Проверь экран каталога. Доступна ли последняя
+строка над меню? Сохраняется ли позиция после возврата? Покажи проблемы
+на скриншотах и повтори проверку после исправлений.
+```
+
+## Что входит
+
+| Задача | Материалы |
+| --- | --- |
+| Выбрать структуру экрана и убрать лишнее | [Восемь типов приложений](skills/telegram-mini-app-design/references/products.md) и [разбор визуального шума](skills/telegram-mini-app-design/references/deslop-ui.md) |
+| Настроить кириллицу, суммы, отступы и пустые состояния | [Типографика и композиция](skills/telegram-mini-app-design/references/craft.md), шрифты Onest, Golos Text и Manrope |
+| Сделать стеклянные кнопки, переключатели и плавающее меню | [Liquid Glass и Heroicons](skills/telegram-mini-app-design/references/glass.md), компоненты React и стили CSS |
+| Продумать жесты и переходы | [Движение и обратная связь](skills/telegram-mini-app-design/references/interaction.md), [поиск примеров Open UI](skills/telegram-mini-app-design/references/open-ui.md) |
+| Учесть поведение Telegram | [WebApp SDK](skills/telegram-mini-app-design/references/telegram.md), безопасные области, кнопка «Назад» и смена темы |
+| Проверить плавность и стикеры | [Адаптация эффектов и TGS](skills/telegram-mini-app-design/references/performance.md), остановка анимаций вне экрана и режим сокращённого движения |
+
+В проект достаточно перенести нужные компоненты и их зависимости. Анимированные стикеры берутся из материалов проекта. В дистрибутив они не входят.
+
+## Пример
+
+Скачайте репозиторий и откройте [examples/booking/index.html](examples/booking/index.html) в браузере. Сборка не требуется. Выберите время, затем смените день. Прежнее время сбросится, и кнопка подтверждения станет доступна только после нового выбора. Пример использует демонстрационные данные и не отправляет заявки.
+
+## Проверка интерфейса
+
+Python и Playwright нужны для автоматической проверки. Запустите команды из корня репозитория в отдельном окружении Python 3.10+.
+
+```sh
+python -m pip install playwright pillow
+python -m playwright install chromium
+python skills/telegram-mini-app-design/scripts/selftest.py
+python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
+```
+
+Откройте `work/review/index.html`. В отчёте будут снимки в двух темах, результаты действий и замечания. Аудитор проверяет, в частности, размер кнопок, перекрытия, читаемость текста на простом фоне и итог после нажатия. Стекло и сложные подложки оцениваются по снимкам. Клавиатуру, вибрацию и системные жесты проверяйте отдельно в Telegram на устройстве.
+
+[Формат сценариев и разбор результатов](skills/telegram-mini-app-design/references/audit.md) · [Готовые сценарии](examples/booking/flows.json) · [Инструкции скилла](skills/telegram-mini-app-design/SKILL.md)
+
+## Источники и лицензии компонентов
+
+- [Liquid Glass](https://github.com/bilalgursen/liquid-glass) · [MIT](skills/telegram-mini-app-design/assets/liquid-glass/LICENSE)
+- [Heroicons](https://heroicons.com/) · [MIT](skills/telegram-mini-app-design/assets/heroicons/LICENSE)
+- [Deslop UI](https://github.com/gwevans/skills) · [MIT](skills/telegram-mini-app-design/references/LICENSE-deslop-ui.txt)
+- Onest, Golos Text, Manrope · [SIL Open Font License](skills/telegram-mini-app-design/assets/fonts/OFL.txt)
+- [Telegram WebApp SDK](https://telegram.org/js/telegram-web-app.js?65) · [Документация Telegram](https://core.telegram.org/bots/webapps)
+- [Open UI](https://github.com/21ar/open-ui) используется как каталог примеров. Записи сторонних приложений не включены.

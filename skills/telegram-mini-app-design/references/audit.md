@@ -1,0 +1,104 @@
+# State matrix and design audit
+
+Review the real build. Record the viewport, theme, starting data, action and expected result for each important route. Cover the primary task end to end. Use isolated synthetic data. Avoid entering real credentials or submitting live actions. If only a static design is available, mark behavioral checks as pending.
+
+## What to exercise
+
+| State | What to verify |
+| --- | --- |
+| First use and empty | A clear next action, without invented history. Distinguish an empty result from an empty collection. |
+| Loading and slow response | Keep control dimensions and focus stable. Preserve cached content. Never flash an empty screen before data arrives. |
+| Populated and dense | Typical and long Russian labels, large values, small screens and enough rows to scroll. Verify the last actionable row clears floating chrome. |
+| Editing and keyboard | Verify the active field, Save, Cancel, a failed validation, preserved draft and focus on return. Test a real keyboard when available. |
+| Success and undo | Announce the final state once. Keep the screen operable mid-transition. Undo and reload to check persistence. |
+| Error and offline | Stop the spinner, retain input, explain recovery. On local-only apps test unavailable storage. Never imply durable success after failed persistence. |
+| Interruption | Try fast taps, reversed drag, cancellation, Back during a sheet, background/resume and old responses arriving late. |
+| Accessibility | Tab and keyboard activation, names for icon controls, text enlargement, reduced motion, reduced transparency and a fallback without WebGL. |
+| Host | White and dark launches, Telegram theme changes, collapsed and expanded viewport, safe areas, Back and haptics disabled. Distinguish a simulated bridge from a real client. |
+
+Omit irrelevant states and explain meaningful gaps. Do not invent a loading screen for synchronous work.
+
+## Capture and inspect
+
+For a trusted, self-contained local HTML preview, use [audit.py](../scripts/audit.py) with Python Playwright, Chromium and optionally Pillow for image tone analysis. Install the matching Playwright browser binaries. Use current Playwright with WebSocket routing support for WebKit. Each state starts in a fresh context. Chromium uses an offline file URL. WebKit serves the provided HTML through an intercepted request and blocks other requests. Inline assets and test data for cross-engine parity. For a development server or a real client apply the checks through the existing test workflow.
+
+```sh
+python scripts/audit.py app.html --flows work/screens.json --out work/baseline --matrix
+python scripts/audit.py app.html --flows work/screens.json --out work/fallback --quick --reduced --no-webgl
+python scripts/audit.py app.html --flows work/screens.json --out work/webkit --quick --engine webkit
+python scripts/audit.py app.html --flows work/list.json --out work/scroll --quick --frames "#list"
+```
+
+The default captures 320×568, 390×844 and 430×932 in white and dark. Quick mode uses 390×844. Matrix mode adds 740×360 landscape, 768×1024 tablet and 1366×800 desktop with mouse. Use Chromium for the WebGL override. Without flows only the start state is captured. Use a fresh output directory for each run. Keep artifacts local.
+
+### Action outcomes
+
+Use trusted flow JSON with lowercase keys. Adapt selectors and expected values. Pair every important tap, keyboard press or dismissal with an observable result that did not already hold. Check the final amount, selected item or saved row. An existing panel remaining visible after a click proves little.
+
+```json
+{
+  "start": [],
+  "checkout": [
+    {"tap":"#reserve"},
+    {"visible":"dialog"},
+    {"tap":"[data-days='30']"},
+    {"expect":{"selector":"#total","text":"3,60 GRAM"}},
+    {"expect":{"selector":"#confirm","enabled":true}}
+  ],
+  "return": [{"tap":"#add"},{"visible":"dialog"},{"escape":true},{"hidden":"dialog"}],
+  "query": [{"fill":["#search","Иван"]},{"expect":{"selector":"#results li","count":2}}],
+  "last": [{"tap":"#history-tab"},{"visible":"#history-panel"},{"bottom":"#history-panel"}]
+}
+```
+
+- An expectation accepts a selector and one condition. Use exact trimmed `text`, substring `contains`, `value`, boolean `enabled` or `checked`, `count`, or `"attribute":["aria-pressed","true"]`. Select one element except for counts. Count includes hidden matches unless the selector excludes them. Run one assertion per step.
+- Other actions include `{"press":"Enter"}`, `{"reload":true}` and `{"wait":250}` in milliseconds up to 3000. Prefer state checks. Set the step timeout with `--timeout` in milliseconds. Use a specific result for asynchronous work.
+- Without a fresh expectation after a tap, press or Escape, the runner looks for changes in text, controls, navigation or accessibility state. It flags no observed response or asks for outcome verification. Hover and focus alone do not count. Time displays can change on their own. Test copy, drawing, haptics, gestures and external actions through suitable mocks or manual checks. No crawler clicks arbitrary controls.
+- `--frames` optionally takes a CSS scroll container. After capture, it attempts 48 animation frame intervals over a scripted scroll and returns the previous position. Inspect sampled status, travel, median, 95th percentile and intervals over 25 ms. Keep timings separate from screenshot and device conclusions. No sample means no timing evidence.
+
+### Triage
+
+Open index.html, compare the actual PNGs and inspect results.json. The script records launch mode, engine, viewport, build digest, actions, assertions and possible defects. Read errors first. Fix the test if its selector or expectation is wrong.
+
+- Failures cause a nonzero exit. These include script errors, unmet expectations, no observed response, document overflow, apparently unnamed controls, identical theme screenshots and insufficient measured text contrast. Flat sRGB text uses source-over composition and thresholds of 4.5 for ordinary text and 3 for large text. This samples visible text, excludes disabled controls and does not certify accessibility.
+- Review prompts include small targets under 44 CSS px, covered centers, clipping, type size, theme polarity, promotions, possible unverified currency symbols, duplicate close controls and grip position. Mark known brand assets with data-brand only after checking the source. Review suspected layers, gradients, shadows and glass by eye. Test contrast over the busiest content, including icons and placeholders. A partially covered row should become fully reachable at the end of the list.
+- Inspect every prompt. Use `--strict` to make any warning return a nonzero exit, including a static capture without an interaction. Do not silently hide prompts or imply all controls were tested.
+
+## Empty-state check
+
+For full-page empty states, include the empty screen in the flow matrix. The script automatically checks the example classes in [empty-state.css](../assets/empty-state.css). For other implementations add a final `emptyState` action using unique CSS selectors. For example, a panel that includes its own header and sits behind a floating bar can use this flow.
+
+```json
+{
+  "favorites": [
+    {"tap":"#to-saved"},
+    {"visible":".saved .empty"},
+    {"emptyState":{"area":".saved","header":".saved header","dock":".dock","group":".saved .empty","sticker":".saved .duck"}}
+  ]
+}
+```
+
+Select the region with `area` and the content-sized stack with `group`. Omit `header` and `dock` when their space is already excluded. Supply `sticker` only for intentional focal art. An existing sticker hidden by a compact layout is recorded separately. A selector that matches nothing is an error. The check runs after transitions settle. Read `emptyState` in results.json for the signed center offsets and art size in CSS pixels. A negative vertical offset means the stack is too high.
+
+Review flags for a displaced group or a small sticker, especially in tall windows. The tolerances are visual review prompts. Intentional optical corrections are allowed. On overflow, verify that both the first line and the last action are reachable. On short screens prioritize content, legibility and scrolling. Inspect transparent art margins visually. Test both launch into the empty state and removal of the final item.
+
+## Evidence-based assessment
+
+For a full audit, fill review.json beside the matching results.json after looking at the screens and trying the interactions. Preserve the generated run digest. A rerun in the same folder produces review-next.json. Old evidence cannot score a changed report. Include at least one action with a checked outcome. Describe the inspected captures and before/after differences under visual, the verified user journey under interaction and any remaining prompts under triage. Name actual Telegram clients tested under realClient. Leave it empty for browser-only tests. Give an integer from zero to the listed maximum for each category. In each evidence field cite the observed screen or action and note deductions. Missing evidence leaves the review incomplete. Score comparable alternatives with the same criteria. Keep scores advisory and report concrete fixes ahead of totals.
+
+| Criterion | Weight | Evidence required for full marks |
+| --- | ---: | --- |
+| Composition | 20 | Useful content on first screen, balanced margins at all sizes, no trapped rows. |
+| Typography | 15 | Loaded face, readable hierarchy, baselines, long labels and stable figures. |
+| Hierarchy | 15 | The principal task is clear at a glance and stays accessible across states. |
+| Identity | 15 | Product-specific layout or behavior. Verify original brand assets and remove unrequested promotions. A text-only interface can earn full marks. |
+| Motion | 10 | Direction, continuity, interruption, cancellation and reduced motion checked. |
+| Details | 10 | Optical alignment, corners, consistent glass, states and restrained feedback in both themes. |
+| Usability | 10 | The core flow, empty state, errors and recovery work with touch and keyboard. |
+| Telegram | 5 | In-client safe areas, keyboard, Back, theme and gestures verified. A simulation alone cannot earn full marks. |
+
+Run `python scripts/audit.py --score work/review/review.json` to validate and total the reviewer assessment. Record unresolved critical defects in the blockers array. An inaccessible main action, unwanted external action, loss of a draft or data, incorrect totals, broken navigation or unreadable essential text takes priority over any score. Fix the root cause, replay the affected states, compare the captures and update the evidence. If further checks depend on a missing host or account, finish the rest and name the gap.
+
+## Maintain the checks
+
+Run `python scripts/selftest.py` with Playwright and Chromium after changing the audit, type, motion or quality helpers. The local fixtures exercise both defective and corrected cases. Include an intentionally failing outcome when adding a new critical interaction. Keep real customer data and credentials out of fixtures.

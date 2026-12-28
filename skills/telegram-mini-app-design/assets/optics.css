@@ -1,0 +1,27 @@
+/* Only apply these classes to surfaces you own, outside a kit's rendering internals. */
+.tma-panel {
+  --outer-radius: 28px;
+  --panel-inset: 10px;
+  padding: var(--panel-inset);
+  border-radius: var(--outer-radius);
+}
+.tma-panel > .tma-inset {
+  border-radius: max(0px, calc(var(--outer-radius) - var(--panel-inset)));
+}
+@supports (corner-shape: squircle) {
+  .tma-panel, .tma-panel > .tma-inset { corner-shape: squircle }
+}
+.tma-glyph {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  pointer-events: none;
+}
+.tma-glyph > svg {
+  inline-size: var(--glyph-size, 22px);
+  block-size: var(--glyph-size, 22px);
+  translate: var(--optical-x, 0px) var(--optical-y, 0px);
+}
+.tma-amount { white-space: nowrap; text-align: end; font-variant-numeric: tabular-nums }

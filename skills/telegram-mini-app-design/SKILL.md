@@ -1,0 +1,38 @@
+---
+name: telegram-mini-app-design
+description: Design, implement, restyle or review Telegram Mini Apps (TMA, Telegram Web Apps, мини-аппы в Telegram). Use for mobile composition, typography, Liquid Glass, bottom navigation, iconography, gestures, motion, performance, scroll lag, device adaptation and visual quality in Telegram. Skip bot-only chat flows and backend-only changes.
+---
+
+# Telegram Mini App Design
+
+Use exactly two visual themes, white and dark. Keep glass and controls neutral in both. Do not introduce additional themes or a palette picker. Verify both themes on the same screens.
+
+Identify what the person came to do, what they need to see to decide, and which actions Telegram already provides. Inspect the project's shared components and existing screens before choosing new patterns.
+
+Start a catalog with the items and the controls needed to compare them. Do not invent featured listings, promotional artwork, crowns, icon-and-caption overlines or “item of the day” sections. Check [Deslop UI for Telegram](references/deslop-ui.md) before choosing the layout.
+
+For any named brand, token or service, follow [Brand marks and sources](references/brand-marks.md). Check supplied assets first. If a necessary logo is missing, search the web for the official mark, verify the identity and source, and use the original asset. Fall back to the name or ticker when the mark cannot be verified.
+
+For a new product or substantial redesign, start with [Art direction and pattern library](references/direction.md). Consult the closest [product pattern](references/products.md) for the first screen, action and failure cases. Choose a composition and an interaction based on the real task. Precise typography and responsive controls can supply the entire visual identity. Compare two structurally different approaches at the same viewport and data density. Keep the one that best supports the first action and the return visit.
+
+For visual work use [Composition, type and motion](references/craft.md). Inspect layout at actual phone scale, including the optical alignment pass. For implementation of gestures, transitions or feedback, use [Motion, touch and sound](references/interaction.md). Adapt the examples to the existing stack.
+
+For implementation or host integration work read [Telegram WebApp integration](references/telegram.md). Use the bundled SDK when starting from scratch. Respect an existing integration and keep the app usable outside Telegram.
+
+The signature style is Liquid Glass throughout the interface. Read [Glass, navigation and Heroicons](references/glass.md) for visual work. Carry the material through actions, switches, fields, selectors, overlays and navigation. Use a floating Apple-style bottom capsule with a traveling selection lens for primary sections. Use Heroicons for interface symbols. The skill includes the React glass kit and SVG symbols.
+
+Use the Apple Human Interface Guidelines linked in the glass guide to judge hierarchy, motion and readability. Apply progressive blur where scrolling content passes beneath floating chrome. Keep Telegram in charge of host behavior, dimensions and gestures.
+
+Simplify the composition while retaining the glass material. Explicit user direction and the product's design system take priority. Preserve accessibility, essential disclosures and the requested functionality.
+
+When choosing or improving an interaction, gesture or transition, use [Open UI for Telegram](references/open-ui.md) to compare real examples and adapt the behavior. Skip the lookup for static edits or when the intended behavior is already specified. Keep motion that explains a state change or responds to input.
+
+For new interfaces and performance work, use [Smooth Telegram Mini Apps](references/performance.md). Measure startup, scrolling and interactions on phone and desktop layouts. Use full Liquid Glass on iPhones and capable hardware. Reduce expensive effects in measured steps under sustained load and restore them after recovery. Keep a lightweight material for limited devices and an accessible fallback. For swipe-down sheets, touch selection and zoom behavior, apply [Motion, touch and sound](references/interaction.md). Use supplied stickers only in fitting states. Preserve [animated TGS playback](references/performance.md#animated-telegram-stickers) by default. Play once on entry, allow replay and respect reduced motion. For optimization requests compare the original build against the final one under equivalent conditions.
+
+For [full-page empty states](references/craft.md#full-page-empty-states), center the artwork, title, copy and action together in the available space between the header and bottom controls. If a sticker is the focal point, size it for the available height. Verify the group with the [empty-state check](references/audit.md#empty-state-check).
+
+Before handing off a new app, substantial redesign or requested design audit, use the [state matrix and design audit](references/audit.md). Open the rendered screens at phone scale in both themes. Name the task and the first thing the eye sees. Challenge one weak detail. Exercise the primary flow with explicit expected outcomes. Fix defects in scope, capture again under the same conditions and compare the images. Resolve or disclose remaining findings. A passing script alone cannot establish design quality. For small edits run the [visual review](references/craft.md#visual-review) on affected states. Distinguish real Telegram checks from browser or simulated evidence.
+
+For a review, point to each concrete problem on the screen, explain its effect on the user's task and suggest the smallest effective change. Keep changes within the requested scope.
+
+When revising this skill, translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit. Keep private app files, screenshots and sticker packs out of the public distribution.

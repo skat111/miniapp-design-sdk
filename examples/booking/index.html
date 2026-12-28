@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Корт № 2 · Демо</title>
+    <style>
+      @font-face {
+        font-family: Onest;
+        src: url("../../skills/telegram-mini-app-design/assets/fonts/Onest.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light;
+        --fg: #101013;
+        --bg: #fff;
+        --muted: #626269;
+        --plate: #f4f4f6;
+        --line: #0000000c;
+        --rim: #ffffffb3;
+        --tint: 255 255 255;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --fg: #f8f8fa;
+          --bg: #0b0b0e;
+          --muted: #b3b3bb;
+          --plate: #1d1d21;
+          --line: #ffffff0b;
+          --rim: #ffffff24;
+          --tint: 11 11 14;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.35 Onest,
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.016em;
+      }
+      main {
+        width: min(100%, 460px);
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        padding: calc(24px + env(safe-area-inset-top)) clamp(16px, 5.6vw, 26px)
+          0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 8vw, 32px);
+        letter-spacing: -0.045em;
+        font-weight: 600;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.03em;
+        font-weight: 580;
+        margin: 26px 0 12px;
+      }
+      p,
+      small {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      button {
+        cursor: pointer;
+        min-height: 46px;
+        color: inherit;
+        letter-spacing: inherit;
+        font: inherit;
+        font-weight: 490;
+        border: none;
+        background: var(--plate);
+        box-shadow:
+          inset 0 1px 1px var(--rim),
+          inset 0 0 0 1px var(--line);
+        border-radius: 26px;
+        touch-action: manipulation;
+        transition:
+          scale 0.18s ease,
+          background-color 0.2s;
+      }
+      button:active {
+        scale: 0.96;
+      }
+      button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      [aria-pressed="true"],
+      #book {
+        background: var(--fg);
+        color: var(--bg);
+      }
+      .group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      #days {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      #days button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 11px 0;
+        font-size: 19px;
+        border-radius: 22px;
+      }
+      #days small {
+        font-size: 13px;
+        font-weight: 420;
+      }
+      #days [aria-pressed="true"] small {
+        color: inherit;
+      }
+      #duration {
+        position: relative;
+        isolation: isolate;
+        gap: 0;
+        padding: 4px;
+        border-radius: 32px;
+        background: var(--plate);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      #duration:before {
+        content: "";
+        position: absolute;
+        inset: 4px auto 4px 4px;
+        width: calc((100% - 8px) / 3);
+        border-radius: 30px;
+        background: var(--bg);
+        box-shadow:
+          inset 0 1px 1px var(--rim),
+          inset 0 0 0 1px var(--line),
+          0 2px 6px #0001;
+        transform: translateX(var(--x, 0));
+        transition: transform 0.28s cubic-bezier(0.2, 0.82, 0.22, 1.08);
+        z-index: -1;
+      }
+      #duration button {
+        font-size: 15px;
+        box-shadow: none;
+        background: none;
+        color: var(--muted);
+        min-height: 44px;
+      }
+      #duration [aria-pressed="true"] {
+        color: var(--fg);
+        font-weight: 580;
+      }
+      #slots {
+        margin-bottom: 26px;
+      }
+      footer {
+        position: sticky;
+        bottom: 0;
+        padding: 16px 0 calc(18px + env(safe-area-inset-bottom));
+        margin-top: auto;
+        background: rgb(var(--tint) / 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      #summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      #price {
+        font-size: 19px;
+        font-weight: 590;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
+      #book {
+        width: 100%;
+        height: 54px;
+        font-size: 17px;
+        font-weight: 550;
+        box-shadow:
+          inset 0 2px 3px #ffffff38,
+          inset 0 -2px 2px #8883;
+      }
+      @media (max-height: 650px) {
+        main {
+          padding-top: 16px;
+        }
+        h2 {
+          margin: 16px 0 8px;
+          font-size: 19px;
+        }
+        #slots {
+          margin-bottom: 14px;
+        }
+        footer {
+          padding-top: 10px;
+        }
+      }
+      @media (max-height: 650px) {
+        footer {
+          position: static;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Корт № 2</h1>
+        <p>Крытый корт · Хард</p>
+      </header>
+      <h2 id="date-label">Июнь</h2>
+      <div
+        id="days"
+        class="group"
+        role="group"
+        aria-labelledby="date-label"
+      ></div>
+      <h2 id="duration-label">Длительность</h2>
+      <div
+        id="duration"
+        class="group"
+        role="group"
+        aria-labelledby="duration-label"
+      ></div>
+      <h2 id="time-label">Начало игры</h2>
+      <div
+        id="slots"
+        class="group"
+        role="group"
+        aria-labelledby="time-label"
+      ></div>
+      <footer>
+        <div id="summary" aria-live="polite">
+          <p id="choice"></p>
+          <strong id="price"></strong>
+        </div>
+        <button id="book" disabled>Забронировать</button>
+      </footer>
+    </main>
+    <script>
+      const days = document.querySelector("#days");
+      const duration = document.querySelector("#duration");
+      const slots = document.querySelector("#slots");
+      const book = document.querySelector("#book");
+      const dates = ["Пн", "Вт", "Ср", "Чт", "Пт"];
+      const lengths = [60, 90, 120];
+      const hours = [9, 10, 11, 13, 14, 15, 17, 18, 19];
+      let day = 0,
+        period = 0,
+        hour = null,
+        confirmed = false;
+      function clock(minutes) {
+        return (
+          String(Math.floor(minutes / 60)).padStart(2, "0") +
+          ":" +
+          String(minutes % 60).padStart(2, "0")
+        );
+      }
+      function group(container, values, select) {
+        for (const [index, value] of values.entries()) {
+          const button = document.createElement("button");
+          button.innerHTML = value;
+          button.onclick = () => {
+            select(index);
+            confirmed = false;
+            render();
+          };
+          container.append(button);
+        }
+      }
+      function select(container, active) {
+        Array.from(container.children).forEach((btn, i) =>
+          btn.setAttribute("aria-pressed", String(i === active)),
+        );
+      }
+      function render() {
+        select(days, day);
+        select(duration, period);
+        duration.style.setProperty("--x", 100 * period + "%");
+        const times = hours.map((h) => h * 60 + (day % 2) * 30);
+        Array.from(slots.children).forEach((btn, i) => {
+          btn.textContent = clock(times[i]);
+        });
+        select(slots, hour);
+        const ready = hour !== null;
+        const minutes = lengths[period];
+        document.querySelector("#price").textContent =
+          (minutes * 30).toLocaleString("ru-RU") + " ₽";
+        document.querySelector("#choice").textContent = ready
+          ? 15 +
+            day +
+            " июня, " +
+            clock(times[hour]) +
+            "–" +
+            clock(times[hour] + minutes)
+          : "Выберите время";
+        book.disabled = !ready;
+        book.textContent = confirmed ? "Сбросить демо" : "Забронировать";
+        if (confirmed)
+          document.querySelector("#choice").textContent =
+            "Демо без реальной брони";
+      }
+      group(
+        days,
+        dates.map((d, i) => "<small>" + d + "</small>" + (15 + i)),
+        (i) => {
+          if (day !== i) hour = null;
+          day = i;
+        },
+      );
+      group(
+        duration,
+        lengths.map((n) => n + " мин"),
+        (i) => {
+          if (period !== i) hour = null;
+          period = i;
+        },
+      );
+      group(slots, hours, (i) => {
+        hour = i;
+      });
+      book.onclick = () => {
+        confirmed = !confirmed;
+        if (!confirmed) hour = null;
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

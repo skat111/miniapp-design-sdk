@@ -1,0 +1,84 @@
+{
+  "start": [],
+  "selected": [
+    {
+      "tap": "#duration button:nth-child(2)"
+    },
+    {
+      "expect": {
+        "selector": "#duration button:nth-child(2)",
+        "attribute": ["aria-pressed", "true"]
+      }
+    },
+    {
+      "tap": "#slots button:nth-child(8)"
+    },
+    {
+      "expect": {
+        "selector": "#choice",
+        "text": "15 июня, 18:00–19:30"
+      }
+    },
+    {
+      "expect": {
+        "selector": "#price",
+        "text": "2 700 ₽"
+      }
+    }
+  ],
+  "reschedule": [
+    {
+      "tap": "#slots button:nth-child(2)"
+    },
+    {
+      "expect": {
+        "selector": "#book",
+        "enabled": true
+      }
+    },
+    {
+      "tap": "#days button:nth-child(2)"
+    },
+    {
+      "expect": {
+        "selector": "#book",
+        "enabled": false
+      }
+    },
+    {
+      "expect": {
+        "selector": "#choice",
+        "text": "Выберите время"
+      }
+    }
+  ],
+  "confirm": [
+    {
+      "tap": "#slots button:nth-child(4)"
+    },
+    {
+      "expect": {
+        "selector": "#book",
+        "enabled": true
+      }
+    },
+    {
+      "tap": "#book"
+    },
+    {
+      "expect": {
+        "selector": "#choice",
+        "text": "Демо без реальной брони"
+      }
+    },
+    {
+      "tap": "#book"
+    },
+    {
+      "expect": {
+        "selector": "#book",
+        "enabled": false
+      }
+    }
+  ]
+}
