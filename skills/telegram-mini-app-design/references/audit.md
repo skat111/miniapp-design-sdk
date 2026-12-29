@@ -24,6 +24,8 @@ For [liquid expansion](flow.md), test tap, press and slide, cancellation, a seco
 
 Check all four corners during opening and closing over high-contrast stripes inside a rounded clipping ancestor. Outside the moving glass the stripes must stay sharp. Repeat in installed Chrome with `python scripts/test_flow.py --engine chrome` when available.
 
+For a [button that becomes a dialog](grow.md), verify the same surface expands and returns, the action centers align, the keyboard leaves fields reachable and a second activation inside 500 ms cannot commit. Include a press that begins early and ends late. Run [test_grow.py](../scripts/test_grow.py).
+
 For [glass controls](lens.md), inspect the thumb at rest, held down, moving and pulled past either end. Verify a tap, quick flick, keyboard edit, cancelled drag and step values with [test_lens.py](../scripts/test_lens.py). Check that a hidden panel can open with both thumbs visible.
 
 ## Capture and inspect

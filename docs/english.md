@@ -39,6 +39,14 @@ Open **Аа** in the notes demo. Press and drag the slider to change the font si
 
 <img src="lens.gif" width="390" alt="A glass slider and switch change text size and weight">
 
+## Button to dialog
+
+[Download the offline demo](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/grow-demo.html). Press **Оплатить**, then **Привязать карту** and **Заполнить**. Confirm the test card, then the simulated order. The primary action grows into one measured surface and returns to its starting position. Each step has a 500 ms guard against duplicate activation.
+
+<img src="grow.gif" width="390" alt="One button expands to show an order, a simulated card and a confirmation">
+
+Use test data only. The demo has no network or payment integration. See the [integration guide](../skills/telegram-mini-app-design/references/grow.md) and [example source](../examples/grow).
+
 ## Try the example
 
 Open [the local HTML example](../examples/booking/index.html) from a checkout. It runs without a build or account. It uses synthetic data and never sends a reservation.

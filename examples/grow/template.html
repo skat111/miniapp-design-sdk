@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Тестовый заказ</title>
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme:dark)").matches)</script>
+<style>
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,FONT_DATA) format("woff2");font-weight:100 900;font-display:swap}
+/*GROW*/
+:root{color-scheme:light;--bg:white;--outer:#ececef;--ink:#131316;--muted:#64646d;--rule:#e8e8ec;--control:#f2f2f5}
+:root.dark{color-scheme:dark;--bg:#0b0b0d;--outer:#1c1c1e;--ink:#fbfbfc;--muted:#aaaab4;--rule:#29292c;--control:#222225}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;background:var(--outer);color:var(--ink);display:grid;place-items:center;font:16px/1.35 Onest,system-ui,sans-serif;letter-spacing:-.02em}
+main{width:min(100%,464px);height:100%;min-height:0;display:flex;flex-direction:column;background:var(--bg);--pad:clamp(18px,5.5vw,26px)}
+@media(min-width:530px) and (min-height:560px){
+ main{height:min(820px,calc(100dvh - 56px));border-radius:36px;box-shadow:0 12px 48px #0001}
+}
+button{color:inherit;cursor:pointer;background:none;font:inherit;border:0;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:22px;height:22px;flex:none;pointer-events:none}
+h1,h2,p{margin:0}
+header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:calc(20px + env(safe-area-inset-top)) var(--pad) 8px}
+h1{font-size:clamp(27px,8vw,32px);font-weight:625;letter-spacing:-.05em;line-height:1.16}
+#theme{display:grid;place-items:center;border-radius:50%;width:46px;height:46px;background:var(--control);box-shadow:inset 0 0 0 1px rgb(128 128 138 / .1),inset 0 1px 1.5px rgb(255 255 255 / .25),0 3px 8px #00000008}
+#theme:active{transform:scale(.97)}
+.summary{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 var(--pad);scrollbar-width:none}
+.summary>.row{padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline;font-size:17px}
+.row strong,.row b{font-weight:560}
+.row b,.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.summary small{display:block;font-size:14px;color:var(--muted);margin-top:5px}
+.summary>.total{font-weight:620;font-size:23px;border:0;letter-spacing:-.04em}
+footer{padding:10px 0 calc(8px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:21px;flex:none}
+footer>p{color:var(--muted);font-size:13px;min-height:20px;text-align:center;padding:0 8px}
+[data-grow] .order{padding:2px 12px 14px}
+.order .row{font-size:16px;min-height:44px;width:100%}
+.order .total{margin-top:5px;border-top:1px solid var(--grow-line);font-weight:635;letter-spacing:-.04em;font-size:25px;padding-top:13px}
+#choose span:last-child{display:flex;align-items:center;gap:4px}
+#choose svg{width:16px;height:16px;color:var(--grow-muted)}
+#choose:active{opacity:.6}
+.top{min-height:44px;gap:3px;margin:0 1px 8px}
+.top h2{font-size:18px;font-weight:600;letter-spacing:-.032em;margin-right:auto}
+#back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#fill{padding:0 9px;font-size:14px;font-weight:540;border-radius:18px}
+#fill:active,#back:active{background:var(--grow-line)}
+.card{position:relative;display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:165px;aspect-ratio:1.78;border-radius:var(--grow-inner);color:#fff;padding:18px 20px 10px;
+ background:linear-gradient(125deg,#43444a 0%,#25262b 44%,#16171a 82%,#25262a);
+ box-shadow:inset 0 1px 1px #ffffff42,inset 0 -1px 1px #0003,inset 0 0 0 1px #ffffff1a}
+.card .caption{font-size:14px;color:#e3e3e8}
+#visa{height:16px;width:49px;fill:currentColor}
+#visa[hidden]{display:none}
+.card input{appearance:none;-webkit-appearance:none;width:100%;height:44px;min-width:0;font-variant-numeric:tabular-nums;font-size:17px;letter-spacing:.015em;user-select:text;-webkit-user-select:text;border-radius:4px;caret-color:white}
+.card input::placeholder{color:#c0c0c7;opacity:1}
+.card input:focus{outline:none;box-shadow:inset 0 -1.5px #ffffffa6}
+.card input[aria-invalid=true]{box-shadow:inset 0 -1.5px #ffaeae}
+.card #number{font-size:clamp(18px,5.8vw,23px);font-weight:510;letter-spacing:.012em}
+.card .row input{max-width:84px}
+.card #code{text-align:right}
+#hint{font-size:13px;line-height:18px;padding:8px 8px 10px;color:var(--grow-muted);text-align:center;min-height:36px}
+#hint[data-error]{color:#a12023}
+.dark #hint[data-error]{color:#ffb5b5}
+@media(max-width:350px){.card{padding:12px 14px 8px}.top h2{font-size:16px}#fill{font-size:13px;padding:0 7px}.summary>.row{font-size:16px}.summary>.total{font-size:22px}}
+@media(max-height:500px){header{padding-top:8px}footer{padding-top:6px;gap:18px}}
+[data-grow-short] .top{margin-bottom:3px}
+[data-grow-short] .card{min-height:0;aspect-ratio:auto;padding:6px 16px 3px;border-radius:20px}
+[data-grow-short] .card .row:first-child{min-height:18px}
+[data-grow-short] .caption{font-size:13px}
+[data-grow-short] #visa{height:13px;width:40px}
+[data-grow-short] #hint{padding:4px 0 5px;min-height:27px}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><!--SYMBOLS--></svg>
+<main>
+<header><h1>Заказ</h1><button type="button" id="theme" aria-label="Тёмная тема"><svg aria-hidden="true"><use href="#MoonIcon"/></svg></button></header>
+<section class="summary" aria-label="Состав заказа">
+  <div class="row"><div><strong>Эфиопия Гуджи</strong><small>Кофе в зёрнах, 250 г</small></div><b>790 ₽</b></div>
+  <div class="row"><div><strong>Бразилия Серрадо</strong><small>Дрип-пакеты, 5 шт.</small></div><b>500 ₽</b></div>
+  <div class="row"><span>Доставка</span><span>Бесплатно</span></div>
+  <div class="row total"><span>Итого</span><span class="price">1 290 ₽</span></div>
+</section>
+<footer>
+  <div data-grow>
+    <dialog aria-label="Тестовая оплата">
+      <button type="button" data-grow-key>Оплатить</button>
+      <div data-grow-window inert>
+        <div data-grow-content>
+          <div class="order" id="order">
+            <button type="button" class="row" id="choose"><span>Карта</span><span><span id="method">Добавить</span><svg aria-hidden="true"><use href="#ChevronRightIcon"/></svg></span></button>
+            <div class="row"><span>Доставка</span><span>Бесплатно</span></div>
+            <div class="row total"><span>Итого</span><span class="price">1 290 ₽</span></div>
+          </div>
+          <div id="entry" hidden>
+            <div class="top">
+              <button type="button" id="back" aria-label="Назад"><svg aria-hidden="true"><use href="#ChevronLeftIcon"/></svg></button>
+              <h2>Новая карта</h2>
+              <button type="button" id="fill" aria-label="Заполнить тестовыми данными">Заполнить</button>
+            </div>
+            <div class="card">
+              <div class="row"><span class="caption">Тестовая карта</span><svg id="visa" hidden viewBox="0 8.1 24 7.8" role="img" aria-label="Visa"><path d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></div>
+              <input id="number" aria-label="Номер тестовой карты" aria-describedby="hint" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="4242 4242 4242 4242">
+              <div class="row">
+                <input id="expiry" aria-label="Срок действия" aria-describedby="hint" inputmode="numeric" enterkeyhint="next" placeholder="ММ/ГГ" autocomplete="off">
+                <input id="code" aria-label="Трёхзначный код" aria-describedby="hint" inputmode="numeric" enterkeyhint="done" type="password" autocomplete="off" placeholder="Код">
+              </div>
+            </div>
+            <p id="hint" role="status">Используйте только тестовые данные</p>
+          </div>
+        </div>
+        <button type="button" data-grow-action>Привязать карту</button>
+      </div>
+    </dialog>
+  </div>
+  <p role="status" id="status">Демо без списания денег</p>
+</footer>
+</main>
+<script type="module">
+/*MODULE*/
+/*APP*/
+</script>
+</body>
+</html>

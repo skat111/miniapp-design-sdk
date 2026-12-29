@@ -2,7 +2,7 @@
 
 Скилл для Codex, который помогает спроектировать Telegram Mini App, собрать интерфейс и проверить, удобно ли им пользоваться на телефоне. Работает с новыми проектами и существующими приложениями.
 
-[Установка](#установка) &emsp; [Анимация](#из-кнопки-в-меню) &emsp; [Пример](#пример) &emsp; [Проверка интерфейса](#проверка-интерфейса) &emsp; [English](docs/english.md)
+[Установка](#установка) &emsp; [Меню](#из-кнопки-в-меню) &emsp; [Кнопка оплаты](#из-кнопки-в-окно) &emsp; [Пример](#пример) &emsp; [Проверка интерфейса](#проверка-интерфейса) &emsp; [English](docs/english.md)
 
 <p align="center">
   <img src="docs/booking.png" width="740" alt="Бронирование корта в белой и тёмной темах. Выбор длительности меняет итоговую стоимость.">
@@ -53,6 +53,16 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 [Как подключить оба элемента](skills/telegram-mini-app-design/references/lens.md) &emsp; [Стили](skills/telegram-mini-app-design/assets/lens.css) &emsp; [Модуль](skills/telegram-mini-app-design/assets/lens.mjs)
 
+## Из кнопки в окно
+
+[Скачать автономное демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/grow-demo.html) &emsp; [Как подключить](skills/telegram-mini-app-design/references/grow.md) &emsp; [Исходники](examples/grow)
+
+Нажмите **Оплатить**. Кнопка развернётся в окно заказа. Выберите **Привязать карту**, затем **Заполнить**. Подтвердите привязку и тестовую оплату. Окно свернётся обратно. Первые полсекунды после смены шага повторное нажатие не сработает.
+
+<img src="docs/grow.gif" width="390" alt="Разворот кнопки оплаты, ввод тестовой карты и возврат к кнопке">
+
+Демо работает локально. Для ручной проверки подойдёт только номер `4242 4242 4242 4242`, будущий срок и любые три тестовые цифры. Настоящие реквизиты не вводите. Отправки данных и списаний нет. Команда `python examples/grow/build.py` собирает HTML из исходников.
+
 ## Что входит
 
 | Задача | Материалы |
@@ -93,4 +103,5 @@ python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.h
 - [Deslop UI](https://github.com/gwevans/skills), [MIT](skills/telegram-mini-app-design/references/LICENSE-deslop-ui.txt)
 - Onest, Golos Text, Manrope, [SIL Open Font License](skills/telegram-mini-app-design/assets/fonts/OFL.txt)
 - [Telegram WebApp SDK](https://telegram.org/js/telegram-web-app.js?65), [Документация Telegram](https://core.telegram.org/bots/webapps)
+- Знак Visa в примере обозначает сеть тестовой карты. Демонстрация не подключена к Visa.
 - [Open UI](https://github.com/21ar/open-ui) используется как каталог примеров. Записи сторонних приложений не включены.

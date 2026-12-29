@@ -2,7 +2,7 @@
 
 Use this as the default transition for a compact control that temporarily becomes a larger surface. Good candidates include an ellipsis menu, a plus menu, a search field, a slider, a short option list or a local confirmation. Start the glass at the actual trigger. Let a smaller remnant follow the expanding drop and rejoin it on the way back. Delay the text until the surface can hold it. Hide the text early when closing.
 
-Keep a swipe-down sheet for long forms, multistep tasks and views that need their own scrolling or Back behavior. Use the existing component if it already implements this physical transition. Assign animation and dismissal to one owner.
+For a primary button that opens a review and a separate confirmation under the finger, use [Grow](grow.md). Keep a swipe-down sheet for long forms, extended tasks and views that need their own scrolling or Back behavior. Use the existing component if it already implements this physical transition. Assign animation and dismissal to one owner.
 
 ## Drop-in example
 

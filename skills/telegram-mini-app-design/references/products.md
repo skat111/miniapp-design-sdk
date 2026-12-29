@@ -26,6 +26,11 @@ Choose the nearest task. Use its primary action and two failure cases to design 
 - Show a cancellable pending state and a clear retry when supported. Keep the current server visible during reconnection. Stop looping decoration once stable.
 - Verify permission denied, no usable locations and a connection lost after success. Show only measured latency. A visual mock must not claim device protection.
 
+## Short checkout
+
+- When the app owns the confirmation UI, [grow the action into a review](grow.md). Keep the amount, currency and method visible. Let a brief edit change the height of that same surface.
+- Check double activation, cancel, declined payment and retry. A visual prototype uses test data only. Keep the real payment provider or host in control of live entry and authorization.
+
 ## Store
 
 - Use actual product media at consistent scale. Keep product names, variants and prices on a predictable grid. Switch to rows when model numbers or compatibility dominate.
