@@ -2,7 +2,7 @@
 
 A Codex skill for designing, building and reviewing Telegram Mini Apps. It covers white and dark themes, Liquid Glass controls, floating navigation, Cyrillic typography, gestures, safe areas, rendering performance and visual regression checks.
 
-[Русский](../README.md) · [Skill instructions](../skills/telegram-mini-app-design/SKILL.md) · [Download the skill](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/telegram-mini-app-design.zip)
+[Русский](../README.md) &emsp; [Skill instructions](../skills/telegram-mini-app-design/SKILL.md) &emsp; [Download the skill](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/telegram-mini-app-design.zip)
 
 <img src="booking.png" width="700" alt="A tennis court booking example in light and dark modes">
 
@@ -55,4 +55,4 @@ python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.h
 
 Open `work/review/index.html` to compare screenshots, flag small targets and inspect the results of each action. Review translucent surfaces visually. Test host gestures, keyboards and haptics in a real Telegram client.
 
-[Audit guide](../skills/telegram-mini-app-design/references/audit.md) · [Product patterns](../skills/telegram-mini-app-design/references/products.md) · [Third-party notices](../README.md#источники-и-лицензии-компонентов)
+[Audit guide](../skills/telegram-mini-app-design/references/audit.md) &emsp; [Product patterns](../skills/telegram-mini-app-design/references/products.md) &emsp; [Third-party notices](../README.md#источники-и-лицензии-компонентов)

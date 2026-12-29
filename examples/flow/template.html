@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Заметки · Liquid Flow</title>
+<title>Заметки</title>
 <link rel="icon" href="data:,">
 <script>document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme:dark)").matches)</script>
 <style>
@@ -69,6 +69,8 @@ svg{display:block;width:22px;height:22px;flex:none;pointer-events:none}
 #items i svg{width:16px;height:16px;stroke-width:2.4}
 #items [aria-pressed=true] i {background:var(--text);color:var(--bg);box-shadow:none}
 #items .star{width:16px;height:16px;margin-left:auto;color:var(--soft)}
+#status{display:flex;align-items:baseline;gap:8px}
+#total{font-variant-numeric:tabular-nums}
 main>p{color:var(--soft);font-size:14px;padding:0 var(--pad) 5px}
 footer{padding:13px var(--pad) calc(18px + env(safe-area-inset-bottom));position:absolute;inset:auto 0 0;pointer-events:none}
 footer>[data-flow]{pointer-events:auto}
@@ -107,7 +109,7 @@ header:has(#search:is([data-flow-state="opening"],[data-flow-state="open"])) #mo
  </div>
 </div>
 </header>
-<p id="status" role="status"></p>
+<p id="status" role="status"><span id="scope"></span> <span id="total"></span></p>
 <section id="items" aria-label="Список заметок"></section>
 <footer>
 <div data-flow id="filter">

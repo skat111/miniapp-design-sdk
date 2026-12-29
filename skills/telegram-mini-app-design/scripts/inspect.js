@@ -28,6 +28,60 @@
     clipped: [],
     count: controls.length,
   };
+  // Check decoded UI strings, including decorative text hidden from
+  // assistive technology. Report the source without copying private text.
+  const middleDot = String.fromCodePoint(0xb7);
+  const hits = (results.middleDots = []);
+  function checkCopy(el, source, value) {
+    if (value?.includes(middleDot)) {
+      hits.push({ element: el.localName, id: el.id, source });
+    }
+  }
+  checkCopy(document.documentElement, "document.title", document.title);
+  function scanCopy(container) {
+    for (const el of container.querySelectorAll("*")) {
+      if (
+        el.matches("script,style,noscript,template,head *,input[type=hidden]")
+      )
+        continue;
+      if (el.shadowRoot) scanCopy(el.shadowRoot);
+      const css = style(el);
+      if (css.display === "none" || css.visibility !== "visible") continue;
+      if (
+        !el.getClientRects().length &&
+        css.display !== "contents" &&
+        !el.matches("option, optgroup, svg title")
+      )
+        continue;
+      for (const node of el.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE) checkCopy(el, "text", node.data);
+      }
+      for (const name of [
+        "placeholder",
+        "aria-placeholder",
+        "aria-label",
+        "aria-description",
+        "aria-valuetext",
+        "aria-roledescription",
+        "alt",
+        "title",
+        "label",
+      ])
+        checkCopy(el, name, el.getAttribute(name));
+      if (el.matches("input:is([type=button],[type=submit],[type=reset])"))
+        checkCopy(el, "value", el.value);
+      for (const pseudo of ["::before", "::after", "::marker"]) {
+        const part = getComputedStyle(el, pseudo);
+        if (
+          part.content !== "none" &&
+          part.content !== "normal" &&
+          part.display !== "none" &&
+          part.visibility === "visible"
+        )
+          checkCopy(el, pseudo, part.content);
+      }
+    }
+  }
   const role = (el) => el.getAttribute("role") || el.tagName.toLowerCase();
   for (const [i, el] of controls.entries()) {
     const r = el.getBoundingClientRect(),
@@ -175,6 +229,7 @@
     if (!styles.has(e)) styles.set(e, getComputedStyle(e));
     return styles.get(e);
   }
+  scanCopy(document);
   const positionCache = new Map();
   function positioned(parent) {
     if (!positionCache.has(parent))

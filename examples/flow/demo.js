@@ -28,8 +28,8 @@ function draw() {
   if (!list.includes(selected)) selected = list[0];
   $("#delete [data-flow-key]").disabled = !selected;
   $("#delete p").textContent = selected?.[0] || "";
-  $("#status").textContent =
-    (onlyStars ? "Избранное" : "Все заметки") + " · " + list.length;
+  $("#scope").textContent = onlyStars ? "Избранное" : "Все заметки";
+  $("#total").textContent = String(list.length);
   items.replaceChildren();
   if (!list.length) items.innerHTML = '<p class="empty">Нет заметок</p>';
   for (const entry of list) {

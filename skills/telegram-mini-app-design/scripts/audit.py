@@ -241,6 +241,8 @@ def pair(light, dark):
 
 
 def classify(item):
+    if item.get("middleDots"):
+        item["failures"].append("forbidden-middle-dot")
     for k in ("errors", "overflow", "unlabeled"):
         if item.get(k):
             item["failures"].append(k)
@@ -392,12 +394,12 @@ def write_report(folder, report):
         save("review-next.json", template)
     gallery = [
         """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Mini App · Review</title>
+    <title>Mini App Review</title>
     <style>*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1450px;background:#eeeef1;color:#121216;font:15px/1.45 system-ui}
     h1{letter-spacing:-.04em;margin:0}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-    article{min-width:0}img{max-width:100%;border-radius:16px;box-shadow:0 6px 18px #0001}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    article{min-width:0}h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}img{max-width:100%;border-radius:16px;box-shadow:0 6px 18px #0001}pre{white-space:pre-wrap;overflow-wrap:anywhere}
     b{color:#9e1d26}details{margin-top:12px}summary{cursor:pointer}a{color:inherit}@media(max-width:680px){main{grid-template-columns:1fr}}</style>
-    <h1>Mini App · Review</h1><p>Compare the two themes. Inspect flags and verify the outcome of every action.</p><main>"""
+    <h1>Mini App Review</h1><p>Compare the two themes. Inspect flags and verify the outcome of every action.</p><main>"""
     ]
     for label, row in report.items():
         tag = "b" if row["failures"] else "span"
@@ -405,7 +407,7 @@ def write_report(folder, report):
             "Review" if row["warnings"] else "Inspected"
         )
         gallery.append(
-            f"<article><h3>{label} · <{tag}>{html.escape(status)}</{tag}></h3>"
+            f"<article><h3>{label} <{tag}>{html.escape(status)}</{tag}></h3>"
         )
         if row.get("png"):
             gallery.append(

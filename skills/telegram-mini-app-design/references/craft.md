@@ -1,5 +1,9 @@
 # Composition, type and motion
 
+## Interface copy
+
+Exclude U+00B7 from titles, controls, captions, prices, dates, counters, placeholders, notifications, accessible names and generated content. Group a section label and its count with a small CSS gap. Combine related facts naturally, as in “Крытый корт с покрытием хард”. Check the final text after translation and formatting. Preserve stored user data.
+
 ## Give the product its own character
 
 Start with a short design decision you could defend from the actual task. Identify the first object the eye should land on, what belongs within thumb reach and what stays still as the user acts. On a new screen, compare alternatives by how quickly someone can recognize the primary content, reach an action and see its result.

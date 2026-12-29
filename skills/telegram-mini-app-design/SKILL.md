@@ -7,6 +7,8 @@ description: Design, implement, restyle or review Telegram Mini Apps (TMA, Teleg
 
 Use exactly two visual themes, white and dark. Keep glass and controls neutral in both. Do not introduce additional themes or a palette picker. Verify both themes on the same screens.
 
+Never use the middle dot (U+00B7) anywhere in the interface. This is a hard failure, including when generated through entities, escapes, localization or CSS. Separate metadata with layout and spacing, or rewrite it as a short phrase. Do not substitute a decorative bullet. Check every authored UI state before handoff.
+
 Identify what the person came to do, what they need to see to decide, and which actions Telegram already provides. Inspect the project's shared components and existing screens before choosing new patterns.
 
 Start a catalog with the items and the controls needed to compare them. Do not invent featured listings, promotional artwork, crowns, icon-and-caption overlines or “item of the day” sections. Check [Deslop UI for Telegram](references/deslop-ui.md) before choosing the layout.

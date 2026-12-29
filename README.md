@@ -2,7 +2,7 @@
 
 Скилл для Codex, который помогает спроектировать Telegram Mini App, собрать интерфейс и проверить, удобно ли им пользоваться на телефоне. Работает с новыми проектами и существующими приложениями.
 
-[Установка](#установка) · [Анимация](#из-кнопки-в-меню) · [Пример](#пример) · [Проверка интерфейса](#проверка-интерфейса) · [English](docs/english.md)
+[Установка](#установка) &emsp; [Анимация](#из-кнопки-в-меню) &emsp; [Пример](#пример) &emsp; [Проверка интерфейса](#проверка-интерфейса) &emsp; [English](docs/english.md)
 
 <p align="center">
   <img src="docs/booking.png" width="740" alt="Бронирование корта в белой и тёмной темах. Выбор длительности меняет итоговую стоимость.">
@@ -37,7 +37,7 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 ## Из кнопки в меню
 
-[Открыть файл демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) · [Код и подключение](skills/telegram-mini-app-design/references/flow.md)
+[Открыть файл демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) &emsp; [Код и подключение](skills/telegram-mini-app-design/references/flow.md)
 
 Скачайте HTML и откройте его в браузере. Нажмите на три точки, проведите пальцем до пункта и отпустите. Меню вырастет из кнопки и соберётся обратно. В демо также есть поиск, фильтр, настройка размера текста, добавление и подтверждение удаления. Данные вымышленные и сбрасываются при перезагрузке.
 
@@ -51,7 +51,7 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 <img src="docs/lens.gif" width="390" alt="Изменение размера текста и переключение жирного начертания в заметках">
 
-[Как подключить оба элемента](skills/telegram-mini-app-design/references/lens.md) · [Стили](skills/telegram-mini-app-design/assets/lens.css) · [Модуль](skills/telegram-mini-app-design/assets/lens.mjs)
+[Как подключить оба элемента](skills/telegram-mini-app-design/references/lens.md) &emsp; [Стили](skills/telegram-mini-app-design/assets/lens.css) &emsp; [Модуль](skills/telegram-mini-app-design/assets/lens.mjs)
 
 ## Что входит
 
@@ -84,13 +84,13 @@ python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.h
 
 Откройте `work/review/index.html`. В отчёте будут снимки в двух темах, результаты действий и замечания. Аудитор проверяет, в частности, размер кнопок, перекрытия, читаемость текста на простом фоне и итог после нажатия. Стекло и сложные подложки оцениваются по снимкам. Клавиатуру, вибрацию и системные жесты проверяйте отдельно в Telegram на устройстве.
 
-[Формат сценариев и разбор результатов](skills/telegram-mini-app-design/references/audit.md) · [Готовые сценарии](examples/booking/flows.json) · [Инструкции скилла](skills/telegram-mini-app-design/SKILL.md)
+[Формат сценариев и разбор результатов](skills/telegram-mini-app-design/references/audit.md) &emsp; [Готовые сценарии](examples/booking/flows.json) &emsp; [Инструкции скилла](skills/telegram-mini-app-design/SKILL.md)
 
 ## Источники и лицензии компонентов
 
-- [Liquid Glass](https://github.com/bilalgursen/liquid-glass) · [MIT](skills/telegram-mini-app-design/assets/liquid-glass/LICENSE)
-- [Heroicons](https://heroicons.com/) · [MIT](skills/telegram-mini-app-design/assets/heroicons/LICENSE)
-- [Deslop UI](https://github.com/gwevans/skills) · [MIT](skills/telegram-mini-app-design/references/LICENSE-deslop-ui.txt)
-- Onest, Golos Text, Manrope · [SIL Open Font License](skills/telegram-mini-app-design/assets/fonts/OFL.txt)
-- [Telegram WebApp SDK](https://telegram.org/js/telegram-web-app.js?65) · [Документация Telegram](https://core.telegram.org/bots/webapps)
+- [Liquid Glass](https://github.com/bilalgursen/liquid-glass), [MIT](skills/telegram-mini-app-design/assets/liquid-glass/LICENSE)
+- [Heroicons](https://heroicons.com/), [MIT](skills/telegram-mini-app-design/assets/heroicons/LICENSE)
+- [Deslop UI](https://github.com/gwevans/skills), [MIT](skills/telegram-mini-app-design/references/LICENSE-deslop-ui.txt)
+- Onest, Golos Text, Manrope, [SIL Open Font License](skills/telegram-mini-app-design/assets/fonts/OFL.txt)
+- [Telegram WebApp SDK](https://telegram.org/js/telegram-web-app.js?65), [Документация Telegram](https://core.telegram.org/bots/webapps)
 - [Open UI](https://github.com/21ar/open-ui) используется как каталог примеров. Записи сторонних приложений не включены.

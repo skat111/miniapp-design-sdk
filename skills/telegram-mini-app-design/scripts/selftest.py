@@ -64,6 +64,14 @@ def cli_test(folder):
         in invoke("--score", folder / "red/review.json", expected=1),
         "red score",
     )
+    broken_copy = audit(
+        "separator",
+        HEAD + "<p>Today &middot; 10</p>",
+        {"start": []},
+        1,
+    )
+    for row in broken_copy.values():
+        check(row["failures"] == ["forbidden-middle-dot"], row)
     live = """<button onclick="document.querySelector('output').textContent='42'">Calculate</button><output>0</output>"""
 
     def calc(value):
@@ -106,6 +114,23 @@ def visual_tests(page):
         page.set_content(HEAD + body)
         return page.evaluate(INSPECT, None)
 
+    copy = inspect(
+        r"""<title>Test &#183; Demo</title>
+        <style>.count::before{content:'\00b7'}</style>
+        <p>One <b>two</b> &#xb7; three</p>
+        <button aria-label="Time &middot; Place">Open</button>
+        <span aria-hidden="true" class="count">10</span>
+        <input aria-label="Search" placeholder="Search &#183; filter">
+        <script>document.querySelector("p").title=String.fromCharCode(183)</script>"""
+    )
+    check(
+        {hit["source"] for hit in copy["middleDots"]}
+        == {"text", "document.title", "aria-label", "placeholder", "::before", "title"},
+        copy,
+    )
+    clean = inspect("""<span>All notes</span> <span>10</span>
+        <button aria-label="More">…</button><script>const example=String.fromCodePoint(183)</script>""")
+    check(not clean["middleDots"], clean)
     flags = inspect("""<main><header><h1>Привет, Иван</h1></header>
     <div class=promo style="height:100px"><h2><svg width=18 height=18 class=crown aria-hidden=true></svg>Номер дня</h2><img alt="SIM карта"></div>
     <div class=price><svg height="12" width="12"></svg>0,12</div>
