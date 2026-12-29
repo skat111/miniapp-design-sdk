@@ -1,0 +1,417 @@
+@font-face {
+  font-family: Onest;
+  src: url(data:font/woff2;base64,FONT_DATA) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #121214;
+  --muted: #525258;
+  --line: #1212181a;
+  --frost: #ffffffcf;
+  --rim: #ffffffd9;
+  --low: #82828d24;
+  --land: #eeece9;
+  --road: #fff;
+  --house: #e0dfdd;
+  --outline: #dddcd9;
+  --water: #a4d7f7;
+  --park: #bee4bd;
+  --trees: #a7d7a7;
+  --yard: #dce8d9;
+  --label: #787573;
+  --park-name: #427955;
+  --river-name: #35749b;
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --ink: #fafafa;
+  --muted: #c1c1c9;
+  --line: #ffffff21;
+  --frost: #19191aea;
+  --rim: #ffffff40;
+  --low: #ffffff1d;
+  --land: #28292e;
+  --road: #464951;
+  --house: #34353a;
+  --outline: #191a1d;
+  --water: #173c59;
+  --park: #254537;
+  --trees: #2e5441;
+  --yard: #303e38;
+  --label: #b8b8ba;
+  --park-name: #a2cfab;
+  --river-name: #91bfdb;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font:
+    450 16px/1.35 Onest,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  background: var(--land);
+  margin: 0;
+  overflow: hidden;
+}
+main {
+  position: relative;
+  height: 100vh;
+  height: var(--tg-viewport-stable-height, 100dvh);
+}
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  color: inherit;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 44px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button:active {
+  opacity: 0.78;
+}
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+button svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+#places {
+  --sheet-low: 187px;
+}
+#times {
+  --sheet-mid: calc(442px + var(--sheet-bottom));
+  --sheet-tint: 0.96;
+}
+/* Both sheets start with plain headings. Keep the 44px target for the grip. */
+[data-sheet-grip] {
+  margin-bottom: -12px;
+}
+#places [data-sheet-track] {
+  width: min(100%, 500px);
+  margin-inline: auto;
+}
+[data-sheet-body] {
+  padding-inline: clamp(23px, 7vw, 32px);
+}
+#map {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% - var(--_rest));
+  margin: auto;
+  width: min(100%, 600px);
+}
+.city {
+  overflow: visible;
+  width: 100%;
+  height: max(100%, min(100vw, 585px));
+  position: absolute;
+  top: 46%;
+  transform: translateY(-46%);
+}
+.labels span {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-17deg);
+  font-weight: 550;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--label);
+  text-shadow: 0 0 3px var(--land);
+}
+.labels .park {
+  top: min(37%, calc(45% - 38px));
+  left: 54%;
+  color: var(--park-name);
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 4px var(--park);
+}
+.labels .river {
+  top: 68%;
+  left: 33%;
+  transform: translate(-50%, -50%) rotate(42deg);
+  color: var(--river-name);
+  text-shadow: none;
+  font-style: italic;
+  letter-spacing: 1.2px;
+}
+.labels .old {
+  left: 54%;
+  top: 19%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+.labels .street {
+  left: 16%;
+  top: 34%;
+  transform: translate(-50%, -50%) rotate(25deg);
+}
+.labels .avenue {
+  left: 55%;
+  top: 92%;
+  transform: translate(-50%, -50%) rotate(30deg);
+}
+.glass {
+  background: var(--frost);
+  box-shadow:
+    inset 0 1px 1px var(--rim),
+    0 2px 6px #0001,
+    0 6px 16px #0001;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+#theme {
+  position: absolute;
+  top: calc(14px + var(--sheet-top));
+  right: max(15px, env(safe-area-inset-right));
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  padding: 0 13px;
+  font-size: 16px;
+  letter-spacing: -0.038em;
+  font-weight: 630;
+  white-space: nowrap;
+}
+.pin[aria-pressed="true"],
+.primary,
+[aria-pressed="true"].choice {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow:
+    inset 0 1px 1.5px #fff5,
+    inset 0 0 0 1px #8883,
+    0 4px 12px #0001;
+}
+.pin[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+#when {
+  font-size: clamp(21px, 5.9vw, 25px);
+  letter-spacing: -0.048em;
+  line-height: 1.2;
+  font-weight: 640;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+  font-weight: 620;
+  margin: 28px 0 4px;
+}
+#when {
+  margin: 0;
+}
+.line,
+dl div,
+.alternative {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#price {
+  font-weight: 590;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.sub,
+.note,
+dt,
+.alternative small,
+#summary {
+  font-size: 14px;
+  color: var(--muted);
+}
+.sub {
+  margin: 5px 0 18px;
+}
+.primary {
+  width: 100%;
+  height: 52px;
+  border-radius: 28px;
+  font-size: 17px;
+  font-weight: 590;
+}
+.primary:disabled {
+  background: var(--low);
+  box-shadow: none;
+  color: var(--muted);
+  cursor: default;
+}
+dl div,
+.alternative {
+  min-height: 50px;
+  border-bottom: 1px solid var(--line);
+}
+dd {
+  font-size: 15px;
+  text-align: right;
+}
+.alternative {
+  width: 100%;
+  padding-block: 14px;
+  text-align: left;
+}
+.alternative strong {
+  font-weight: 560;
+}
+.alternative small {
+  display: block;
+  margin-top: 3px;
+}
+.alternative svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+}
+.note {
+  margin: 18px 0 0;
+  line-height: 1.43;
+}
+#receipt {
+  margin-top: 20px;
+  font-size: 15px;
+}
+#receipt svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+#days,
+#hours {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+  grid-template-columns: repeat(5, 1fr);
+}
+#hours {
+  grid-template-columns: repeat(3, 1fr);
+}
+.choice {
+  background: var(--low);
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 520;
+}
+.choice small {
+  display: block;
+  font-size: 12px;
+  font-weight: 450;
+}
+#days button {
+  height: 58px;
+}
+#total {
+  font-size: 19px;
+  font-weight: 620;
+}
+#confirm {
+  margin-top: 14px;
+}
+#times .note {
+  margin-top: 11px;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 359px) {
+  #price {
+    font-size: 14px;
+  }
+  .pin {
+    font-size: 15px;
+    padding-inline: 11px;
+  }
+  .labels span {
+    font-size: 11px;
+  }
+  #summary {
+    font-size: 13px;
+  }
+  #total {
+    font-size: 17px;
+  }
+}
+@media (max-height: 520px) {
+  .labels span {
+    display: none;
+  }
+  #places {
+    --sheet-low: 157px;
+  }
+  #places h1 {
+    font-size: 20px;
+  }
+  #places .sub {
+    margin: 3px 0 7px;
+  }
+  #places .primary {
+    height: 44px;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .labels .street,
+  .labels .avenue,
+  .labels .river {
+    display: none;
+  }
+}
+@media (max-height: 355px) {
+  #places .sub {
+    display: none;
+  }
+  #places .primary {
+    margin-top: 8px;
+  }
+  .pin {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .glass {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

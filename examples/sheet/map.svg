@@ -1,0 +1,47 @@
+<svg class="city" aria-hidden="true" viewBox="0 0 420 500" preserveAspectRatio="none">
+  <defs>
+    <pattern id="district" width="172" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <path fill="var(--land)" d="M0 0H172V140H0Z"/>
+      <path stroke="var(--road)" stroke-width="5" fill="none" d="M0 0H172V140H0ZM0 68H172M103 0V68M57 68V140M122 68V140"/>
+      <path stroke="var(--house)" stroke-linejoin="round" stroke-linecap="round" stroke-width="7" fill="none" d="M11 33V11H33M43 11H57M81 11H93V27M30 58H11V47M47 58H71M91 51V43M114 11H134V22M162 12V34M160 53H143M126 54H113V36M11 79H45M11 97V128H26M46 111V131M69 79V102M91 79H111V98M83 129H111V111M134 80H162V92M135 98V118M161 112V130H138"/>
+      <path fill="var(--yard)" d="M24 21H69V47H24ZM80 88H100V114H80ZM18 90H39V115H18Z"/>
+    </pattern>
+    <path id="water" d="M-800 330C-280 318 -170 226 2 273S164 480 378 357S813 -86 1370 -70"/>
+    <path id="streets" d="M-1150 461L132 75Q194 54 238 -26M-1030 661L71 385Q210 351 330 443L1266 1130M301 -128L398 203Q423 276 495 258L1455 -42M163 796L82 506Q58 425 105 376L361 98Q402 48 612 -9"/>
+    <path id="bridge" d="M-900 -240L159 212Q245 246 275 348L389 731"/>
+    <g id="tree">
+      <circle r="6"/><circle cx="7" cy="3" r="5"/><circle cx="8" cy="-6" r="4"/>
+    </g>
+    <g id="court" fill="#65b693" stroke="#f4fff8" stroke-width=".8">
+      <rect width="14" height="26" rx="1"/><path fill="none" d="M2 0V26M12 0V26M2 6H12M2 20H12M7 6V20M0 13H14"/>
+    </g>
+  </defs>
+  <rect x="-2000" y="-400" width="4500" height="1800" fill="url(#district)"/>
+  <g fill="var(--park)">
+    <path d="M-44 35L114 -10Q119 42 98 62L-35 93Z M142 160Q278 146 356 229L321 298Q286 324 210 304L130 269Q79 228 142 160Z M350 430L606 322L632 442L454 498Z"/>
+    <ellipse cx="474" cy="121" rx="49" ry="78" transform="rotate(-17 474 121)"/>
+    <path d="M-300 178Q-85 212 17 269T181 371L168 432L-81 312Z"/>
+  </g>
+  <g stroke="var(--road)" fill="none" stroke-width="2.5">
+    <path d="M168 151Q145 249 334 273M132 190L293 322M202 169Q217 264 162 290M275 193Q333 216 290 304M19 11L66 74M7 254L164 367"/>
+  </g>
+  <g fill="var(--trees)">
+    <use href="#tree" x="170" y="188"/><use href="#tree" x="145" y="249"/>
+    <use href="#tree" x="216" y="282"/><use href="#tree" x="264" y="300"/>
+    <use href="#tree" x="309" y="260"/><use href="#tree" x="230" y="172"/>
+    <use href="#tree" x="23" y="48"/><use href="#tree" x="83" y="50"/>
+    <use href="#tree" x="373" y="443"/><use href="#tree" x="379" y="472"/>
+  </g>
+  <g fill="none">
+    <use href="#water" stroke="var(--yard)" stroke-width="74"/>
+    <use href="#water" stroke="var(--road)" stroke-width="52"/>
+    <use href="#water" stroke="var(--water)" stroke-width="46"/>
+    <use href="#streets" stroke="var(--outline)" stroke-width="13"/>
+    <use href="#streets" stroke="var(--road)" stroke-width="10"/>
+    <use href="#bridge" stroke="var(--outline)" stroke-width="16"/>
+    <use href="#bridge" stroke="var(--road)" stroke-width="13"/>
+    <use href="#bridge" stroke="var(--land)" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(219 253) rotate(19)"><use href="#court"/><use href="#court" x="15"/></g>
+  <g transform="translate(85 107) rotate(-17)"><use href="#court"/><use href="#court" x="15"/></g>
+</svg>

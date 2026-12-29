@@ -27,6 +27,8 @@ For visual work use [Composition, type and motion](references/craft.md). Inspect
 
 When a selected row, tile or search result opens its own screen, [expand the item into the detail view](references/detail.md) by default. Keep the cover, number or other identifying feature sharp. Let the supporting content follow it out of soft focus. Reverse into the same row on Back and preserve the list position. Use one transition for the tap and interactive return. Skip a separate page slide.
 
+For a map, photo or workspace with a persistent preview, or a cart, extended filters or multi-step booking opened from a button, use the [floating bottom sheet](references/sheet.md). Let it snap at a middle height and expand into a solid scrollable page. Keep the handle close to the top edge. A modal sheet can be swiped away. Keep the persistent sheet available at its lowest stop. Preserve the underlying view.
+
 For a primary action that opens a short task such as booking a slot, renaming a list or confirming an order, default to the [button that grows into a dialog](references/grow.md). Keep one measured surface. Grow it under the finger, align the confirmation with the original button and guard each new step for at least 500 ms. Return to the same button on success or dismissal. Respect host-owned checkout.
 
 For a compact menu, search field, slider or popover revealed from a trigger, default to the [liquid expansion from the trigger](references/flow.md). Morph the actual button into one connected glass surface and back. Open on press, support press-drag-release for ordinary choices and require a separate activation for consequential actions. Keep full sheets swipeable and respect reduced motion. Verify both directions and cancellation.

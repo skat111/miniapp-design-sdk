@@ -1,6 +1,6 @@
 # Grow an action into a dialog
 
-Use this pattern for a primary action that needs a short review, an optional edit and a separate confirmation. The original button becomes the entire window, then returns to the same position. Keep [Flow](flow.md) for compact menus and drag selection. Use a [sheet](interaction.md) or dedicated route when a task needs extended scrolling or navigation. Never attach both transitions to one control.
+Use this pattern for a primary action that needs a short review, an optional edit and a separate confirmation. The original button becomes the entire window, then returns to the same position. Keep [Flow](flow.md) for compact menus and drag selection. Use a [sheet](sheet.md) or dedicated route when a task needs extended scrolling or navigation. Never attach both transitions to one control.
 
 Choose the interaction by the size of the task. “Rename” can become a prefilled field and Save, “Book” can become a time review and Confirm, “Share” can become access choices and Create link. The checkout demo is one example. Keep its card fields and payment language out of unrelated flows. A direct action with no second step should stay a direct action.
 

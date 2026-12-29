@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Теннисные корты</title>
+    <script>
+      /*SDK*/
+    </script>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <!--ICONS-->
+    </svg>
+    <main>
+      <section data-sheet id="places" aria-label="Корты на карте">
+        <div data-sheet-under>
+          <div id="map">
+            <!--MAP-->
+            <div class="labels" aria-hidden="true">
+              <span class="park">Липовый парк</span>
+              <span class="river">Сосна</span>
+              <span class="old">Старый город</span>
+              <span class="street">ул. Мастеров</span>
+              <span class="avenue">Школьная ул.</span>
+            </div>
+            <div
+              id="pins"
+              role="group"
+              aria-label="Выбрать корт на карте"
+            ></div>
+          </div>
+          <button id="theme" class="glass" aria-label="Тёмная тема">
+            <svg aria-hidden="true"><use href="#MoonIcon" /></svg>
+          </button>
+        </div>
+        <div data-sheet-track>
+          <div data-sheet-card>
+            <button type="button" data-sheet-grip></button>
+            <div data-sheet-body>
+              <div class="line" aria-live="polite">
+                <h1 id="name"></h1>
+                <div id="price"></div>
+              </div>
+              <p class="sub" id="address"></p>
+              <button id="reserve" class="primary" aria-haspopup="dialog">
+                Выбрать время
+              </button>
+              <p id="receipt" role="status" hidden></p>
+              <h2>О корте</h2>
+              <dl>
+                <div>
+                  <dt>Покрытие</dt>
+                  <dd id="surface"></dd>
+                </div>
+                <div>
+                  <dt>Часы работы</dt>
+                  <dd>08:00–22:00</dd>
+                </div>
+                <div>
+                  <dt>Инвентарь</dt>
+                  <dd id="gear"></dd>
+                </div>
+                <div>
+                  <dt>Условия</dt>
+                  <dd id="hall"></dd>
+                </div>
+              </dl>
+              <h2>Другие корты</h2>
+              <div id="near"></div>
+              <p class="note">
+                Карта и клубы вымышлены. Запись работает только в демо и
+                сбрасывается при перезагрузке.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <dialog data-sheet id="times" aria-labelledby="when">
+        <div data-sheet-track>
+          <div data-sheet-card>
+            <button type="button" data-sheet-grip></button>
+            <div data-sheet-body>
+              <h2 id="when"></h2>
+              <p class="sub">Выберите начало игры на один час</p>
+              <div id="days" role="group" aria-label="Дата игры"></div>
+              <div id="hours" role="group" aria-label="Начало игры"></div>
+              <div class="line" aria-live="polite">
+                <span id="summary"></span><strong id="total"></strong>
+              </div>
+              <button id="confirm" class="primary" disabled>Подтвердить</button>
+              <p class="note">Демо без оплаты и настоящей брони.</p>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <script type="module">
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

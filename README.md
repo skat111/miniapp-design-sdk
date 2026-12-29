@@ -56,6 +56,14 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 [Исходники и тесты](examples/reader) &emsp; [Проверка всех жестов](skills/telegram-mini-app-design/references/audit.md#native-interaction-checks)
 
+## Шторка над картой
+
+[Скачайте демо теннисных кортов](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/sheet-demo.html) и откройте файл в браузере. Нажмите на цену на карте. Потяните карточку вверх до середины и ещё раз вверх, чтобы развернуть страницу. Внизу шторка парит над картой, а наверху занимает всю рабочую область. Нажатие на ручку меняет высоту.
+
+Нажмите «Выбрать время». Вторую шторку можно смахнуть вниз, закрыть нажатием на ручку, на область вокруг неё или клавишей Escape. Даты и время можно менять. Карта вымышленная, запись работает локально до перезагрузки.
+
+[Как подключить шторку](skills/telegram-mini-app-design/references/sheet.md) &emsp; [Исходники демо](examples/sheet) &emsp; [Проверка жестов](skills/telegram-mini-app-design/scripts/test_sheet.py)
+
 ## Из кнопки в меню
 
 [Открыть файл демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) &emsp; [Код и подключение](skills/telegram-mini-app-design/references/flow.md)
@@ -120,6 +128,8 @@ python -m pip install playwright pillow
 python -m playwright install chromium webkit
 python skills/telegram-mini-app-design/scripts/check_skill.py --browser chromium
 python skills/telegram-mini-app-design/scripts/check_skill.py --browser webkit
+python examples/sheet/build.py
+python examples/sheet/test_demo.py
 python examples/reader/build.py
 python examples/reader/test_reader.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review

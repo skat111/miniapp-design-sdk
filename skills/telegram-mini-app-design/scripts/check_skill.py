@@ -19,6 +19,7 @@ TESTS = (
     "grow",
     "lens",
     "navigation",
+    "sheet",
     "theme",
     "viewport",
 )

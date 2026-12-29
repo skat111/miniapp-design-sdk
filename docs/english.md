@@ -35,6 +35,10 @@ Try opening a story near the bottom of the list. Its cover stays sharp as the de
 
 The demo uses local storage for preferences and favorites. A simulated save shows busy and success states. Append `#slow` and reload to try the skeleton fixture. Host haptics require a supported Telegram client and SDK. [Source](../examples/reader) and [interaction checks](../skills/telegram-mini-app-design/references/audit.md#native-interaction-checks).
 
+## Floating bottom sheet
+
+[Download the offline court map](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/sheet-demo.html). Choose a price on the map. Pull the glass preview to the middle stop, then flick it up into a scrollable page. Choose a time to try a dismissible dialog. Use the handle, drag or press Escape. The fictional booking only lasts until reload. [Usage guide](../skills/telegram-mini-app-design/references/sheet.md) and [demo source](../examples/sheet).
+
 ## Liquid expansion
 
 [Download the offline demo](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) and open it in a browser. Press the ellipsis, slide to an item and release. Search, font size, filter, creation and deletion confirmation use the same transition. The demo only modifies temporary sample notes.
@@ -76,6 +80,8 @@ python -m pip install playwright pillow
 python -m playwright install chromium webkit
 python skills/telegram-mini-app-design/scripts/check_skill.py --browser chromium
 python skills/telegram-mini-app-design/scripts/check_skill.py --browser webkit
+python examples/sheet/build.py
+python examples/sheet/test_demo.py
 python examples/reader/build.py
 python examples/reader/test_reader.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
