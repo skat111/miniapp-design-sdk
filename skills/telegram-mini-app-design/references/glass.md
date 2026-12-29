@@ -45,6 +45,8 @@ Make the glass visible across the entire control family. Keep text sharp. Let re
 
 ## Floating bottom capsule
 
+For an app-owned capsule, use [the draggable dock](navigation.md) or adapt the same behavior in the existing glass kit. Avoid mounting two drag controllers on one surface.
+
 Follow the [Apple tab bar pattern](https://developer.apple.com/design/human-interface-guidelines/tab-bars) for apps with multiple top-level destinations. Keep the capsule centered above the bottom edge with space at both sides. Prefer three to five short, stable destinations when the product has that many. Keep one-screen flows focused without inventing sections. Keep commands like Pay or Create separate from destinations.
 
 - Use one continuous rounded body. Place a Heroicon above each short label. Move a single inset pill to the selected item, changing the symbol from outline to solid. Preserve the label and slot width during selection.

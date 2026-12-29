@@ -37,6 +37,12 @@ Copy [lens.css](../assets/lens.css) and [lens.mjs](../assets/lens.mjs) together.
 
 Preview a range on `input`. Save on `change` and send at most one optional host haptic per committed choice. Cancel restores the starting value. After directly assigning `checked` or `value` from app state, call the corresponding instance's `sync()` or `sync(true)` to snap. Call `destroy()` on unmount. If a framework owns the component, mount the helper on a stable wrapper with one input, or implement the same behavior in the project's existing control. Keep one gesture owner per control.
 
+## Magnetic range stops
+
+Give a few meaningful presets a gentle pull while keeping intermediate values selectable. For a 1–90 day range with a one-day step, use `new GlassControl(root, { stops: [7, 14, 30, 90] })` or `data-lens-stops="7 14 30 90"` on the wrapper. Omit stops for precise entry or where no value deserves emphasis.
+
+On a direct range gesture, a continuous curve pulls toward each valid mark within at most 14 CSS px on either side. Neighboring zones never overlap. The helper calculates positions once per gesture and derives every movement from the original touch, so a reversal releases naturally. The real input still owns its range and step. Keyboard arrows, resets, external Flow gestures and programmatic updates preserve their native values. Never fire a save or a haptic just for crossing a stop.
+
 ## Geometry and behavior
 
 - Keep at least 44 CSS px of touch height. The switch uses a 64 × 28 track, 24 px travel and a 36 × 24 resting thumb that grows to 54 × 36 on hold. The track copy scales around the thumb center by 0.8 on switches and 0.9 on ranges. These are adjustable project defaults.

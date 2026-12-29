@@ -2,7 +2,7 @@
 
 Скилл для Codex, который помогает спроектировать Telegram Mini App, собрать интерфейс и проверить, удобно ли им пользоваться на телефоне. Работает с новыми проектами и существующими приложениями.
 
-[Установка](#установка) &emsp; [Меню](#из-кнопки-в-меню) &emsp; [Кнопка в окно](#из-кнопки-в-окно) &emsp; [Смена темы](#смена-темы) &emsp; [Пример](#пример) &emsp; [Проверка интерфейса](#проверка-интерфейса) &emsp; [English](docs/english.md)
+[Открыть демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/reader-demo.html) &emsp; [Установка](#установка) &emsp; [Меню](#из-кнопки-в-меню) &emsp; [Кнопка в окно](#из-кнопки-в-окно) &emsp; [Смена темы](#смена-темы) &emsp; [Пример](#пример) &emsp; [Проверка интерфейса](#проверка-интерфейса) &emsp; [English](docs/english.md)
 
 <p align="center">
   <img src="docs/booking.png" width="740" alt="Бронирование корта в белой и тёмной темах. Выбор длительности меняет итоговую стоимость.">
@@ -34,6 +34,20 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 строка над меню? Сохраняется ли позиция после возврата? Покажи проблемы
 на скриншотах и повтори проверку после исправлений.
 ```
+
+## Попробовать жесты
+
+[Скачайте рассказы](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/reader-demo.html) и откройте HTML в браузере. Это автономное демо. В нём 16 миниатюр с векторными обложками.
+
+- Проведите пальцем по стеклянной капсуле. Вернитесь к предыдущей вкладке, затем коснитесь её ещё раз. Откройте рассказ и потяните от левого края. [Навигация](skills/telegram-mini-app-design/references/navigation.md)
+- Пролистайте каталог вниз и немного вверх. Введите название. При появлении клавиатуры под поиском останутся результаты и доступная кнопка. [Поиск и клавиатура](skills/telegram-mini-app-design/references/viewport.md)
+- Удерживайте обложку, доведите палец до «В избранное» и отпустите. Для мыши и клавиатуры рядом есть кнопка с тремя точками. [Контекстное меню](skills/telegram-mini-app-design/references/context.md)
+- Уберите рассказ из избранного. Удержание приостанавливает таймер, свайп убирает сообщение, «Вернуть» отменяет действие. Проверьте анимации сердца, шестерёнки и стрелки. [Обратная связь](skills/telegram-mini-app-design/references/feedback.md)
+- В настройках попробуйте [магнитный ползунок](skills/telegram-mini-app-design/references/lens.md). При сохранении в кнопке появятся индикатор и галочка. Для демонстрации ожидания загрузки добавьте `#slow` к адресу файла и перезагрузите страницу.
+
+Демо хранит избранное и настройки в браузере. Запись настроек имитирует задержку ответа. Вибрация требует поддерживаемого клиента Telegram с подключённым SDK. При занятом системном жесте используйте кнопку возврата.
+
+[Исходники и тесты](examples/reader) &emsp; [Проверка всех жестов](skills/telegram-mini-app-design/references/audit.md#native-interaction-checks)
 
 ## Из кнопки в меню
 
@@ -100,6 +114,8 @@ python -m playwright install chromium
 python skills/telegram-mini-app-design/scripts/selftest.py
 python skills/telegram-mini-app-design/scripts/test_flow.py
 python skills/telegram-mini-app-design/scripts/test_theme.py
+python examples/reader/build.py
+python examples/reader/test_reader.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
 ```
 

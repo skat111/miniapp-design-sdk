@@ -1,0 +1,159 @@
+[data-context-key],
+[data-context-main] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+dialog[data-context-dialog] {
+  --context-surface: rgb(255 255 255 / 0.94);
+  --context-active: rgb(5 5 10 / 0.08);
+  --context-line: rgb(10 10 20 / 0.1);
+  --context-ink: #161618;
+  --context-opaque: #fff;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  padding: max(
+      12px,
+      env(safe-area-inset-top),
+      var(--tg-content-safe-area-inset-top, 0px)
+    )
+    0
+    max(
+      12px,
+      env(safe-area-inset-bottom),
+      var(--tg-content-safe-area-inset-bottom, 0px)
+    );
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: transparent;
+  color: var(--context-ink);
+  font: inherit;
+  box-shadow: none;
+  border-radius: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+dialog[data-context-dialog][data-theme="dark"] {
+  --context-opaque: #1e1e21;
+  --context-active: rgb(255 255 255 / 0.11);
+  --context-line: rgb(255 255 255 / 0.12);
+  --context-ink: #fafafa;
+  --context-surface: rgb(30 30 33 / 0.95);
+}
+dialog[data-context-dialog]::backdrop {
+  background: rgb(14 14 18 / 0.27);
+  animation: tma-context-in 140ms ease-out;
+}
+dialog[data-context-dialog]:not([data-context-lite])::backdrop {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+dialog[data-context-dialog]
+  :is([data-context-preview], [data-context-actions]) {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--context-surface);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px var(--context-line),
+    0 10px 32px rgb(0 0 0 / 0.15),
+    0 1px 5px rgb(0 0 0 / 0.06);
+}
+dialog[data-context-dialog] [data-context-preview] {
+  pointer-events: none;
+  animation: tma-context-lift 210ms cubic-bezier(0.18, 0.86, 0.27, 1);
+}
+dialog[data-context-dialog] [data-context-preview] > :only-child {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+dialog[data-context-dialog] [data-context-actions] {
+  width: min(238px, 100% - 24px);
+  padding: 6px;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  animation: tma-context-open 195ms cubic-bezier(0.18, 0.86, 0.27, 1);
+}
+dialog[data-context-dialog] [data-context-choice] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 16px;
+  padding: 10px 13px;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+dialog[data-context-dialog] [data-context-choice] svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+dialog[data-context-dialog] [data-context-choice]:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+dialog[data-context-dialog]
+  [data-context-choice]:is([data-hot], :active, :focus-visible):enabled {
+  background: var(--context-active);
+}
+dialog[data-context-dialog] [data-context-choice]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@keyframes tma-context-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tma-context-lift {
+  from {
+    transform: translateY(var(--context-from)) scale(0.985);
+  }
+}
+@keyframes tma-context-open {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[data-context-dialog]::backdrop,
+  dialog[data-context-dialog]
+    :is([data-context-preview], [data-context-actions]) {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  dialog[data-context-dialog]:not([data-context-lite])::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  dialog[data-context-dialog]
+    :is([data-context-preview], [data-context-actions]) {
+    background: var(--context-opaque);
+  }
+}

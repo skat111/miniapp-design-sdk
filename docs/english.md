@@ -25,6 +25,12 @@ time and disable confirmation until the user picks a new slot.
 Check both themes at phone size and review the rendered screens.
 ```
 
+## Reader and gestures
+
+[Download the offline reader](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/reader-demo.html). Drag across the dock, scroll until search folds away and reverse direction. Search and return to check view memory. Open a story and return from the left edge where the host allows it. Long-press a cover to save it. Remove it, hold the undo message or swipe it away. Try magnetic text sizes and save.
+
+The demo uses local storage for preferences and favorites. A simulated save shows busy and success states. Append `#slow` and reload to try the skeleton fixture. Host haptics require a supported Telegram client and SDK. [Source](../examples/reader) and [interaction checks](../skills/telegram-mini-app-design/references/audit.md#native-interaction-checks).
+
 ## Liquid expansion
 
 [Download the offline demo](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) and open it in a browser. Press the ellipsis, slide to an item and release. Search, font size, filter, creation and deletion confirmation use the same transition. The demo only modifies temporary sample notes.
@@ -67,6 +73,8 @@ python -m playwright install chromium
 python skills/telegram-mini-app-design/scripts/selftest.py
 python skills/telegram-mini-app-design/scripts/test_flow.py
 python skills/telegram-mini-app-design/scripts/test_theme.py
+python examples/reader/build.py
+python examples/reader/test_reader.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
 ```
 

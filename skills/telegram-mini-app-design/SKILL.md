@@ -1,6 +1,6 @@
 ---
 name: telegram-mini-app-design
-description: Design, implement, restyle or review Telegram Mini Apps (TMA, Telegram Web Apps, мини-аппы в Telegram). Use for mobile composition, typography, Liquid Glass, bottom navigation, iconography, gestures, motion, smooth theme transitions, button-to-menu and button-to-dialog transitions, glass switches and sliders, performance, scroll lag, device adaptation and visual quality in Telegram. Skip bot-only chat flows and backend-only changes.
+description: Design, implement, restyle or review Telegram Mini Apps (TMA, Telegram Web Apps, мини-аппы в Telegram). Use for mobile composition, typography, Liquid Glass, bottom navigation, iconography, gestures, interactive back, keyboard layout, feedback, motion, smooth theme transitions, button-to-menu and button-to-dialog transitions, glass switches and sliders, performance, scroll lag, device adaptation and visual quality in Telegram. Skip bot-only chat flows and backend-only changes.
 ---
 
 # Telegram Mini App Design
@@ -27,6 +27,15 @@ For compact anchored menus, search fields, sliders and local popovers, default t
 
 For switches and horizontal ranges, use [glass thumb controls](references/lens.md) by default. On touch, grow the thumb into a lens over a compressed copy of its track. Stretch it with velocity and give ranges elastic ends. Preserve native keyboard input, cancellation and reduced motion. Check the glass contour during motion on a contrasting background.
 
+For a native feel, choose the interactions that match the screen. Keep a single owner per gesture. Fingers can interrupt transitions. Cancel restores the original state. A completed gesture commits once. Provide a visible tap path, keyboard alternatives and reduced motion.
+
+- For bottom tabs use the [draggable selection lens, interactive return and view memory](references/navigation.md). Restore scroll, search, filters and drafts. Repeat the active tab to return to the top. Enable edge return only where the host and OS leave the gesture free.
+- For search and editing use [scroll-aware headers and keyboard layout](references/viewport.md). Protect the focused field, avoid double insets and move the relevant action above the keyboard.
+- For secondary row actions use the [long-press preview and context menu](references/context.md). Keep a visible actions button. For meaningful slider presets use [magnetic stops](references/lens.md) with an escape path to intermediate values.
+- For state changes use [icon motion, undo notifications, async buttons, haptics and delayed skeletons](references/feedback.md). Preserve geometry. Never add a delay to show an effect. Share one host feedback adapter. Avoid double cues.
+
+Load only the relevant modules. Keep scrolling native. Stop all animation loops at rest, when hidden and on teardown. Follow [interaction performance checks](references/performance.md#interaction-cost) on phone and desktop layouts.
+
 For implementation or host integration work read [Telegram WebApp integration](references/telegram.md). Use the bundled SDK when starting from scratch. Respect an existing integration and keep the app usable outside Telegram.
 
 The signature style is Liquid Glass throughout the interface. Read [Glass, navigation and Heroicons](references/glass.md) for visual work. Carry the material through actions, switches, fields, selectors, overlays and navigation. Use a floating Apple-style bottom capsule with a traveling selection lens for primary sections. Use Heroicons for interface symbols. The skill includes the React glass kit and SVG symbols.
@@ -45,4 +54,4 @@ Before handing off a new app, substantial redesign or requested design audit, us
 
 For a review, point to each concrete problem on the screen, explain its effect on the user's task and suggest the smallest effective change. Keep changes within the requested scope.
 
-When revising this skill, translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit, [test_flow.py](scripts/test_flow.py) for anchored menus, [test_grow.py](scripts/test_grow.py) for expanding actions, [test_lens.py](scripts/test_lens.py) for glass controls and [test_theme.py](scripts/test_theme.py) for palette changes. Keep private app files, screenshots and sticker packs out of the public distribution.
+When revising this skill, translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit, [test_flow.py](scripts/test_flow.py) for anchored menus, [test_grow.py](scripts/test_grow.py) for expanding actions, [test_lens.py](scripts/test_lens.py) for glass controls and [test_theme.py](scripts/test_theme.py) for palette changes. Run the [interaction checks](references/audit.md#native-interaction-checks) for the controls you modify. Keep private app files, screenshots and sticker packs out of the public distribution.

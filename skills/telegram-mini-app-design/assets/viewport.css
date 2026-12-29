@@ -1,0 +1,49 @@
+/* Absolutely position the floating header over a panel with matching top padding. */
+[data-tma-header] {
+  transition:
+    transform 215ms cubic-bezier(0.22, 0.75, 0.22, 1),
+    opacity 150ms ease-out;
+}
+[data-tma-header][data-tma-compact]:not(:focus-within) {
+  transform: translateY(calc(-100% - var(--tma-header-offset, 0px)));
+  opacity: 0;
+  pointer-events: none;
+}
+[data-tma-header][data-tma-scrolled] {
+  -webkit-backdrop-filter: saturate(135%) blur(16px);
+  backdrop-filter: saturate(135%) blur(16px);
+}
+[data-tma-keyboard] [data-tma-hide-keyboard] {
+  display: none !important;
+}
+[data-tma-key-action] {
+  display: none;
+}
+[data-tma-keyboard] [data-tma-key-action] {
+  display: flex;
+  position: absolute;
+  bottom: calc(var(--tma-keyboard-bottom, 0px) + 8px);
+  z-index: 5;
+}
+[data-tma-keyboard] [data-tma-key-panel] {
+  bottom: var(--tma-keyboard-bottom, 0px);
+  scroll-padding-bottom: 72px;
+}
+:is([data-tma-quality="3"], [data-tma-quality="4"])
+  [data-tma-header][data-tma-scrolled] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--tma-bar-solid, Canvas);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tma-header] {
+    transition: none;
+  }
+}
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  [data-tma-header][data-tma-scrolled] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--tma-bar-solid, Canvas);
+  }
+}

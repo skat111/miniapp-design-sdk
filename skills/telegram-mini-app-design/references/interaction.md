@@ -2,6 +2,8 @@
 
 Pick only the transitions used by the product. Set the destination state immediately. The visual transition can be interrupted. Keep the latest state authoritative and give each property one animation owner. Consult [timing ranges](craft.md#choreograph-the-interaction) and the [reference library](direction.md#patterns-by-decision).
 
+For tabs and child routes, use [navigation](navigation.md). For scrolling search and editor insets, use [viewport](viewport.md). Use the [context menu](context.md) for a secondary action on an existing row and [feedback](feedback.md) for icon changes, undo, async status and optional haptics. Keep one controller per gesture and one animation per property. A swipe or cancelled press must never also activate the underlying row.
+
 ## Continuity
 
 - **Card → detail.** Preserve the image crop, route identity and scroll position. Measure the source and destination on the same frame boundary. Use an existing shared-element transition when available. Otherwise translate a wrapper to the old position, then settle it to the new one. Crossfade the text independently to avoid stretching it. If the origin is gone on return, use a short fade. Hide duplicate copies from accessibility tools.

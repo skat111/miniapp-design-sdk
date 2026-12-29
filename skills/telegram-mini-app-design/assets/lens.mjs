@@ -33,7 +33,7 @@ class LensSpring {
 export class GlassControl {
   constructor(
     root,
-    { pressed = 36, force = 380, soft = 0.8, stretch = 0.15 } = {},
+    { pressed = 36, force = 380, soft = 0.8, stretch = 0.15, stops } = {},
   ) {
     const input = root.querySelector(
       ':scope > input[type="checkbox"], :scope > input[type="range"]',
@@ -47,6 +47,17 @@ export class GlassControl {
     this.root = root;
     this.input = input;
     this.range = input.type === "range";
+    const marks =
+      stops ??
+      root.dataset.lensStops
+        ?.trim()
+        .split(/[\s,]+/)
+        .filter(Boolean)
+        .map(Number) ??
+      [];
+    if (!Array.isArray(marks) || !marks.every(Number.isFinite))
+      throw new TypeError("Expected finite range stops");
+    this.stops = [...new Set(marks)].sort((a, b) => a - b);
     this.options = {
       pressed: lensLimit(pressed, 24, 40),
       force: lensLimit(force, 100, 1500),
@@ -159,6 +170,7 @@ export class GlassControl {
       scale: this.width / box.width,
       start: position.value,
       value: input.value,
+      magnets: this.range && this.stops.length ? this.magnets() : null,
       drag,
     };
     const cancel = () => this.cancel();
@@ -183,8 +195,47 @@ export class GlassControl {
     }
     this.wake();
   }
+  // Compute disjoint attraction zones once per gesture in rail coordinates.
+  magnets() {
+    const [min, span] = this.bounds();
+    if (!span) return null;
+    const step =
+      this.input.step === "any"
+        ? 0
+        : Number(this.input.step) > 0
+          ? Number(this.input.step)
+          : 1;
+    const points = this.stops
+      .filter((value) => {
+        const n = (value - min) / (step || 1);
+        return (
+          value >= min &&
+          value <= min + span &&
+          (!step || Math.abs(n - Math.round(n)) < 1e-6)
+        );
+      })
+      .map((value) => (value - min) / span);
+    return points.map((at, i) => ({
+      at,
+      radius: Math.min(
+        14 / this.distance,
+        (at - (points[i - 1] ?? -1)) / 2,
+        ((points[i + 1] ?? 2) - at) / 2,
+      ),
+    }));
+  }
   preview(fraction) {
     const { input } = this;
+    // Work from the raw gesture every time. No accumulated error on reversal.
+    if (this.finger?.magnets) {
+      for (const { at, radius } of this.finger.magnets) {
+        const d = fraction - at;
+        if (Math.abs(d) >= radius) continue;
+        const t = lensLimit((Math.abs(d) / radius - 0.42) / 0.58);
+        fraction = at + d * t * t * (3 - 2 * t);
+        break;
+      }
+    }
     const [min, span] = this.bounds(),
       before = input.value;
     input.value = String(min + span * lensLimit(fraction));

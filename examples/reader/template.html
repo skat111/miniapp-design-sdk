@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:"
+    />
+    <title>Рассказы о местах</title>
+    <script>
+      document.documentElement.classList.toggle(
+        "dark",
+        (window.Telegram?.WebApp?.colorScheme ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light")) === "dark",
+      );
+    </script>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs><!--ICONS--></defs>
+    </svg>
+    <main id="reader" aria-label="Рассказы о местах">
+      <div id="home">
+        <header id="bar" data-tma-header>
+          <div id="tools">
+            <label id="searchBox" class="glass">
+              <svg aria-hidden="true"><use href="#MagnifyingGlassIcon" /></svg>
+              <input
+                id="query"
+                type="search"
+                enterkeyhint="search"
+                aria-label="Поиск по названию или месту"
+                placeholder="Название или место"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <button class="round glass" id="theme" aria-label="Тёмная тема">
+              <svg aria-hidden="true"><use href="#MoonIcon" /></svg>
+            </button>
+          </div>
+          <div id="sortLine">
+            <strong id="count" aria-live="polite"></strong>
+            <button id="sort" aria-expanded="false" aria-controls="sortMenu">
+              По названию<svg aria-hidden="true">
+                <use href="#ChevronDownIcon" />
+              </svg>
+            </button>
+          </div>
+          <div id="sortMenu" hidden class="glass">
+            <button data-order="0" aria-pressed="true">По названию</button>
+            <button data-order="1" aria-pressed="false">По месту</button>
+          </div>
+        </header>
+        <section
+          id="books"
+          role="tabpanel"
+          aria-labelledby="readTab"
+          data-tma-key-panel
+        ></section>
+        <section
+          id="saved"
+          role="tabpanel"
+          aria-labelledby="savedTab"
+          hidden
+        ></section>
+        <section
+          id="settings"
+          role="tabpanel"
+          aria-labelledby="settingsTab"
+          hidden
+        >
+          <div class="settingHead">
+            <label for="size">Размер текста</label
+            ><output id="points" for="size">18</output>
+          </div>
+          <div class="rangeRow">
+            <span>А</span
+            ><span data-lens data-lens-stops="14 18 22 26"
+              ><input
+                type="range"
+                id="size"
+                min="14"
+                max="26"
+                step="1"
+                value="18" /></span
+            ><span>А</span>
+          </div>
+          <p id="sample">
+            В пять утра на мост вышел человек с бумажным пакетом. Из пакета
+            пахло тёплым хлебом.
+          </p>
+          <label class="pref"
+            >Жирный текст<span data-lens
+              ><input type="checkbox" role="switch" id="bold" /></span
+          ></label>
+          <label class="pref"
+            >Вибрация в Telegram<span data-lens
+              ><input type="checkbox" role="switch" id="haptic" /></span
+          ></label>
+          <button class="primary" id="save"><span>Сохранить</span></button>
+          <p role="status" id="status"></p>
+        </section>
+        <nav
+          role="tablist"
+          id="dock"
+          class="glass"
+          aria-label="Разделы"
+          data-tma-hide-keyboard
+        >
+          <i data-dock-lens aria-hidden="true"></i>
+          <button
+            role="tab"
+            id="readTab"
+            aria-selected="true"
+            aria-controls="books"
+          >
+            Рассказы
+          </button>
+          <button
+            role="tab"
+            id="savedTab"
+            aria-selected="false"
+            aria-controls="saved"
+          >
+            Избранное
+          </button>
+          <button
+            role="tab"
+            id="settingsTab"
+            aria-selected="false"
+            aria-controls="settings"
+          >
+            Настройки
+          </button>
+        </nav>
+        <button class="primary" data-tma-key-action id="viewResults">
+          Показать
+        </button>
+      </div>
+      <article id="detail" hidden data-edge-zone aria-labelledby="storyName">
+        <div id="detailTools">
+          <button id="back" class="round glass" aria-label="Назад">
+            <svg aria-hidden="true"><use href="#ChevronLeftIcon" /></svg>
+          </button>
+          <button
+            id="saveStory"
+            class="round glass"
+            aria-label="В избранное"
+          ></button>
+        </div>
+        <div id="storyBody"></div>
+      </article>
+      <div id="toast"></div>
+    </main>
+    <script type="module">
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

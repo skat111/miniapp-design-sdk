@@ -160,12 +160,43 @@ def run(browser, engine):
     expect(slider).to_be_visible()
     p.evaluate("mount()")
     expect(p.locator("[data-lens-art]")).to_have_count(2)
+    # Magnetic targets are optional and must preserve real step and cancel semantics.
+    p.evaluate("""()=>{
+        lenses[1].destroy();
+        const el=document.querySelector('#size');
+        const input=el.querySelector('input');
+        Object.assign(input,{min:0,max:100,step:1,value:20});
+        el.dataset.lensStops="25 50 75";
+        lenses[1]=new lenses[1].constructor(el);
+    }""")
+    before = commits().count("range")
+    x, y = position(size)
+    p.mouse.move(x + 5, y)
+    p.mouse.down()
+    expect(slider).to_have_value("50")
+    p.mouse.move(x + 22, y)
+    assert float(slider.input_value()) > 53
+    p.mouse.move(x - 4, y)
+    expect(slider).to_have_value("50")
+    p.mouse.up()
+    assert commits().count("range") == before + 1
+    p.mouse.move(x, y)
+    p.mouse.down()
+    p.mouse.move(x + 65, y)
+    expect(slider).to_have_value("75")
+    p.keyboard.press("Escape")
+    p.mouse.up()
+    expect(slider).to_have_value("50")
+    assert commits().count("range") == before + 1
+    slider.focus()
+    p.keyboard.press("ArrowRight")
+    expect(slider).to_have_value("51")
     assert not errors, errors
     p.close()
     print(
         "PASS",
         engine,
-        "switch, range, press, flick, tap, label, keys, cancel, elastic limits, idle, reset and remount",
+        "switch, range, press, flick, tap, label, keys, cancel, magnetic stops, elastic limits, idle, reset and remount",
     )
 
 

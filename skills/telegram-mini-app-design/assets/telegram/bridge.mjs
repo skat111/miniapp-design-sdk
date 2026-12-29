@@ -47,6 +47,10 @@ export function telegramUI(host = globalThis) {
     },
     selectionChanged() {
       if (supports('6.1')) sdk.HapticFeedback?.selectionChanged()
+    },
+    notificationOccurred(type) {
+      if ((type === 'success' || type === 'error') && supports('6.1'))
+        sdk.HapticFeedback?.notificationOccurred?.(type)
     }
   }
 }

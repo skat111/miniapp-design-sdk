@@ -1,0 +1,56 @@
+/* The application owns the glass body, labels and icons. */
+/* Opt in on a vertical-only detail page or a narrow noninteractive edge. */
+[data-edge-zone] {
+  touch-action: pan-y pinch-zoom;
+}
+:where([data-live-dock]) {
+  position: relative;
+}
+[data-live-dock] {
+  display: grid;
+  grid-template-columns: repeat(var(--dock-count), minmax(0, 1fr));
+  padding: var(--dock-pad, 4px);
+  gap: 0;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-live-dock] > [role="tab"] {
+  position: relative;
+  min-height: 44px;
+  min-width: 0;
+  z-index: 1;
+}
+[data-live-dock] > [data-dock-lens] {
+  position: absolute;
+  pointer-events: none;
+  inset-block: var(--dock-pad, 4px);
+  left: var(--dock-pad, 4px);
+  width: calc((100% - var(--dock-pad, 4px) * 2) / var(--dock-count));
+  border-radius: 999px;
+  background: var(--dock-fill, rgb(105 105 115 / 0.15));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    inset 0 0 0 1px rgb(128 128 138 / 0.09);
+  transition: transform 270ms cubic-bezier(0.2, 0.82, 0.22, 1.08);
+}
+:is(.dark, [data-theme="dark"]) [data-live-dock] > [data-dock-lens] {
+  background: var(--dock-fill, rgb(220 220 230 / 0.13));
+}
+[data-live-dock] > [data-dock-lens][data-following] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-live-dock] > [data-dock-lens] {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-live-dock] > [role="tab"][aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
