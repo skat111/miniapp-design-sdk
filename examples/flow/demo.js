@@ -75,7 +75,9 @@ all("[data-flow]").forEach(
     }),
 );
 $("#query").oninput = draw;
-$("#scale input").oninput = (e) =>
+all("[data-lens]").forEach((el) => new GlassControl(el));
+$("#bold").onchange = (e) => items.classList.toggle("heavy", e.target.checked);
+$("#scale [data-flow-range]").oninput = (e) =>
   document.documentElement.style.setProperty("--font", e.target.value + "px");
 $("#theme").onclick = () => {
   document.documentElement.classList.toggle("dark");

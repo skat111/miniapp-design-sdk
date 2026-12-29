@@ -1,0 +1,167 @@
+/* Enhanced native checkboxes and horizontal ranges. No JS leaves the original controls visible. */
+[data-lens][data-lens-ready] {
+  --lens-page: #fff;
+  --lens-rail: #dbdbe0;
+  --lens-fill: #1b1b1e;
+  --lens-knob: #fff;
+  --lens-light: rgb(255 255 255 / 0.9);
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 64px;
+  min-height: 46px;
+  flex: none;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.dark, [data-theme="dark"]) [data-lens][data-lens-ready] {
+  --lens-page: #101012;
+  --lens-rail: #424247;
+  --lens-fill: #a4a4ad;
+}
+[data-lens-ready] > input[type="checkbox"] + [data-lens-art] {
+  inset: 5px 0;
+}
+[data-lens][data-lens-ready="range"] {
+  width: 100%;
+  min-width: 80px;
+  flex: 1;
+  touch-action: none;
+}
+[data-lens][data-lens-ready] > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-lens] > input:disabled + [data-lens-art] {
+  opacity: 0.45;
+}
+[data-lens]:has(> input:disabled) {
+  cursor: default;
+}
+[data-lens-art] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 999px;
+}
+[data-lens] > input:focus-visible + [data-lens-art]:not([data-touch]) {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+[data-lens-art][dir="rtl"] {
+  transform: scaleX(-1);
+}
+[data-lens-art] span {
+  position: absolute;
+  top: 50%;
+  border-radius: 999px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+[data-lens-track],
+[data-lens-copy] {
+  width: var(--length);
+  height: var(--thickness);
+  left: var(--start);
+  transform: translateY(-50%);
+  background: var(--lens-rail);
+}
+[data-lens-track]::before,
+[data-lens-copy]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lens-fill);
+  border-radius: inherit;
+  opacity: var(--amount);
+}
+[data-lens-ready="range"] :is([data-lens-track], [data-lens-copy])::before {
+  opacity: 1;
+  width: var(--filled);
+}
+[data-lens-art] [data-lens-thumb] {
+  width: var(--breadth);
+  height: var(--depth);
+  left: var(--center);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--lens-page);
+  box-shadow:
+    0 0 0 0.65px rgb(35 35 40 / 0.12),
+    0 2px 6px rgb(0 0 0 / 0.15),
+    0 5px 15px rgb(0 0 0 / 0.07);
+}
+[data-lens-art] [data-lens-copy] {
+  left: 50%;
+  transform-origin: 0 50%;
+  transform: translateY(-50%) scale(0.8)
+    translateX(calc(var(--start) - var(--center)));
+}
+[data-lens-ready="range"] [data-lens-copy] {
+  transform: translateY(-50%) scale(0.9)
+    translateX(calc(var(--start) - var(--center)));
+}
+[data-lens-thumb]::before,
+[data-lens-thumb]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+[data-lens-thumb]::before {
+  opacity: calc(1 - var(--clear));
+  background: var(--lens-knob);
+}
+[data-lens-thumb]::after {
+  opacity: var(--clear);
+  background: linear-gradient(
+    164deg,
+    rgb(255 255 255 / 0.39),
+    rgb(255 255 255 / 0.04) 46%,
+    rgb(30 30 40 / 0.05) 80%
+  );
+  box-shadow:
+    inset 0 1px 1.5px rgb(12 12 20 / 0.42),
+    inset 0 -1.5px 1.2px var(--lens-light),
+    inset 0 0 0 1.25px rgb(127 127 136 / 0.34),
+    inset 0 4px 5px rgb(24 24 32 / 0.07);
+}
+@supports (corner-shape: superellipse(1.17)) {
+  [data-lens-art] span,
+  [data-lens-art] span::before,
+  [data-lens-art] span::after {
+    corner-shape: superellipse(1.17);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-lens-thumb]::before {
+    opacity: 1;
+  }
+  [data-lens-thumb]::after {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-lens][data-lens-ready] > input {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-lens-art] {
+    display: none;
+  }
+}

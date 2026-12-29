@@ -45,6 +45,14 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 Запись замедлена вдвое. В [демо](examples/flow) можно попробовать жест в обычном темпе. Для сборки автономного файла запустите `python examples/flow/build.py` из корня репозитория.
 
+## Стеклянный переключатель и ползунок
+
+В [демо заметок](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) нажмите **Аа**. Потяните ползунок, чтобы изменить размер букв. Зажмите переключатель «Жирный текст» и проведите пальцем в сторону. Под пальцем бегунок становится линзой. После отпускания он плавно возвращается к обычному размеру.
+
+<img src="docs/lens.gif" width="390" alt="Изменение размера текста и переключение жирного начертания в заметках">
+
+[Как подключить оба элемента](skills/telegram-mini-app-design/references/lens.md) · [Стили](skills/telegram-mini-app-design/assets/lens.css) · [Модуль](skills/telegram-mini-app-design/assets/lens.mjs)
+
 ## Что входит
 
 | Задача | Материалы |

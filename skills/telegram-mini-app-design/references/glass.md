@@ -33,7 +33,7 @@ Make the glass visible across the entire control family. Keep text sharp. Let re
 | Interaction | Kit component | Material and behavior |
 | --- | --- | --- |
 | Primary and secondary buttons | GlassButton, GlassActionButton, GlassButtonGroup | Use a neutral tinted face for the primary action and clearer glass for the rest. Respond to press and prevent duplicate async actions. |
-| Settings and values | Switch, Checkbox, RangeSlider | Let the thumb catch light on drag. Use position, a check or a value to communicate state. Support tapping the label. |
+| Settings and values | [GlassControl](lens.md), Switch, Checkbox, RangeSlider | Grow a lens on press. Keep the compressed rail aligned with the thumb. Convey state by position, a check or a value. Support tapping the label. |
 | Search and input | GlassSearch, GlassInput, GlassSelect | Frost under text. Keep labels, caret, validation and clear actions readable on focus. |
 | Local filters | GlassTabs | Slide one lens within the group. Preserve the active filter on return. |
 | Compact anchored panels | [Flow](flow.md) or an equivalent native transition | Grow from the trigger and return to it. Keep a single glass surface. |

@@ -122,11 +122,18 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  transform: translateY(6px);
+  filter: blur(10px);
 }
-[data-flow-skin] path {
+[data-flow-skin] svg > path {
   fill: var(--flow-shadow);
-  transform: translateY(4px);
-  filter: blur(8px);
+}
+[data-flow-skin] mask > path {
+  fill: white;
+}
+[data-flow-state]:not([data-flow-state="open"]) > [data-flow-skin] > i {
+  -webkit-mask-image: var(--flow-mask);
+  mask-image: var(--flow-mask);
 }
 [data-flow] > [data-flow-key],
 [data-flow-skin] > i {
@@ -160,7 +167,7 @@
   box-shadow:
     inset 0 0 0 1px rgb(128 128 140 / 0.14),
     inset 0 1.5px 1px var(--flow-rim),
-    0 9px 32px var(--flow-shadow);
+    0 6px 20px var(--flow-shadow);
 }
 [data-flow-state="open"] [data-flow-skin] svg {
   display: none;

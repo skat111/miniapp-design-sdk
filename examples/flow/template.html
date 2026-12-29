@@ -9,6 +9,7 @@
 <style>
 @font-face{font-family:Onest;src:url(data:font/woff2;base64,FONT_DATA) format("woff2");font-weight:100 900;font-display:swap}
 /*FLOW*/
+/*LENS_CSS*/
 :root{color-scheme:light;--text:#121215;--soft:#65656d;--line:#e7e7ea;--bg:#fff;--outside:#ececef;--font:17px;--paper:255 255 255;--red:#ba2626}
 :root.dark{color-scheme:dark;--text:#fafafa;--soft:#acacb4;--line:#272729;--bg:#0b0b0d;--outside:#1b1b1e;--paper:11 11 13;--red:#ff8984}
 *{box-sizing:border-box}
@@ -33,10 +34,15 @@ svg{display:block;width:22px;height:22px;flex:none;pointer-events:none}
 #search [data-flow-panel]{align-items:center}#search[data-flow-state] [data-flow-panel]{display:flex}#search label{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 #search input{padding:0;outline:none;border:none;background:none;width:100%;color:inherit;min-width:0}
 #search [data-flow-panel] button{width:44px;min-width:44px;justify-content:center;padding:0}
-#scale{--flow-width:256px;--flow-radius:30px}
-#scale label{display:flex;align-items:center;gap:13px;padding:0 12px;font-size:14px}
-#scale b{font-size:22px;font-weight:550}
-#scale input{margin:0;width:100%;min-width:0;cursor:pointer}
+#scale{--flow-width:293px;--flow-radius:27px}
+#scale [data-flow-panel]{padding:6px 19px 8px}
+#scale label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;cursor:pointer}
+#scale label+label{border-top:1px solid var(--line);padding-top:4px;min-height:54px}
+#scale [data-lens-ready]{--lens-page:var(--bg)}
+#scale .sample{font-size:14px;min-height:54px;gap:21px}
+#scale b{font-size:23px;font-weight:560}
+#items.heavy strong{font-weight:740}
+#items.heavy small{font-weight:580}
 #delete{--flow-width:248px}
 #delete h2{padding:12px 12px 4px;font-size:18px;font-weight:600;letter-spacing:-.03em}
 #delete p{font-size:14px;color:var(--soft);padding:3px 12px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -113,7 +119,10 @@ header:has(#search:is([data-flow-state="opening"],[data-flow-state="open"])) #mo
 </div>
 <div data-flow id="scale">
  <button data-flow-key aria-label="Размер текста"><span>Аа</span></button>
- <div data-flow-panel role="group" aria-label="Размер текста"><label>А<input aria-label="Размер текста" data-flow-range type="range" min="14" max="24" step="1" value="17"><b>А</b></label></div>
+ <div data-flow-panel role="group" aria-label="Оформление текста">
+  <label class="sample"><span aria-hidden="true">А</span><span data-lens><input aria-label="Размер текста" data-flow-range type="range" min="14" max="24" step="1" value="17"></span><b aria-hidden="true">А</b></label>
+  <label>Жирный текст<span data-lens><input id="bold" type="checkbox" role="switch"></span></label>
+ </div>
 </div>
 <div data-flow id="delete">
  <button data-flow-key aria-label="Удалить выбранную заметку"><svg aria-hidden="true"><use href="#TrashIcon"/></svg></button>
@@ -133,6 +142,7 @@ header:has(#search:is([data-flow-state="opening"],[data-flow-state="open"])) #mo
 </main>
 <script type="module">
 /*MODULE*/
+/*LENS_JS*/
 /*APP*/
 </script>
 </body></html>

@@ -33,6 +33,12 @@ Check both themes at phone size and review the rendered screens.
 
 The recording plays at half speed. See the [integration guide](../skills/telegram-mini-app-design/references/flow.md). Build the demo with `python examples/flow/build.py` from the repository root.
 
+## Glass switches and sliders
+
+Open **Аа** in the notes demo. Press and drag the slider to change the font size, then hold the bold switch to see its track through the moving thumb. [Install the controls](../skills/telegram-mini-app-design/references/lens.md) on native checkbox and range inputs.
+
+<img src="lens.gif" width="390" alt="A glass slider and switch change text size and weight">
+
 ## Try the example
 
 Open [the local HTML example](../examples/booking/index.html) from a checkout. It runs without a build or account. It uses synthetic data and never sends a reservation.

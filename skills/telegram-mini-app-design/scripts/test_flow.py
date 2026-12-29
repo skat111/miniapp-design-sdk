@@ -1,11 +1,69 @@
 """Offline button-to-panel interaction checks. Requires Python Playwright."""
 
 import argparse
+from base64 import b64encode
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
+
+
+def corners(browser):
+    # A rounded, clipped ancestor reproduces a GPU compositing regression in
+    # Chrome. Stripes outside the moving contour must stay pure black/white.
+    p = browser.new_page(
+        is_mobile=True,
+        has_touch=True,
+        viewport={"width": 420, "height": 380},
+        offline=True,
+    )
+    p.set_content("""<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}main{overflow:clip;position:relative;min-height:100vh;border-radius:36px;background:repeating-linear-gradient(90deg,black 0 4px,white 4px 8px)}
+ #action{position:absolute;top:50px;right:60px;--flow-shadow:transparent}
+ #action [data-flow-panel]{height:140px;}
+ </style><main><div id="action" data-flow><button data-flow-key></button><div data-flow-panel></div></div>""")
+    p.add_style_tag(content=(ASSETS / "flow.css").read_text("utf8"))
+    p.add_script_tag(
+        type="module",
+        content=(ASSETS / "flow.mjs").read_text("utf8")
+        + "\nwindow.f=new Flow(document.querySelector('#action'));",
+    )
+    p.wait_for_function("!!window.f")
+    p.clock.install()
+    p.clock.pause_at(p.evaluate("Date.now()+1500"))
+    p.evaluate("f.turn(true)")
+    for dt in [90, 150, 360, 48, 70]:
+        if dt == 48:
+            p.evaluate("f.turn(false)")
+        p.clock.run_for(dt)
+        if dt == 360:
+            continue
+        png = b64encode(p.screenshot()).decode("ascii")
+        probes = p.evaluate(
+            """async raw=>{
+    const rect=f.skin.getBoundingClientRect(), img=new Image();
+    img.src='data:image/png;base64,'+raw;
+    await img.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=img.width;canvas.height=img.height;
+    const c=canvas.getContext('2d');c.drawImage(img,0,0);
+    const pixels=c.getImageData(0,0,img.width,img.height).data;
+    const sample=(x,y)=>pixels[4*(Math.floor(x)+img.width*Math.floor(y))];
+    const corners=[rect.left+3,rect.right-3].flatMap(x=>[rect.top+3,rect.bottom-3].map(y=>Math.abs(sample(x,y)-(Math.floor(x)%8>=4?255:0))));
+    const inside=Math.min(...Array.from({length:10},(_,i)=>sample(rect.x+rect.width/2+i,rect.y+rect.height/2)));
+    return [corners,inside]
+    }""",
+            png,
+        )
+        outside, inside = probes
+        assert max(outside) <= 3, (
+            "Backdrop leaked outside the moving contour",
+            dt,
+            outside,
+        )
+        assert inside >= 190, ("Missing glass surface", dt, inside)
+    p.close()
+    print("PASS moving glass and exterior pixels")
 
 
 def fixture():
@@ -190,11 +248,18 @@ def run(browser, engine):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", choices=["chromium", "webkit"], default="chromium")
+    parser.add_argument(
+        "--engine", choices=["chromium", "webkit", "chrome"], default="chromium"
+    )
     engine = parser.parse_args().engine
     with sync_playwright() as pw:
-        browser = getattr(pw, engine).launch()
+        browser = (
+            pw.chromium.launch(channel="chrome")
+            if engine == "chrome"
+            else getattr(pw, engine).launch()
+        )
         try:
+            corners(browser)
             run(browser, engine)
         finally:
             browser.close()

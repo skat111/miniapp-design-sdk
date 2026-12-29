@@ -23,6 +23,9 @@ font = b64encode((assets / "fonts/Onest.woff2").read_bytes()).decode("ascii")
 page = page.replace("/*FLOW*/", read(assets / "flow.css")).replace(
     "/*MODULE*/", read(assets / "flow.mjs")
 )
+page = page.replace("/*LENS_CSS*/", read(assets / "lens.css")).replace(
+    "/*LENS_JS*/", read(assets / "lens.mjs")
+)
 page = page.replace("/*APP*/", read(base / "demo.js")).replace(
     "<!--SYMBOLS-->", "\n".join(symbols.values())
 )

@@ -22,6 +22,10 @@ Omit irrelevant states and explain meaningful gaps. Do not invent a loading scre
 
 For [liquid expansion](flow.md), test tap, press and slide, cancellation, a second press during return, search focus and keyboard control. Verify that an initial release cannot confirm deletion. Inspect the moving contour as well as both resting states. The companion [gesture checks](../scripts/test_flow.py) use browser input and run offline.
 
+Check all four corners during opening and closing over high-contrast stripes inside a rounded clipping ancestor. Outside the moving glass the stripes must stay sharp. Repeat in installed Chrome with `python scripts/test_flow.py --engine chrome` when available.
+
+For [glass controls](lens.md), inspect the thumb at rest, held down, moving and pulled past either end. Verify a tap, quick flick, keyboard edit, cancelled drag and step values with [test_lens.py](../scripts/test_lens.py). Check that a hidden panel can open with both thumbs visible.
+
 ## Capture and inspect
 
 For a trusted, self-contained local HTML preview, use [audit.py](../scripts/audit.py) with Python Playwright, Chromium and optionally Pillow for image tone analysis. Install the matching Playwright browser binaries. Use current Playwright with WebSocket routing support for WebKit. Each state starts in a fresh context. Chromium uses an offline file URL. WebKit serves the provided HTML through an intercepted request and blocks other requests. Inline assets and test data for cross-engine parity. For a development server or a real client apply the checks through the existing test workflow.

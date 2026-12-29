@@ -148,9 +148,20 @@ export class Flow {
     const skin = (this.skin = document.createElement("div"));
     skin.setAttribute("data-flow-skin", "");
     skin.setAttribute("aria-hidden", "true");
-    skin.innerHTML = "<svg><path/></svg><i></i>";
-    this.shadow = skin.querySelector("path");
+    // A clip alone can let the rectangular backdrop sampling area paint
+    // outside the silhouette in accelerated Chrome. Mask the filtered layer
+    // with the same live contour. Keep a plain clip for older WebViews.
+    let maskId;
+    do {
+      maskId = "tma-flow-mask-" + ++seq;
+    } while (document.getElementById(maskId));
+    skin.innerHTML =
+      '<svg aria-hidden="true"><path/><defs><mask maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path fill="white"/></mask></defs></svg><i></i>';
+    this.shadow = skin.querySelector("svg > path");
+    this.mask = skin.querySelector("mask > path");
+    this.mask.parentNode.id = maskId;
     this.glass = skin.lastElementChild;
+    this.glass.style.setProperty("--flow-mask", "url(#" + maskId + ")");
     node.prepend(skin);
     const listen = (el, name, fn, opts = {}) =>
       el.addEventListener(name, fn, { ...opts, signal: this.unlisten.signal });
@@ -311,6 +322,7 @@ export class Flow {
     } else {
       this.session?.abort();
       this.resetGesture(true);
+      this.panel.dispatchEvent(new Event("flowdismiss"));
       if (current === this) current = null;
       this.open = false;
       this.root.dataset.flowState = "closing";
@@ -486,6 +498,7 @@ export class Flow {
     tail.y -= top;
     const path = outline(drop, tail, join, this.small ? 2 : 1);
     this.shadow.setAttribute("d", path);
+    this.mask.setAttribute("d", path);
     this.glass.style.clipPath = 'path("' + path + '")';
   }
 
@@ -542,7 +555,9 @@ export class Flow {
       y: e.clientY,
       moved: false,
       range,
+      width: range?.clientWidth || 1,
       value: range?.value,
+      sign: range && getComputedStyle(range).direction === "rtl" ? -1 : 1,
       tracking,
     };
     document.addEventListener(
@@ -581,12 +596,20 @@ export class Flow {
       const input = g.range,
         min = input.min === "" ? 0 : Number(input.min),
         max = input.max === "" ? 100 : Number(input.max);
-      const next =
-        +g.value + (dx * (max - min)) / Math.max(1, input.clientWidth);
+      const next = +g.value + (dx * (max - min) * g.sign) / g.width;
       const before = input.value;
       input.value = String(cap(next, min, max));
       if (input.value !== before)
         input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(
+        new CustomEvent("flowrange", {
+          detail: {
+            active: true,
+            overflow:
+              ((next - cap(next, min, max)) * g.width) / (max - min || 1),
+          },
+        }),
+      );
       return;
     }
     const hit = document
@@ -604,6 +627,10 @@ export class Flow {
     this.mark(null);
     if (!g) return;
     g.tracking.abort();
+    if (g.range && g.moved)
+      g.range.dispatchEvent(
+        new CustomEvent("flowrange", { detail: { active: false } }),
+      );
     if (this.key.hasPointerCapture(g.id)) this.key.releasePointerCapture(g.id);
     if (cancel && g.range && g.range.value !== g.value) {
       g.range.value = g.value;
