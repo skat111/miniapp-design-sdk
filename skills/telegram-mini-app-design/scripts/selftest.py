@@ -168,10 +168,21 @@ def cli_test(folder):
         protected.unlink()
 
     wide = audit(
-        "wide", HEAD + '<button style="width:690px">Wide</button>', {"start": []}, 1
+        "wide",
+        HEAD
+        + '<h2>Featured item &lt;img src=x&gt;</h2><button style="width:690px">Wide</button>',
+        {"start": []},
+        1,
     )
     for row in wide.values():
         check("overflow" in row["failures"] and row["outside"], "mobile layout width")
+        check("designHints" in row["warnings"], row)
+    gallery = (folder / "wide/index.html").read_text("utf8")
+    check(
+        "<code>merchandising</code> Featured item &lt;img src=x&gt;" in gallery
+        and "<img src=x>" not in gallery,
+        "escaped design prompts outside the folded evidence",
+    )
 
     shot = out / "430-dark.png"
     shot.write_bytes(b"existing")
@@ -192,10 +203,118 @@ def cli_test(folder):
     check("1641945550" in msg, "partial offline inventory")
 
 
+def catalog_tests(page):
+    # Exercise the shipped row styles without relying on a host reset.
+    css = (ASSETS / "catalog.css").read_text("utf8")
+    initial = page.viewport_size
+    try:
+        for width, zoom in ((320, 100), (390, 125), (740, 100)):
+            page.set_viewport_size({"width": width, "height": 640})
+            page.set_content(
+                f"<!doctype html><meta charset=utf-8><style>{css}html{{font-size:{zoom}%}}</style>"
+                "<div data-catalog-row><button data-catalog-open>"
+                "<span data-catalog-id>+888 1234 5678</span> "
+                "<span data-price>2 580 кредитов за 12 недель</span></button>"
+                '<button data-catalog-save aria-label="В избранное"></button></div>'
+            )
+            row = page.locator("[data-catalog-row]")
+            left, right = page.locator("button").all()
+            a, b = left.bounding_box(), right.bounding_box()
+            check(min(a["height"], b["height"], b["width"]) >= 44, (a, b))
+            check(a["x"] + a["width"] <= b["x"], (a, b))
+            check(b["x"] + b["width"] <= width, (width, b))
+            check(left.evaluate("el => el.scrollWidth <= el.clientWidth"), width)
+            page.locator("[data-price]").evaluate("el => el.remove()")
+            check(left.bounding_box()["height"] >= 44, width)
+            right.evaluate("el => el.hidden = true")
+            check(right.is_hidden(), "hidden favorite target")
+            row.evaluate("el => el.hidden = true")
+            check(row.is_hidden(), "filtered row")
+    finally:
+        page.set_viewport_size(initial)
+
+
 def visual_tests(page):
     def inspect(body):
         page.set_content(HEAD + body)
         return page.evaluate(INSPECT, None)
+
+    def prompts(body):
+        return {hint["code"] for hint in inspect(body)["designHints"]}
+
+    def listing(value, label=""):
+        return f'<li><button {label}><span class="amount">{value}</span></button></li>'
+
+    joined = listing("12<small>USDT</small>")
+    check(
+        prompts("<ul>" + joined * 5 + "</ul>")
+        == {"repeated-price", "joined-price-unit"},
+        "flat quote and a unit separated only by CSS",
+    )
+    # A variable quote outside the first viewport still changes this inventory.
+    flat = listing("12 <small>USDT</small>") * 5
+    for other in (
+        listing("25 USDT"),
+        listing("12 EUR"),
+        listing("12 USDT / day"),
+        listing(""),
+        "<li>Unavailable</li>",
+        "<li><span class=amount>12 USDT</span><span class=cost>8 USD</span></li>",
+    ):
+        check(
+            not prompts("<style>li{height:180px}</style><ul>" + flat + other + "</ul>"),
+            other,
+        )
+    check(
+        not prompts("<ul>" + joined + "</ul><ul>" + joined + "</ul>"), "separate lists"
+    )
+    for hidden in ("hidden", 'style="opacity:0"', 'aria-hidden="true"', "inert"):
+        check(not prompts(f"<ul {hidden}>" + joined * 5 + "</ul>"), hidden)
+    check(
+        not prompts(
+            "<ul>"
+            + listing("12<small>USD</small>", 'aria-label="12 USD"') * 2
+            + "</ul>"
+        ),
+        "explicit name",
+    )
+    check(
+        not prompts("<style>small{display:block}</style><ul>" + joined * 2 + "</ul>"),
+        "block unit",
+    )
+    header = '<header data-tma-compact style="position:fixed;top:-38px"><button>Filter</button></header>'
+    check(prompts(header) == {"compact-header-fragment"}, "partial control")
+    for top in ("0", "-70px"):
+        check(
+            not prompts(header.replace("-38px", top)), "fully visible or hidden control"
+        )
+    check(
+        not prompts(
+            header + '<div style="position:fixed;inset:0;background:white"></div>'
+        ),
+        "occluded control",
+    )
+    check(
+        prompts("<button data-grow-key>Расчёт на 12 USDT →</button>")
+        == {"unclear-primary-action"},
+        "value-only label",
+    )
+    check(
+        prompts("<footer><button>Total: $19</button></footer>")
+        == {"unclear-primary-action"},
+        "footer total",
+    )
+    check(
+        not prompts("""<button class=primary>Сохранить расчёт на 12 USDT</button>
+        <button class=primary>Total $19 Pay now</button><button class=primary disabled>Total $19</button>
+        <button class=primary aria-label="View estimate">Estimate 19 USD</button>
+        <button hidden class=primary>Итого 12 ₽</button>"""),
+        "explicit or unavailable action",
+    )
+    fields = inspect(
+        "<details><summary>More</summary></details><textarea aria-label=Notes></textarea>"
+    )
+    check(fields["count"] == 2 and not fields["unlabeled"], fields)
 
     copy = inspect(
         r"""<title>Test &#183; Demo</title>
@@ -382,6 +501,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844}, offline=True)
+        catalog_tests(page)
         visual_tests(page)
         runtime_tests(page)
         browser.close()

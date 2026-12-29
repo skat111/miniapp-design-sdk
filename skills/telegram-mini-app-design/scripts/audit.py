@@ -415,6 +415,8 @@ def render_gallery(report):
     <h1>Mini App Review</h1><p>Compare the two themes. Inspect flags and verify the outcome of every action.</p><main>"""
     ]
     for label, row in report.items():
+        if not re.fullmatch(r"[a-z0-9_-]+", label):
+            raise ValueError("Invalid capture label")
         tag = "b" if row["failures"] else "span"
         status = ", ".join(row["failures"]) or (
             "Review" if row["warnings"] else "Inspected"
@@ -426,6 +428,13 @@ def render_gallery(report):
             gallery.append(
                 f'<a href="{label}.png"><img loading="lazy" alt="{label}" src="{label}.png"></a>'
             )
+        if row.get("designHints"):
+            gallery.append('<ul style="overflow-wrap:anywhere">')
+            for hint in row["designHints"]:
+                code = html.escape(str(hint["code"]))
+                detail = html.escape(str(hint["detail"]))
+                gallery.append(f"<li><code>{code}</code> {detail}</li>")
+            gallery.append("</ul>")
         gallery.append(
             "<details><summary>Evidence</summary><pre>"
             + html.escape(json.dumps(row, ensure_ascii=False, indent=2))

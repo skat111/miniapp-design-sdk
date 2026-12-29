@@ -1,0 +1,62 @@
+/* Opt in per row. Inherit the app's font, color and focus treatment. */
+[data-catalog-row] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 56px;
+  border-block-end: 1px solid var(--catalog-rule, #82828c30);
+  border-block-end-color: var(
+    --catalog-rule,
+    color-mix(in srgb, currentColor 11%, transparent)
+  );
+}
+[data-catalog-row][hidden],
+[data-catalog-row] > [data-catalog-open][hidden],
+[data-catalog-row] > [data-catalog-save][hidden] {
+  display: none;
+}
+[data-catalog-row] > button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-catalog-open] {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-block-size: 56px;
+  text-align: start;
+  padding: 8px 0;
+}
+[data-catalog-id],
+[data-catalog-open] [data-price] {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+}
+[data-catalog-id] {
+  font-size: 1.125rem;
+  font-weight: 560;
+}
+[data-catalog-open] [data-price] {
+  margin-inline-start: auto;
+  text-align: end;
+  font-weight: 560;
+}
+[data-catalog-row] > [data-catalog-save] {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  flex: none;
+}
+[data-catalog-save] svg {
+  inline-size: 21px;
+  block-size: 21px;
+}

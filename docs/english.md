@@ -69,6 +69,12 @@ Press the moon or sun in the dialog demo. A [soft reveal](../skills/telegram-min
 
 Open a selected tab directly on useful controls or content. The audit flags repeated tab headings for review. Keep meaningful context such as a date or an item name.
 
+## Catalogs and prices
+
+Compare the actual offers. Show verified common terms once and retain exceptions beside the relevant item. A local save gets a clear verb and undo. The audit highlights repeated amounts, joined units, clipped header controls and ambiguous action labels for review.
+
+[Catalog guide](../skills/telegram-mini-app-design/references/catalog.md) &emsp; [Optional row styles](../skills/telegram-mini-app-design/assets/catalog.css)
+
 ## Try the example
 
 Open [the local HTML example](../examples/booking/index.html) from a checkout. It runs without a build or account. It uses synthetic data and never sends a reservation.

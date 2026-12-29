@@ -21,7 +21,7 @@
     painted(el) && !el.closest("[inert],[aria-hidden=true]");
   const controls = [
     ...surface.querySelectorAll(
-      "button,input:not([type=hidden]),select,a[href],[role=button],[role=tab],[role=switch],[role=checkbox]",
+      "button,input:not([type=hidden]),textarea,select,details>summary:first-of-type,a[href],[role=button],[role=tab],[role=switch],[role=checkbox]",
     ),
   ].filter(visible);
   const results = {
@@ -400,6 +400,117 @@
   results.designHints = [];
   const hint = (code, detail) => results.designHints.push({ code, detail });
   const inView = (sel) => [...surface.querySelectorAll(sel)].filter(painted);
+  // Compare siblings in one inventory, including mounted rows below the fold.
+  // A repeated quote is a prompt to inspect the data, never proof of a tariff.
+  const inventories = new Map();
+  const rowSelector =
+    "li,tr,article,[role=row],[role=listitem],.row,[data-catalog-row]";
+  const unit =
+    /^(?:stars?|usdt|ton|gram|usd|eur|rub|₽|€|\$|руб\.?|зв[её]зд[аы]?)$/iu;
+  const rendered = (el) =>
+    !el.closest("[hidden],[inert],[aria-hidden=true]") &&
+    el.getClientRects().length > 0 &&
+    style(el).visibility === "visible" &&
+    el.checkVisibility?.({ opacityProperty: true }) !== false;
+  const onScreen = (el) => {
+    const r = el.getBoundingClientRect();
+    return rendered(el) && painted(el) && r.right > 0 && r.left < viewportWidth;
+  };
+  for (const cell of surface.querySelectorAll(
+    "[data-price],.price,.cost,.amount,.money,[itemprop=price]",
+  )) {
+    const row = cell.closest(rowSelector);
+    if (!row || !rendered(row) || !rendered(cell)) continue;
+    const parent = row.parentElement;
+    if (!inventories.has(parent)) inventories.set(parent, new Map());
+    const group = inventories.get(parent);
+    const quote = (cell.innerText || "").trim().replace(/\s+/gu, " ");
+    const currency = quote.match(
+      /^\d+(?: \d{3})*(?:[.,]\d+)? ?([^\d\s.,].*)$/u,
+    )?.[1];
+    // Ignore combined prices, extra terms, unrecognized units and blank prices.
+    const amount = currency && unit.test(currency) ? quote : null;
+    const action = cell.closest("button,a,[role=button]");
+    const joined =
+      amount &&
+      action &&
+      !action.matches("[aria-label],[aria-labelledby]") &&
+      [...cell.children].some((child) => {
+        const prev = child.previousSibling;
+        return (
+          prev &&
+          /\d$/u.test(prev.textContent) &&
+          rendered(child) &&
+          /^\p{L}/u.test(child.textContent) &&
+          unit.test(child.textContent) &&
+          style(child).display === "inline"
+        );
+      });
+    group.set(
+      row,
+      group.has(row) ? {} : { amount, joined, shown: onScreen(cell) },
+    );
+  }
+  for (const [parent, group] of inventories) {
+    const cells = [...group.values()],
+      shown = cells.filter((c) => c.shown);
+    if (shown.length < 2) continue;
+    if (
+      cells.length >= 5 &&
+      cells[0].amount &&
+      cells.every((c) => c.amount === cells[0].amount) &&
+      [...parent.children].every(
+        (row) => !row.matches(rowSelector) || !rendered(row) || group.has(row),
+      )
+    )
+      hint(
+        "repeated-price",
+        cells.length +
+          " matching quotes. Check the complete rate and terms before grouping.",
+      );
+    if (shown.filter((c) => c.joined).length >= 2)
+      hint(
+        "joined-price-unit",
+        "Check the accessible name. A CSS margin does not separate an amount and its unit in text.",
+      );
+  }
+  for (const el of controls) {
+    if (!el.closest("[data-tma-compact]") || !onScreen(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.top >= 0 || r.bottom > r.height * 0.45 || r.bottom < 1) continue;
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.bottom / 2);
+    if (hit && el.contains(hit)) {
+      hint(
+        "compact-header-fragment",
+        "Part of a hidden control remains at the upper edge. Check the settled header and its shadow.",
+      );
+      break;
+    }
+  }
+  if (
+    controls.some((el) => {
+      if (
+        !el.matches(
+          "button[data-grow-key],footer button,.primary,[data-primary]",
+        ) ||
+        el.matches(
+          ":disabled,[aria-disabled=true],[aria-label],[aria-labelledby]",
+        ) ||
+        !onScreen(el)
+      )
+        return false;
+      const value = el.innerText
+        .trim()
+        .match(
+          /^(?:расч[её]т|сумма|итого|стоимость|total|quote|estimate)(?:\s+на)?(?:\s+|\s*:\s*)[$€₽]?\d[\d\s.,]*([^\s→›]*)\s*[→›]?$/iu,
+        );
+      return value && (!value[1] || unit.test(value[1]));
+    })
+  )
+    hint(
+      "unclear-primary-action",
+      "A total names a value. Check that the visible label explains what tapping does.",
+    );
   if (surface === document) {
     const labelOf = (el) =>
       (el.innerText || el.getAttribute("aria-label") || "")

@@ -4,9 +4,9 @@ Choose the nearest task. Use its primary action and two failure cases to design 
 
 ## Marketplace and rentals
 
-- Open on searchable inventory. Give each row a stable identifier, a right-aligned amount with a unit, the minimum commitment and a separate save target. A prefix like +888 may be quieter than the distinguishing digits. Keep the whole number readable.
-- Open terms from the row. Preserve search and scroll. Recompute the final amount when duration changes. Give the primary button the same total. Dismiss the sheet by drag or Back.
-- Verify a minimum period, a longer period, an unavailable item and removal of the last favorite. Check currency identity against the [brand guide](brand-marks.md). A SIM illustration, crown or special listing needs real product justification.
+- Follow [Catalogs and comparison](catalog.md). Check the complete rate, unit, period, minimum and exceptions. Show a verified common tariff once. Keep differing or uncertain terms with their listing. Give the open and save actions separate targets.
+- Open the [item detail](detail.md) from its identifier. Preserve search and scroll. Recalculate totals as terms change. Use [a sheet](sheet.md) for extended filters. Distinguish a local quote from a booking and a charge.
+- Verify a minimum period, a longer period, an unavailable item and removal of the last favorite. Check currency identity against the [brand guide](brand-marks.md).
 
 ## Wallet
 

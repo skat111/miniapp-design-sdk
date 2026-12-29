@@ -4,6 +4,8 @@ Use [viewport.mjs](../assets/viewport.mjs) and [viewport.css](../assets/viewport
 
 ## A floating search field
 
+Use a stationary field for short lists. If only one line collapses, wrap that entire line including padding and shadow. Measure that wrapper or translate it by its own height. Keep the remaining summary anchored. Remove hidden hit areas and restore the line on focus. A fixed pixel offset based on the input height can leave clipped controls above the list. Check the settled result after scrolling down, reversing, resizing and focusing with the keyboard in both themes.
+
 Mount the header and the scrolling panel as siblings. Let the list slide behind a stationary slot. Set the panel's initial top padding and scroll padding to the measured height of the bar including the safe inset. Keep the header out of the list flow so its transform cannot feed back into the scroll position. Set `--tma-bar-solid` to the theme's canvas color. Put the translucent material on the bar with `[data-tma-scrolled]`. The stylesheet applies blur only where content passes behind it.
 
 ```html

@@ -9,7 +9,7 @@ Write a short working brief. Name the returning user's first decision, the conte
 | Personal finance | Amount with a compact transaction list | Activity ledger with running totals | Can someone distinguish available funds, pending items and the exact action before tapping? |
 | Habit or task tracker | Date strip and checkable rows | Current routine with next action and collapsed remainder | Can someone check two items and undo one without hunting for a moved row? |
 | Products distinguished by real images | Product gallery with a pinned filter | Compact rows with actual thumbnails and price | Do the images help distinguish items, and is the selection retained on return? |
-| Numbers, usernames and other text-based rentals | Search and aligned rows with daily price and minimum term | Duration above the list and totals for that duration | Can someone compare multiple items without passing an invented promotion? |
+| Numbers, usernames and other text-based rentals | A shared tariff above a list of identifiers | Per-item terms aligned next to distinguishing digits | Which facts actually change between items? Can users find the exceptions and understand the billing period? See [catalogs](catalog.md). |
 | Booking or transport | Route or selected date above slots | Earliest available options with editable criteria | Are place, time, total and cancellation terms clear before commitment? |
 | Dating or community | Portrait with a stable action shelf | Context-led introduction with a smaller portrait | Can users read first, skip without an accidental match and reach safety controls? |
 | Music or media | Artwork anchored to persistent controls | Queue with a compact player | Can people return to the same selection and position without losing playback controls? |
