@@ -18,6 +18,10 @@ Review the real build. Record the viewport, theme, starting data, action and exp
 
 Omit irrelevant states and explain meaningful gaps. Do not invent a loading screen for synchronous work.
 
+## Button-to-panel transitions
+
+For [liquid expansion](flow.md), test tap, press and slide, cancellation, a second press during return, search focus and keyboard control. Verify that an initial release cannot confirm deletion. Inspect the moving contour as well as both resting states. The companion [gesture checks](../scripts/test_flow.py) use browser input and run offline.
+
 ## Capture and inspect
 
 For a trusted, self-contained local HTML preview, use [audit.py](../scripts/audit.py) with Python Playwright, Chromium and optionally Pillow for image tone analysis. Install the matching Playwright browser binaries. Use current Playwright with WebSocket routing support for WebKit. Each state starts in a fresh context. Chromium uses an offline file URL. WebKit serves the provided HTML through an intercepted request and blocks other requests. Inline assets and test data for cross-engine parity. For a development server or a real client apply the checks through the existing test workflow.

@@ -1,6 +1,6 @@
 ---
 name: telegram-mini-app-design
-description: Design, implement, restyle or review Telegram Mini Apps (TMA, Telegram Web Apps, мини-аппы в Telegram). Use for mobile composition, typography, Liquid Glass, bottom navigation, iconography, gestures, motion, performance, scroll lag, device adaptation and visual quality in Telegram. Skip bot-only chat flows and backend-only changes.
+description: Design, implement, restyle or review Telegram Mini Apps (TMA, Telegram Web Apps, мини-аппы в Telegram). Use for mobile composition, typography, Liquid Glass, bottom navigation, iconography, gestures, motion, button-to-menu transitions, performance, scroll lag, device adaptation and visual quality in Telegram. Skip bot-only chat flows and backend-only changes.
 ---
 
 # Telegram Mini App Design
@@ -16,6 +16,8 @@ For any named brand, token or service, follow [Brand marks and sources](referenc
 For a new product or substantial redesign, start with [Art direction and pattern library](references/direction.md). Consult the closest [product pattern](references/products.md) for the first screen, action and failure cases. Choose a composition and an interaction based on the real task. Precise typography and responsive controls can supply the entire visual identity. Compare two structurally different approaches at the same viewport and data density. Keep the one that best supports the first action and the return visit.
 
 For visual work use [Composition, type and motion](references/craft.md). Inspect layout at actual phone scale, including the optical alignment pass. For implementation of gestures, transitions or feedback, use [Motion, touch and sound](references/interaction.md). Adapt the examples to the existing stack.
+
+For compact anchored menus, search fields, sliders and confirmations, default to the [liquid expansion from the trigger](references/flow.md). Morph the actual button into one connected glass surface and back. Open on press, support press-drag-release for ordinary choices and require a separate activation for consequential actions. Keep full sheets swipeable and respect reduced motion. Verify both directions and cancellation.
 
 For implementation or host integration work read [Telegram WebApp integration](references/telegram.md). Use the bundled SDK when starting from scratch. Respect an existing integration and keep the app usable outside Telegram.
 
@@ -35,4 +37,4 @@ Before handing off a new app, substantial redesign or requested design audit, us
 
 For a review, point to each concrete problem on the screen, explain its effect on the user's task and suggest the smallest effective change. Keep changes within the requested scope.
 
-When revising this skill, translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit. Keep private app files, screenshots and sticker packs out of the public distribution.
+When revising this skill, translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit and [test_flow.py](scripts/test_flow.py) for anchored transitions. Keep private app files, screenshots and sticker packs out of the public distribution.

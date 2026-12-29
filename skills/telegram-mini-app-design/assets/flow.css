@@ -1,0 +1,200 @@
+/* A single surface for the trigger and its expanding contents. */
+[data-flow] {
+  --flow-ink: #111115;
+  --flow-quiet: #f4f4f6;
+  --flow-glass: rgb(255 255 255 / 0.82);
+  --flow-rim: rgb(255 255 255 / 0.85);
+  --flow-shadow: rgb(20 20 30 / 0.15);
+  --flow-hover: rgb(20 20 26 / 0.085);
+  --flow-radius: 25px;
+  position: relative;
+  display: inline-grid;
+  vertical-align: middle;
+  flex: none;
+  color: var(--flow-ink);
+}
+:is(.dark, [data-theme="dark"]) [data-flow] {
+  --flow-ink: #fafafa;
+  --flow-quiet: #232327;
+  --flow-glass: rgb(32 32 36 / 0.83);
+  --flow-rim: rgb(255 255 255 / 0.19);
+  --flow-shadow: rgb(0 0 0 / 0.32);
+  --flow-hover: rgb(255 255 255 / 0.13);
+}
+[data-flow] *,
+[data-flow] *::before {
+  box-sizing: border-box;
+}
+[data-flow] button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+[data-flow] button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+[data-flow] > [data-flow-key] {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  position: relative;
+  touch-action: none;
+}
+[data-flow-key] > * {
+  pointer-events: none;
+}
+[data-flow] > [data-flow-panel] {
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 0;
+  width: var(--flow-width, 226px);
+  border-radius: var(--flow-radius);
+  padding: 7px;
+  overscroll-behavior: contain;
+  transform-origin: center;
+  overflow: auto;
+  scrollbar-width: none;
+}
+[data-flow][data-flow-state] {
+  z-index: var(--flow-index, 20);
+}
+[data-flow-state] > [data-flow-panel] {
+  display: block;
+}
+[data-flow-state]:not([data-flow-state="closing"]) > [data-flow-key],
+[data-flow-state="closing"] > [data-flow-panel] {
+  pointer-events: none;
+}
+[data-flow] [data-flow-panel] button {
+  display: flex;
+  gap: 12px;
+  padding: 0 13px;
+  width: 100%;
+  text-align: left;
+  border-radius: calc(var(--flow-radius) - 7px);
+  align-items: center;
+}
+[data-flow] button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+[data-flow]
+  [data-flow-panel]
+  :is(button[data-flow-hot], button:active):enabled {
+  background-color: var(--flow-hover);
+}
+@media (hover: hover) {
+  [data-flow] [data-flow-panel] button:enabled:hover {
+    background-color: var(--flow-hover);
+  }
+}
+/* A bounded layer, allocated only for the open or moving surface. */
+[data-flow-skin],
+[data-flow-skin] > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-flow-skin] {
+  display: none;
+}
+[data-flow-state] > [data-flow-skin] {
+  display: block;
+}
+[data-flow-skin] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[data-flow-skin] path {
+  fill: var(--flow-shadow);
+  transform: translateY(4px);
+  filter: blur(8px);
+}
+[data-flow] > [data-flow-key],
+[data-flow-skin] > i {
+  background: var(--flow-quiet);
+  box-shadow:
+    inset 0 0 0 1px rgb(128 128 140 / 0.13),
+    inset 0 1.5px 1.5px var(--flow-rim),
+    0 3px 10px rgb(0 0 0/0.04);
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  [data-flow] > [data-flow-key],
+  [data-flow-skin] > i {
+    background: var(--flow-glass);
+    -webkit-backdrop-filter: blur(17px) saturate(1.45);
+    backdrop-filter: blur(17px) saturate(1.45);
+  }
+}
+[data-flow][data-flow-state] > [data-flow-key] {
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-flow-skin] > i {
+  box-shadow: none;
+}
+[data-flow-state="open"] [data-flow-skin] > i {
+  border-radius: var(--flow-radius);
+  box-shadow:
+    inset 0 0 0 1px rgb(128 128 140 / 0.14),
+    inset 0 1.5px 1px var(--flow-rim),
+    0 9px 32px var(--flow-shadow);
+}
+[data-flow-state="open"] [data-flow-skin] svg {
+  display: none;
+}
+[data-flow-state="open"] > [data-flow-key] {
+  opacity: 0;
+}
+[data-flow] [data-flow-panel] input {
+  font-family: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  max-width: 100%;
+  accent-color: currentColor;
+}
+/* Some desktop WebKit compositors advertise blur but leave the text
+   beneath the pane sharp. Keep its contours and use a denser tint. */
+@supports (-webkit-backdrop-filter: blur(1px)) and (not (-webkit-touch-callout: none)) {
+  [data-flow] { --flow-glass: rgb(255 255 255 / .97); }
+  :is(.dark, [data-theme="dark"]) [data-flow] { --flow-glass: rgb(32 32 36 / .97); }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-flow]:not([data-flow-state]) > [data-flow-key],
+  [data-flow-skin] > i {
+    background: var(--flow-quiet);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+  }
+}
+
+[data-flow][data-flow-state="closing"] {
+  z-index: calc(var(--flow-index, 20) - 1);
+}
+[data-flow][data-flow-state] > [data-flow-key]:focus-visible {
+  outline: none;
+}

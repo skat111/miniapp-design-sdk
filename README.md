@@ -2,7 +2,7 @@
 
 Скилл для Codex, который помогает спроектировать Telegram Mini App, собрать интерфейс и проверить, удобно ли им пользоваться на телефоне. Работает с новыми проектами и существующими приложениями.
 
-[Установка](#установка) · [Пример](#пример) · [Проверка интерфейса](#проверка-интерфейса) · [English](docs/english.md)
+[Установка](#установка) · [Анимация](#из-кнопки-в-меню) · [Пример](#пример) · [Проверка интерфейса](#проверка-интерфейса) · [English](docs/english.md)
 
 <p align="center">
   <img src="docs/booking.png" width="740" alt="Бронирование корта в белой и тёмной темах. Выбор длительности меняет итоговую стоимость.">
@@ -35,6 +35,16 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 на скриншотах и повтори проверку после исправлений.
 ```
 
+## Из кнопки в меню
+
+[Открыть файл демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) · [Код и подключение](skills/telegram-mini-app-design/references/flow.md)
+
+Скачайте HTML и откройте его в браузере. Нажмите на три точки, проведите пальцем до пункта и отпустите. Меню вырастет из кнопки и соберётся обратно. В демо также есть поиск, фильтр, настройка размера текста, добавление и подтверждение удаления. Данные вымышленные и сбрасываются при перезагрузке.
+
+<img src="docs/flow.gif" width="390" alt="Три точки раскрываются в стеклянное меню и возвращаются в исходную форму">
+
+Запись замедлена вдвое. В [демо](examples/flow) можно попробовать жест в обычном темпе. Для сборки автономного файла запустите `python examples/flow/build.py` из корня репозитория.
+
 ## Что входит
 
 | Задача | Материалы |
@@ -60,6 +70,7 @@ Python и Playwright нужны для автоматической провер
 python -m pip install playwright pillow
 python -m playwright install chromium
 python skills/telegram-mini-app-design/scripts/selftest.py
+python skills/telegram-mini-app-design/scripts/test_flow.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
 ```
 

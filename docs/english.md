@@ -25,6 +25,14 @@ time and disable confirmation until the user picks a new slot.
 Check both themes at phone size and review the rendered screens.
 ```
 
+## Liquid expansion
+
+[Download the offline demo](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/flow-demo.html) and open it in a browser. Press the ellipsis, slide to an item and release. Search, font size, filter, creation and deletion confirmation use the same transition. The demo only modifies temporary sample notes.
+
+<img src="flow.gif" width="390" alt="A menu grows from its button and returns to it">
+
+The recording plays at half speed. See the [integration guide](../skills/telegram-mini-app-design/references/flow.md). Build the demo with `python examples/flow/build.py` from the repository root.
+
 ## Try the example
 
 Open [the local HTML example](../examples/booking/index.html) from a checkout. It runs without a build or account. It uses synthetic data and never sends a reservation.
@@ -35,6 +43,7 @@ To run the optional browser checks, use a Python 3.10+ virtual environment from 
 python -m pip install playwright pillow
 python -m playwright install chromium
 python skills/telegram-mini-app-design/scripts/selftest.py
+python skills/telegram-mini-app-design/scripts/test_flow.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
 ```
 

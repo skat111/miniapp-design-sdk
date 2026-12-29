@@ -36,6 +36,7 @@ Make the glass visible across the entire control family. Keep text sharp. Let re
 | Settings and values | Switch, Checkbox, RangeSlider | Let the thumb catch light on drag. Use position, a check or a value to communicate state. Support tapping the label. |
 | Search and input | GlassSearch, GlassInput, GlassSelect | Frost under text. Keep labels, caret, validation and clear actions readable on focus. |
 | Local filters | GlassTabs | Slide one lens within the group. Preserve the active filter on return. |
+| Compact anchored panels | [Flow](flow.md) or an equivalent native transition | Grow from the trigger and return to it. Keep a single glass surface. |
 | Content and overlays | GlassCard, GlassMenu, GlassPopover, GlassDialog, GlassToaster | Share a surface for related content. Raise frost for long copy. Restore focus after dismissal. |
 | Main navigation | GlassTabBar with GlassTabBarPanel | Let one lens move between stable, labeled destinations. |
 

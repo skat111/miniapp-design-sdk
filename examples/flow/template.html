@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заметки · Liquid Flow</title>
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme:dark)").matches)</script>
+<style>
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,FONT_DATA) format("woff2");font-weight:100 900;font-display:swap}
+/*FLOW*/
+:root{color-scheme:light;--text:#121215;--soft:#65656d;--line:#e7e7ea;--bg:#fff;--outside:#ececef;--font:17px;--paper:255 255 255;--red:#ba2626}
+:root.dark{color-scheme:dark;--text:#fafafa;--soft:#acacb4;--line:#272729;--bg:#0b0b0d;--outside:#1b1b1e;--paper:11 11 13;--red:#ff8984}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;background:var(--outside);font:16px/1.35 Onest,system-ui,sans-serif;color:var(--text);letter-spacing:-.016em}
+main{width:min(100%,464px);height:100%;min-height:0;position:relative;display:flex;flex-direction:column;background:var(--bg);--pad:clamp(16px,5.5vw,25px)}
+@media(min-width:530px) and (min-height:560px){
+ main{height:min(870px,calc(100dvh - 56px));border-radius:36px;box-shadow:0 12px 48px #0001}
+}
+h1,h2,p{margin:0}
+header,footer,.spaced{display:flex;align-items:center;gap:10px}
+header{padding:calc(20px + env(safe-area-inset-top)) var(--pad) 14px}
+h1{font-size:clamp(25px,8vw,32px);font-weight:615;letter-spacing:-.045em;line-height:1.16;margin-right:auto}
+svg{display:block;width:22px;height:22px;flex:none;pointer-events:none}
+[data-flow] {--flow-index:10;font-weight:470}
+[data-flow]:not([data-flow-state])>[data-flow-key]{background:rgba(125,125,135,.092)}
+[data-flow] >[data-flow-key]{width:46px;height:46px}
+[data-flow-key] svg{width:24px;height:24px}
+#more [data-flow-key] svg {width:27px;height:27px}
+#filter{--flow-width:207px}
+#search{--flow-width:320px;--flow-radius:28px}
+#search [data-flow-panel]{padding:6px 6px 6px 16px}
+#search [data-flow-panel]{align-items:center}#search[data-flow-state] [data-flow-panel]{display:flex}#search label{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+#search input{padding:0;outline:none;border:none;background:none;width:100%;color:inherit;min-width:0}
+#search [data-flow-panel] button{width:44px;min-width:44px;justify-content:center;padding:0}
+#scale{--flow-width:256px;--flow-radius:30px}
+#scale label{display:flex;align-items:center;gap:13px;padding:0 12px;font-size:14px}
+#scale b{font-size:22px;font-weight:550}
+#scale input{margin:0;width:100%;min-width:0;cursor:pointer}
+#delete{--flow-width:248px}
+#delete h2{padding:12px 12px 4px;font-size:18px;font-weight:600;letter-spacing:-.03em}
+#delete p{font-size:14px;color:var(--soft);padding:3px 12px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#delete [data-flow-panel] button{justify-content:center;padding:0 6px}
+#delete [data-flow-confirm]{color:var(--red)}
+#add{margin-left:auto}
+
+#add [data-flow-key]{min-width:50px;height:50px}
+[data-flow-panel] .tick{width:17px;height:17px;margin-left:auto;visibility:hidden}
+[data-flow-panel] button[aria-pressed=true] .tick{visibility:visible}
+#items{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--pad) calc(105px + env(safe-area-inset-bottom));scroll-padding-bottom:104px;scrollbar-width:none}
+#items::-webkit-scrollbar{display:none}
+#items>button{
+ display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+ color:inherit;border:0;background:none;font:inherit;letter-spacing:inherit;
+ width:100%;padding:18px 0;min-height:71px;touch-action:manipulation;
+}
+#items>button+button{border-top:1px solid var(--line)}
+#items span{display:grid;gap:4px;min-width:0}
+#items strong,#items small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#items strong{font-weight:560;font-size:var(--font);letter-spacing:-.025em}
+#items small{font-size:max(13px,calc(var(--font) - 3px));color:var(--soft)}
+#items i{flex:none;display:grid;place-items:center;align-self:center;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1.4px inset #92929c7a;color:transparent}
+#items i svg{width:16px;height:16px;stroke-width:2.4}
+#items [aria-pressed=true] i {background:var(--text);color:var(--bg);box-shadow:none}
+#items .star{width:16px;height:16px;margin-left:auto;color:var(--soft)}
+main>p{color:var(--soft);font-size:14px;padding:0 var(--pad) 5px}
+footer{padding:13px var(--pad) calc(18px + env(safe-area-inset-bottom));position:absolute;inset:auto 0 0;pointer-events:none}
+footer>[data-flow]{pointer-events:auto}
+footer:before{content:"";position:absolute;inset:-14px 0 0;border-radius:0 0 36px 36px;background:linear-gradient(transparent, var(--bg) 46%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);mask-image:linear-gradient(transparent,black 35%);-webkit-mask-image:linear-gradient(transparent,black 35%)}
+#items .empty{color:var(--soft);text-align:center;display:grid;place-items:center;min-height:100%}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+@media(max-height:490px){header{padding-top:8px;padding-bottom:7px}footer{padding-bottom:8px}}
+
+@media(prefers-reduced-motion:no-preference){
+ header h1,footer>[data-flow],header>[data-flow]{transition:opacity .16s ease}
+}
+header:has([data-flow-state="open"],[data-flow-state="opening"]) h1{opacity:0}
+footer:has([data-flow-state="open"],[data-flow-state="opening"])>[data-flow]:not([data-flow-state]){opacity:.22}
+main{overflow:clip}
+header:has(#more:is([data-flow-state="opening"],[data-flow-state="open"])) #search{opacity:0}
+header:has(#search:is([data-flow-state="opening"],[data-flow-state="open"])) #more{opacity:.22}
+@media (max-width:529px),(max-height:559px){footer:before{border-radius:0}}
+#query:focus-visible {outline:none}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><!--SYMBOLS--></svg>
+<main data-flow-bounds>
+<header>
+<h1>Заметки</h1>
+<div data-flow id="search">
+ <button data-flow-key aria-label="Поиск"><svg aria-hidden="true"><use href="#MagnifyingGlassIcon"/></svg></button>
+ <div data-flow-panel role="search" aria-label="Поиск по заметкам"><label><svg aria-hidden="true"><use href="#MagnifyingGlassIcon"/></svg><input data-flow-focus id="query" aria-label="Поиск" placeholder="Поиск" autocomplete="off"></label><button data-flow-close aria-label="Закрыть поиск"><svg aria-hidden="true"><use href="#XMarkIcon"/></svg></button></div>
+</div>
+<div data-flow id="more">
+ <button data-flow-key aria-label="Ещё"><svg aria-hidden="true"><use href="#EllipsisHorizontalIcon"/></svg></button>
+ <div data-flow-panel role="group" aria-label="Вид и порядок">
+  <button data-flow-choice data-sort="recent" aria-pressed="true"><svg aria-hidden="true"><use href="#ClockIcon"/></svg>По дате<svg class="tick" aria-hidden="true"><use href="#CheckIcon"/></svg></button>
+  <button data-flow-choice data-sort="alpha" aria-pressed="false"><svg aria-hidden="true"><use href="#BarsArrowDownIcon"/></svg>По названию<svg class="tick" aria-hidden="true"><use href="#CheckIcon"/></svg></button>
+  <button data-flow-choice id="theme"><svg aria-hidden="true"><use href="#MoonIcon"/></svg><span>Тёмная тема</span></button>
+ </div>
+</div>
+</header>
+<p id="status" role="status"></p>
+<section id="items" aria-label="Список заметок"></section>
+<footer>
+<div data-flow id="filter">
+ <button data-flow-key aria-label="Фильтр"><svg aria-hidden="true"><use href="#FunnelIcon"/></svg></button>
+ <div data-flow-panel role="group" aria-label="Фильтр">
+  <button data-flow-choice data-filter="all" aria-pressed="true"><svg aria-hidden="true"><use href="#DocumentTextIcon"/></svg>Все заметки</button>
+  <button data-flow-choice data-filter="stars" aria-pressed="false"><svg aria-hidden="true"><use href="#StarIcon"/></svg>Избранное</button>
+ </div>
+</div>
+<div data-flow id="scale">
+ <button data-flow-key aria-label="Размер текста"><span>Аа</span></button>
+ <div data-flow-panel role="group" aria-label="Размер текста"><label>А<input aria-label="Размер текста" data-flow-range type="range" min="14" max="24" step="1" value="17"><b>А</b></label></div>
+</div>
+<div data-flow id="delete">
+ <button data-flow-key aria-label="Удалить выбранную заметку"><svg aria-hidden="true"><use href="#TrashIcon"/></svg></button>
+ <div data-flow-panel role="group" aria-labelledby="question">
+  <h2 id="question">Удалить заметку?</h2><p></p>
+  <div class="spaced"><button data-flow-close>Отмена</button><button data-flow-confirm>Удалить</button></div>
+ </div>
+</div>
+<div data-flow id="add">
+ <button data-flow-key aria-label="Добавить"><svg aria-hidden="true"><use href="#PlusIcon"/></svg></button>
+ <div data-flow-panel role="group" aria-label="Создать">
+  <button data-flow-choice data-add="note"><svg aria-hidden="true"><use href="#PencilSquareIcon"/></svg>Заметку</button>
+  <button data-flow-choice data-add="list"><svg aria-hidden="true"><use href="#Bars3Icon"/></svg>Список</button>
+ </div>
+</div>
+</footer>
+</main>
+<script type="module">
+/*MODULE*/
+/*APP*/
+</script>
+</body></html>
