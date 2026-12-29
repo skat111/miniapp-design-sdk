@@ -9,8 +9,9 @@ const digits = (input) => input.value.replace(/\D/g, "");
 let linked = false;
 let editing = false;
 
-function themeLabel() {
-  const dark = document.documentElement.classList.contains("dark");
+const host = telegramUI();
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark", dark);
   get("theme").setAttribute(
     "aria-label",
     dark ? "Светлая тема" : "Тёмная тема",
@@ -18,12 +19,11 @@ function themeLabel() {
   get("theme")
     .querySelector("use")
     .setAttribute("href", dark ? "#SunIcon" : "#MoonIcon");
+  host.syncChrome(dark);
 }
-themeLabel();
-const palette = themeMotion((dark) => {
-  document.documentElement.classList.toggle("dark", dark);
-  themeLabel();
-});
+applyTheme(host.isDark());
+const palette = themeMotion(applyTheme);
+host.onTheme((dark) => palette.set(dark));
 get("theme").onclick = () => palette.toggle(get("theme"));
 
 function checksum(s) {
@@ -159,3 +159,4 @@ get("fill").onclick = () => {
   grow.action.focus({ preventScroll: true });
 };
 window.addEventListener("pagehide", clearEntry);
+host.ready();

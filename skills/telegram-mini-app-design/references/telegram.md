@@ -26,5 +26,5 @@ Copy the [theme module and stylesheet](theme.md) alongside the adapter for anima
 
 - Use the SDK's --tg-viewport-stable-height for the settled app shell. Respect the four system and content safe areas. Keep fallback CSS for a normal browser. See [dock spacing](glass.md#floating-bottom-capsule). For live sizing during transitions use viewportChanged and check isStateStable before locking dimensions.
 - Assign one owner to Back. For a secondary view use `const release = host.back(goBack)`. Call release on exit. At the root use `host.back(null)` if this shell owns the button. Preserve the running task across navigation.
-- Use `host.selectionChanged()` once on a committed selection. Skip repeated taps, initial render and intermediate drag frames. Avoid duplicating an existing haptic response.
+- For opt-in vibration use a single [haptics adapter](feedback.md). Call it once on a user-committed change, using the saved preference. Do not also call `host.selectionChanged()` for that event. Skip startup, intermediate drag frames and repeated taps.
 - Verify startup with and without a host, themeChanged, safe areas, Back, repeat navigation, viewport resizing and old clients. State whether tests used a simulated bridge or a real Telegram client.

@@ -6,15 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
-def run(browser, demo, width, height):
-    p = browser.new_page(
-        viewport={"width": width, "height": height},
-        is_mobile=True,
-        has_touch=True,
-        color_scheme="dark" if width == 320 else "light",
-    )
-    errors = []
-    p.on("pageerror", lambda e: errors.append(str(e)))
+def open_demo(p, demo):
     p.set_default_timeout(4300)
     url = "https://reader.test/"
     p.route(
@@ -27,6 +19,19 @@ def run(browser, demo, width, height):
     )
     p.goto(url)
     p.evaluate("document.fonts.ready")
+    return url
+
+
+def run(browser, demo, width, height):
+    p = browser.new_page(
+        viewport={"width": width, "height": height},
+        is_mobile=True,
+        has_touch=True,
+        color_scheme="dark" if width == 320 else "light",
+    )
+    errors = []
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    url = open_demo(p, demo)
 
     def tap(selector):
         p.locator(selector).first.tap()
@@ -109,6 +114,52 @@ def run(browser, demo, width, height):
     p.close()
 
 
+def check_host_and_storage(browser, demo):
+    p = browser.new_page(viewport={"width": 320, "height": 568}, color_scheme="light")
+    p.add_init_script("""
+        window.cues = [];
+        window.Telegram = { WebApp: {
+          platform: "ios", colorScheme: "dark", isVersionAtLeast: () => true,
+          ready() {}, setBackgroundColor() {}, setHeaderColor() {}, setBottomBarColor() {},
+          BackButton: { onClick() {}, offClick() {}, show() {}, hide() {} },
+          onEvent(name, fn) { if (name === 'themeChanged') window.changeTheme = fn },
+          HapticFeedback: {
+            selectionChanged() { cues.push('selection') },
+            notificationOccurred(type) { cues.push(type) }
+          }
+        }};
+        const setItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(key, value) {
+          if (key === 'reader-liked-v1') throw new Error('Storage unavailable');
+          return setItem.call(this, key, value);
+        };
+    """)
+    open_demo(p, demo)
+    p.wait_for_selector("#books .read")
+    assert p.locator("html.dark").count() == 1
+    p.evaluate("Telegram.WebApp.colorScheme = 'light'; changeTheme()")
+    p.wait_for_selector("html:not(.dark)")
+    p.locator("#settingsTab").click()
+    p.locator("#haptic").press("Space")
+    assert p.locator("#haptic").is_checked()
+    p.locator("#readTab").click()
+    assert p.evaluate("cues") == []
+    p.locator("#settingsTab").click()
+    p.locator("#save").click()
+    p.wait_for_selector("#save[data-tma-action=success]")
+    assert p.evaluate("cues") == ["success"]
+    p.locator("#readTab").click()
+    heart = p.locator("#books .like").first
+    heart.click()
+    assert "до перезагрузки" in p.locator("#toast:visible").inner_text()
+    heart.click()
+    p.locator("#toast button").click()
+    assert heart.get_attribute("aria-pressed") == "true"
+    assert "до перезагрузки" in p.locator("#toast:visible").inner_text()
+    p.close()
+    print("PASS reader simulated host theme, saved haptics, storage failure and undo")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", choices=["chromium", "webkit"], default="chromium")
@@ -117,6 +168,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = getattr(pw, args.engine).launch()
         try:
+            check_host_and_storage(browser, args.demo)
             for w, h in [(390, 844), (320, 568)]:
                 run(browser, args.demo, w, h)
         finally:

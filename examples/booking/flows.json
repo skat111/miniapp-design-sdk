@@ -67,17 +67,35 @@
     },
     {
       "expect": {
-        "selector": "#choice",
+        "selector": "#book",
         "text": "Демо без реальной брони"
       }
     },
     {
-      "tap": "#book"
+      "expect": {
+        "selector": "#choice",
+        "text": "15 июня, 13:00–14:00"
+      }
     },
     {
       "expect": {
         "selector": "#book",
         "enabled": false
+      }
+    },
+    {
+      "tap": "#slots button:nth-child(5)"
+    },
+    {
+      "expect": {
+        "selector": "#book",
+        "enabled": true
+      }
+    },
+    {
+      "expect": {
+        "selector": "#choice",
+        "text": "15 июня, 14:00–15:00"
       }
     }
   ]

@@ -28,8 +28,9 @@ try {
 function rememberLikes() {
   try {
     localStorage.setItem("reader-liked-v1", JSON.stringify([...liked]));
+    return true;
   } catch {
-    $("#toast").setAttribute("title", "Избранное доступно до перезагрузки");
+    return false;
   }
 }
 let current = null,
@@ -46,7 +47,7 @@ try {
     prefs.haptic = data.haptic === true;
   }
 } catch {}
-const pulse = haptics(host, () => $("#haptic").checked);
+const pulse = haptics(host, () => prefs.haptic);
 const toast = undoToast($("#toast"), { dock: dockEl });
 const keyboard = keyboardLayout($("#reader"));
 const scroll = scrollHeader(list, bar);
@@ -176,11 +177,12 @@ function paintLike(book, animate = true) {
   }
 }
 function favorite(book) {
+  const temporary = "Изменения в избранном действуют до перезагрузки";
   if (liked.has(book.id)) {
     liked.delete(book.id);
-    toast.show("Убрано из избранного", () => {
+    toast.show(rememberLikes() ? "Убрано из избранного" : temporary, () => {
       liked.add(book.id);
-      rememberLikes();
+      if (!rememberLikes()) toast.show(temporary);
       paintLike(book);
       drawSaved();
       pulse("selection");
@@ -188,8 +190,8 @@ function favorite(book) {
   } else {
     toast.dismiss();
     liked.add(book.id);
+    if (!rememberLikes()) toast.show(temporary);
   }
-  rememberLikes();
   paintLike(book);
   drawSaved();
   pulse("selection");
@@ -415,7 +417,6 @@ for (const input of all("[data-lens] input")) {
     save.cancel();
     $("#status").textContent = "Сохраните изменения, чтобы применить их";
     sample();
-    pulse("selection");
   };
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

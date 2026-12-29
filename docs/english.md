@@ -16,7 +16,7 @@ $skill-installer install https://github.com/skat111/miniapp-design-sdk/tree/main
 
 Alternatively, extract the release ZIP into `$CODEX_HOME/skills` or the default `~/.codex/skills`. The resulting path should end in `skills/telegram-mini-app-design/SKILL.md`.
 
-In a new conversation, try this request.
+On the next turn, try this request.
 
 ```text
 $telegram-mini-app-design Build an offline prototype for booking a tennis court.
@@ -24,6 +24,8 @@ Keep the selected time and total together. When the date changes, reset the
 time and disable confirmation until the user picks a new slot.
 Check both themes at phone size and review the rendered screens.
 ```
+
+To verify an installation, run `python scripts/check_skill.py` inside the installed skill directory with Python 3.10+. The offline package check uses the standard library. See [browser setup](../skills/telegram-mini-app-design/references/audit.md#native-interaction-checks) for behavioral tests. The release ZIP contains the skill. The example projects live separately in the repository.
 
 ## Reader and gestures
 
@@ -57,7 +59,7 @@ Use test data only. The demo has no network or payment integration. See the [int
 
 ## Theme and tab changes
 
-Press the moon or sun in the dialog demo. A [soft reveal](../skills/telegram-mini-app-design/references/theme.md) spreads from the button. Tap again to reverse it. Host changes use a short color fade. Reduced motion applies the palette immediately.
+Press the moon or sun in the dialog demo. A [soft reveal](../skills/telegram-mini-app-design/references/theme.md) spreads from the button. Tap again to reverse it. In a standalone browser the initial palette follows the OS. With an injected Telegram SDK the demo uses the host palette and fades on host changes. Reduced motion applies the palette immediately.
 
 Open a selected tab directly on useful controls or content. The audit flags repeated tab headings for review. Keep meaningful context such as a date or an item name.
 
@@ -69,10 +71,9 @@ To run the optional browser checks, use a Python 3.10+ virtual environment from 
 
 ```sh
 python -m pip install playwright pillow
-python -m playwright install chromium
-python skills/telegram-mini-app-design/scripts/selftest.py
-python skills/telegram-mini-app-design/scripts/test_flow.py
-python skills/telegram-mini-app-design/scripts/test_theme.py
+python -m playwright install chromium webkit
+python skills/telegram-mini-app-design/scripts/check_skill.py --browser chromium
+python skills/telegram-mini-app-design/scripts/check_skill.py --browser webkit
 python examples/reader/build.py
 python examples/reader/test_reader.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review

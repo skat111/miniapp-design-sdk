@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Заметки</title>
 <link rel="icon" href="data:,">
-<script>document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme:dark)").matches)</script>
+<script>
+  const scheme = window.Telegram?.WebApp?.colorScheme;
+  document.documentElement.classList.toggle("dark",
+    scheme ? scheme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches);
+</script>
 <style>
 @font-face{font-family:Onest;src:url(data:font/woff2;base64,FONT_DATA) format("woff2");font-weight:100 900;font-display:swap}
 /*FLOW*/
@@ -145,6 +149,7 @@ header:has(#search:is([data-flow-state="opening"],[data-flow-state="open"])) #mo
 </main>
 <script type="module">
 /*MODULE*/
+/*BRIDGE*/
 /*LENS_JS*/
 /*THEME_JS*/
 /*APP*/

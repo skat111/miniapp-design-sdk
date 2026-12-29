@@ -1,9 +1,13 @@
 ---
 name: telegram-mini-app-design
-description: Design, implement, restyle or review Telegram Mini Apps (TMA, Telegram Web Apps, мини-аппы в Telegram). Use for mobile composition, typography, Liquid Glass, bottom navigation, iconography, gestures, interactive back, keyboard layout, feedback, motion, smooth theme transitions, button-to-menu and button-to-dialog transitions, glass switches and sliders, performance, scroll lag, device adaptation and visual quality in Telegram. Skip bot-only chat flows and backend-only changes.
+description: Build, design, restyle, optimize or audit a Telegram Mini App, TMA or Telegram Web App. Use for requests in English or Russian about Telegram UI, мини-апп, миниапп для ТГ, webview, glass buttons, gestures, layout, themes and scrolling performance. Skip chat-only bots, backend-only work and unrelated websites.
 ---
 
 # Telegram Mini App Design
+
+Resolve every relative link from its containing file. The skill root is the folder containing this SKILL.md. Read only the guides relevant to the task. Use absolute paths to bundled tools and keep project outputs in the user's workspace. The installed skill is self-contained. A repository clone and the public demos are optional.
+
+For a new app, start with the user's core task, the [host setup](references/telegram.md) and the [visual system](references/glass.md). For an existing app, inspect and reuse its stack, state and navigation. For a review, run the [design audit](references/audit.md) and explain findings before proposing changes. For an explicit installation check, run [check_skill.py](scripts/check_skill.py) with Python 3.10+ and use the [browser checks](references/audit.md#native-interaction-checks) when available.
 
 Use exactly two visual themes, white and dark. Keep glass and controls neutral in both. Do not introduce additional themes or a palette picker. Verify both themes on the same screens. For manual switches, use a [soft reveal from the theme control](references/theme.md) in both directions. Start in the correct palette immediately. Fade host changes briefly and honor reduced motion.
 
@@ -15,7 +19,7 @@ A selected bottom tab already names its destination. Omit a top title and its re
 
 Start a catalog with the items and the controls needed to compare them. Do not invent featured listings, promotional artwork, crowns, icon-and-caption overlines or “item of the day” sections. Check [Deslop UI for Telegram](references/deslop-ui.md) before choosing the layout.
 
-For any named brand, token or service, follow [Brand marks and sources](references/brand-marks.md). Check supplied assets first. If a necessary logo is missing, search the web for the official mark, verify the identity and source, and use the original asset. Fall back to the name or ticker when the mark cannot be verified.
+When an interface needs a specific brand, token or service mark, follow [Brand marks and sources](references/brand-marks.md). Check supplied assets first. If a necessary logo is missing and browsing is allowed, search the web for the official mark, verify the identity and source, and use the original asset. Fall back to the name or ticker when the mark cannot be verified.
 
 For a new product or substantial redesign, start with [Art direction and pattern library](references/direction.md). Consult the closest [product pattern](references/products.md) for the first screen, action and failure cases. Choose a composition and an interaction based on the real task. Precise typography and responsive controls can supply the entire visual identity. Compare two structurally different approaches at the same viewport and data density. Keep the one that best supports the first action and the return visit.
 
@@ -23,9 +27,9 @@ For visual work use [Composition, type and motion](references/craft.md). Inspect
 
 For a primary action that opens a short task such as booking a slot, renaming a list or confirming an order, default to the [button that grows into a dialog](references/grow.md). Keep one measured surface. Grow it under the finger, align the confirmation with the original button and guard each new step for at least 500 ms. Return to the same button on success or dismissal. Respect host-owned checkout.
 
-For compact anchored menus, search fields, sliders and local popovers, default to the [liquid expansion from the trigger](references/flow.md). Morph the actual button into one connected glass surface and back. Open on press, support press-drag-release for ordinary choices and require a separate activation for consequential actions. Keep full sheets swipeable and respect reduced motion. Verify both directions and cancellation.
+For a compact menu, search field, slider or popover revealed from a trigger, default to the [liquid expansion from the trigger](references/flow.md). Morph the actual button into one connected glass surface and back. Open on press, support press-drag-release for ordinary choices and require a separate activation for consequential actions. Keep full sheets swipeable and respect reduced motion. Verify both directions and cancellation.
 
-For switches and horizontal ranges, use [glass thumb controls](references/lens.md) by default. On touch, grow the thumb into a lens over a compressed copy of its track. Stretch it with velocity and give ranges elastic ends. Preserve native keyboard input, cancellation and reduced motion. Check the glass contour during motion on a contrasting background.
+Keep always-visible search fields and sliders inline. For switches and horizontal ranges, use [glass thumb controls](references/lens.md) by default. On touch, grow the thumb into a lens over a compressed copy of its track. Stretch it with velocity and give ranges elastic ends. Preserve native keyboard input, cancellation and reduced motion. Check the glass contour during motion on a contrasting background.
 
 For a native feel, choose the interactions that match the screen. Keep a single owner per gesture. Fingers can interrupt transitions. Cancel restores the original state. A completed gesture commits once. Provide a visible tap path, keyboard alternatives and reduced motion.
 
@@ -36,9 +40,9 @@ For a native feel, choose the interactions that match the screen. Keep a single 
 
 Load only the relevant modules. Keep scrolling native. Stop all animation loops at rest, when hidden and on teardown. Follow [interaction performance checks](references/performance.md#interaction-cost) on phone and desktop layouts.
 
-For implementation or host integration work read [Telegram WebApp integration](references/telegram.md). Use the bundled SDK when starting from scratch. Respect an existing integration and keep the app usable outside Telegram.
+For implementation or host integration work read [Telegram WebApp integration](references/telegram.md). Load one bundled SDK for a new Telegram integration. An isolated component example can use an injected bridge or a browser fallback. Respect an existing integration and keep the app usable outside Telegram.
 
-The signature style is Liquid Glass throughout the interface. Read [Glass, navigation and Heroicons](references/glass.md) for visual work. Carry the material through actions, switches, fields, selectors, overlays and navigation. Use a floating Apple-style bottom capsule with a traveling selection lens for primary sections. Use Heroicons for interface symbols. The skill includes the React glass kit and SVG symbols.
+The signature style is Liquid Glass throughout the interface. Read [Glass, navigation and Heroicons](references/glass.md) for visual work. Carry the material through actions, switches, fields, selectors, overlays and navigation. For multiple primary destinations, use a floating Apple-style bottom capsule with a traveling selection lens. Keep single-purpose screens free of invented tabs. Use Heroicons for interface symbols. The skill includes the React glass kit and SVG symbols.
 
 Use the Apple Human Interface Guidelines linked in the glass guide to judge hierarchy, motion and readability. Apply progressive blur where scrolling content passes beneath floating chrome. Keep Telegram in charge of host behavior, dimensions and gestures.
 
@@ -54,4 +58,4 @@ Before handing off a new app, substantial redesign or requested design audit, us
 
 For a review, point to each concrete problem on the screen, explain its effect on the user's task and suggest the smallest effective change. Keep changes within the requested scope.
 
-When revising this skill, translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit, [test_flow.py](scripts/test_flow.py) for anchored menus, [test_grow.py](scripts/test_grow.py) for expanding actions, [test_lens.py](scripts/test_lens.py) for glass controls and [test_theme.py](scripts/test_theme.py) for palette changes. Run the [interaction checks](references/audit.md#native-interaction-checks) for the controls you modify. Keep private app files, screenshots and sticker packs out of the public distribution.
+When revising this skill, run [check_skill.py](scripts/check_skill.py) and translate repeated feedback into a reusable rule, a positive example and a failing regression case where measurable. Run [selftest.py](scripts/selftest.py) after changing the helpers or audit, [test_flow.py](scripts/test_flow.py) for anchored menus, [test_grow.py](scripts/test_grow.py) for expanding actions, [test_lens.py](scripts/test_lens.py) for glass controls and [test_theme.py](scripts/test_theme.py) for palette changes. Run the [interaction checks](references/audit.md#native-interaction-checks) for the controls you modify. Keep private app files, screenshots and sticker packs out of the public distribution.

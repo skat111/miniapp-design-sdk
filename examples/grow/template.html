@@ -6,7 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
 <title>Тестовый заказ</title>
 <link rel="icon" href="data:,">
-<script>document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme:dark)").matches)</script>
+<script>
+  const scheme = window.Telegram?.WebApp?.colorScheme;
+  document.documentElement.classList.toggle("dark",
+    scheme ? scheme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches);
+</script>
 <style>
 @font-face{font-family:Onest;src:url(data:font/woff2;base64,FONT_DATA) format("woff2");font-weight:100 900;font-display:swap}
 /*GROW*/
@@ -119,6 +123,7 @@ footer>p{color:var(--muted);font-size:13px;min-height:20px;text-align:center;pad
 </main>
 <script type="module">
 /*MODULE*/
+/*BRIDGE*/
 /*THEME_JS*/
 /*APP*/
 </script>

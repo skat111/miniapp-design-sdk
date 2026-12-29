@@ -4,6 +4,7 @@ import argparse
 import html
 import json
 import re
+import sys
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -64,7 +65,16 @@ def summary(path):
             raise SystemExit("Explain the remaining review prompts in triage.")
     else:
         raise SystemExit("Adjacent results.json required for this report.")
-    if not any(row.get("assertions") and row.get("actions") for row in rows.values()):
+    # Older reports use "assertion follows" for a fresh expectation. Their
+    # failed assertions have already been rejected above.
+    if not any(
+        row.get("assertions")
+        and any(
+            action.get("result") in ("assertion follows", "assertion passed")
+            for action in row.get("actions", [])
+        )
+        for row in rows.values()
+    ):
         raise SystemExit("Add an action with an asserted result to the review.")
     if review.get("blockers"):
         raise SystemExit("Unresolved blockers: " + str(review["blockers"]))
@@ -129,7 +139,10 @@ def predicate(page, kind, value):
 
 
 def execute(page, steps, item, timeout):
+    from playwright.sync_api import Error as BrowserError
+
     selectors = None
+    pending = None
     checks = ("visible", "hidden", "expect")
     for index, step in enumerate(steps):
         if not isinstance(step, dict) or len(step) != 1:
@@ -140,17 +153,29 @@ def execute(page, steps, item, timeout):
             limit = monotonic() + timeout / 1000
             while not predicate(page, action, value):
                 if monotonic() >= limit:
+                    detail = value
+                    if action == "expect" and "value" in value:
+                        detail = {**value, "value": "[redacted]"}
                     item["failures"].append(
-                        "assertion-failed: " + target + " " + str(value)[:120]
+                        "assertion-failed: " + target + " " + str(detail)[:120]
                     )
                     return selectors
                 page.wait_for_timeout(60)
             item["assertions"] += 1
-        elif action in ("tap", "press", "escape"):
+            if pending is not None:
+                pending["result"] = "assertion passed"
+                pending = None
+        elif action in ("tap", "press", "escape", "fill"):
             if action == "escape" and value is not True:
                 raise ValueError("escape expects true")
+            if action == "fill" and not (
+                isinstance(value, list)
+                and len(value) == 2
+                and all(isinstance(part, str) for part in value)
+            ):
+                raise ValueError("fill expects [selector, text]")
             nxt = steps[index + 1] if index + 1 < len(steps) else {}
-            check = next(iter(nxt), None)
+            check = next(iter(nxt)) if isinstance(nxt, dict) and len(nxt) == 1 else None
             explicit = check in checks
             held = explicit and predicate(page, check, nxt[check])
             before = page.evaluate(STATE)
@@ -160,12 +185,22 @@ def execute(page, steps, item, timeout):
                     loc.tap()
                 else:
                     loc.click()
+            elif action == "fill":
+                try:
+                    page.locator(value[0]).fill(value[1])
+                except BrowserError:
+                    # Playwright call logs may include the supplied text.
+                    raise ValueError(
+                        f"Cannot fill {value[0][:120]} at step {index + 1}"
+                    ) from None
             else:
                 page.keyboard.press("Escape" if action == "escape" else value)
-            record = {"step": index + 1, "action": action, "target": str(value)[:120]}
+            target_label = value[0] if action == "fill" else str(value)
+            record = {"step": index + 1, "action": action, "target": target_label[:120]}
             item["actions"].append(record)
             if explicit and not held:
-                record["result"] = "assertion follows"
+                record["result"] = "assertion pending"
+                pending = record
             else:
                 if held:
                     item["warnings"].append("already-true: " + target)
@@ -179,7 +214,7 @@ def execute(page, steps, item, timeout):
                 )
                 if not changed:
                     item["failures"].append(
-                        "no-response: " + target + " " + str(value)[:120]
+                        "no-response: " + target + " " + target_label[:120]
                     )
                 else:
                     item["warnings"].append("check-outcome: " + target)
@@ -191,8 +226,6 @@ def execute(page, steps, item, timeout):
             ):
                 raise ValueError("emptyState requires area and group selectors")
             selectors = value
-        elif action == "fill":
-            page.locator(value[0]).fill(value[1])
         elif action == "bottom":
             page.locator(value).evaluate("el=>el.scrollTop=el.scrollHeight")
         elif action == "reload" and value is True:
@@ -371,27 +404,7 @@ def capture(browser, args, html_file, steps, label, width, height, mode):
     return item
 
 
-def write_report(folder, report):
-    def save(name, data):
-        (folder / name).write_text(
-            json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-
-    save("results.json", report)
-    run_id = digest((folder / "results.json").read_bytes())
-    template = {
-        **{k: {"max": v, "points": None, "evidence": ""} for k, v in WEIGHTS.items()},
-        "run": run_id,
-        "visual": "",
-        "interaction": "",
-        "triage": "",
-        "realClient": "",
-        "blockers": [],
-    }
-    if not (folder / "review.json").exists():
-        save("review.json", template)
-    else:
-        save("review-next.json", template)
+def render_gallery(report):
     gallery = [
         """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Mini App Review</title>
@@ -418,11 +431,98 @@ def write_report(folder, report):
             + html.escape(json.dumps(row, ensure_ascii=False, indent=2))
             + "</pre></details></article>"
         )
-    (folder / "index.html").write_text("".join(gallery) + "</main>", encoding="utf8")
+    return "".join(gallery) + "</main>"
+
+
+def check_output(args, flows, sizes):
+    """Only reuse a complete generated report and its unmodified captures."""
+    folder = args.out
+    results = folder / "results.json"
+    index = folder / "index.html"
+    inputs = {path.resolve() for path in (args.html, args.flows) if path}
+
+    def conflict(path):
+        raise SystemExit(
+            f"Refusing to overwrite {path}. Choose a fresh --out directory."
+        )
+
+    def exists(path):
+        if path.is_symlink() or path.resolve() in inputs:
+            conflict(path)
+        if not path.exists():
+            return False
+        if not path.is_file() or path.stat().st_nlink != 1:
+            conflict(path)
+        return True
+
+    previous = {}
+    has_index, has_results = exists(index), exists(results)
+    if has_index or has_results:
+        if not (has_index and has_results):
+            conflict(index if has_index else results)
+        try:
+            previous = json.loads(results.read_text("utf8"))
+            if (
+                not isinstance(previous, dict)
+                or not previous
+                or any(
+                    not isinstance(row, dict)
+                    or not {"build", "theme", "size", "errors"} <= row.keys()
+                    for row in previous.values()
+                )
+            ):
+                conflict(results)
+            if index.read_text("utf8") != render_gallery(previous):
+                conflict(index)
+        except (ValueError, KeyError, TypeError, OSError):
+            conflict(results)
+    for width, _ in sizes:
+        for flow in flows:
+            for mode in ("light", "dark"):
+                label = f"{flow}-{width}-{mode}"
+                path = folder / (label + ".png")
+                if exists(path) and digest(path.read_bytes()) != previous.get(
+                    label, {}
+                ).get("png"):
+                    conflict(path)
+
+
+def write_report(folder, report):
+    results = folder / "results.json"
+    results.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8"
+    )
+    (folder / "index.html").write_text(render_gallery(report), encoding="utf8")
+    template = {
+        **{k: {"max": v, "points": None, "evidence": ""} for k, v in WEIGHTS.items()},
+        "run": digest(results.read_bytes()),
+        "visual": "",
+        "interaction": "",
+        "triage": "",
+        "realClient": "",
+        "blockers": [],
+    }
+    name = "review.json"
+    number = 1
+    while True:
+        try:
+            with (folder / name).open("x", encoding="utf8") as file:
+                json.dump(template, file, ensure_ascii=False, indent=2)
+            break
+        except FileExistsError:
+            name = "review-next.json" if number == 1 else f"review-next-{number}.json"
+            number += 1
+    print("Review template:", folder / name)
 
 
 def run(args):
-    from playwright.sync_api import sync_playwright
+    try:
+        from playwright.sync_api import Error as BrowserError
+        from playwright.sync_api import Page, sync_playwright
+    except ImportError:
+        raise SystemExit(
+            "Install Python Playwright, or use the project's browser workflow."
+        ) from None
 
     flows = (
         json.loads(args.flows.read_text(encoding="utf-8-sig"))
@@ -442,10 +542,21 @@ def run(args):
     args.build = digest(args.html.read_bytes())
     report = {}
     sizes = [PROFILES[1]] if args.quick else PROFILES + (EXTRA if args.matrix else [])
-    with sync_playwright() as pw:
-        browser = getattr(pw, args.engine).launch(
-            args=["--disable-webgl"] if args.no_webgl else []
+    check_output(args, flows, sizes)
+    if args.engine == "webkit" and not hasattr(Page, "route_web_socket"):
+        raise SystemExit(
+            "WebKit requires Python Playwright with WebSocket routing support."
         )
+    with sync_playwright() as pw:
+        try:
+            browser = getattr(pw, args.engine).launch(
+                args=["--disable-webgl"] if args.no_webgl else []
+            )
+        except BrowserError as exc:
+            raise SystemExit(
+                f"Cannot launch {args.engine}: {str(exc).splitlines()[0]}\n"
+                f"Check the installation with python -m playwright install {args.engine}"
+            ) from None
         for width, height in sizes:
             for flow, steps in flows.items():
                 key = f"{flow}-{width}-"
@@ -481,6 +592,8 @@ def run(args):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("html", nargs="?", type=Path)
     p.add_argument("--out", type=Path)

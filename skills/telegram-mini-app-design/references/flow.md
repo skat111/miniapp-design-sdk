@@ -6,12 +6,14 @@ For a primary button that opens a review and a separate confirmation under the f
 
 ## Drop-in example
 
-Copy [flow.css](../assets/flow.css) and [flow.mjs](../assets/flow.mjs) together into a web project. Serve modules from the same origin or bundle them with the app. A standalone HTML build can inline the stylesheet and put the module source and its initialization in one module script. There are no runtime dependencies.
+Copy [flow.css](../assets/flow.css), [flow.mjs](../assets/flow.mjs) and the [outline sprite](../assets/heroicons/outline.svg) into the same web directory. For a local file preview, [inline just the ellipsis symbol](glass.md#heroicons) and point the use element at `#EllipsisHorizontalIcon`. Serve modules from the same origin or bundle them with the app. A standalone HTML build can inline the stylesheet and put the module source and its initialization in one module script. There are no runtime dependencies.
 
 ```html
 <link rel="stylesheet" href="./flow.css">
 <div data-flow id="order">
-  <button type="button" data-flow-key aria-label="Сортировка">•••</button>
+  <button type="button" data-flow-key aria-label="Сортировка">
+    <svg aria-hidden="true" width="24" height="24"><use href="./outline.svg#EllipsisHorizontalIcon"/></svg>
+  </button>
   <div data-flow-panel role="group" aria-label="Порядок">
     <button type="button" data-flow-choice value="recent">По дате</button>
     <button type="button" data-flow-choice value="name">По названию</button>

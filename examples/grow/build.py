@@ -23,6 +23,7 @@ page = page.replace("<!--SYMBOLS-->", "\n".join(symbols))
 page = page.replace("/*GROW*/", read(assets / "grow.css")).replace(
     "/*MODULE*/", read(assets / "grow.mjs")
 )
+page = page.replace("/*BRIDGE*/", read(assets / "telegram/bridge.mjs"))
 page = page.replace("/*THEME_CSS*/", read(assets / "theme.css")).replace(
     "/*THEME_JS*/", read(assets / "theme.mjs")
 )

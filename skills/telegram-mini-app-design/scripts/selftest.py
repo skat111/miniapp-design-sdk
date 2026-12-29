@@ -23,9 +23,9 @@ def check(test, why):
 
 
 def cli_test(folder):
-    def invoke(*args, expected):
+    def invoke(*args, expected, script="audit.py"):
         p = subprocess.run(
-            [sys.executable, str(HERE / "audit.py"), *map(str, args)],
+            [sys.executable, str(HERE / script), *map(str, args)],
             check=False,
             text=True,
             capture_output=True,
@@ -107,6 +107,89 @@ def cli_test(folder):
     data["run"] = "old"
     review.write_text(json.dumps(data), "utf8")
     check("matching run" in invoke("--score", review, expected=1), "stale score")
+
+    def assess(template, expected):
+        data["run"] = json.loads(template.read_text("utf8"))["run"]
+        template.write_text(json.dumps(data), "utf8")
+        return invoke("--score", template, expected=expected)
+
+    before = [{"visible": "button"}, {"tap": "button"}]
+    stale = [{"tap": "button"}, {"visible": "button"}]
+    audit("green", HEAD + live, {"before": before, "held": stale}, 0)
+    template = folder / "green/review-next.json"
+    check("asserted result" in assess(template, 1), "preexisting assertions")
+    saved = [p.read_bytes() for p in (review, template)]
+    query = [{"fill": ["#q", "Иван"]}, {"expect": {"selector": "#q", "value": "Иван"}}]
+    rows = audit(
+        "green", HEAD + '<input id=q aria-label="Search">', {"query": query}, 0
+    )
+    for row in rows.values():
+        check(
+            row["actions"]
+            == [
+                {
+                    "step": 1,
+                    "action": "fill",
+                    "target": "#q",
+                    "result": "assertion passed",
+                }
+            ],
+            row,
+        )
+    check(saved == [p.read_bytes() for p in (review, template)], "preserve reviews")
+    check("99/100" in assess(folder / "green/review-next-2.json", 0), "fill score")
+    shot = folder / "green/query-390-dark.png"
+    shot.write_bytes(b"edited")
+    msg = invoke(
+        folder / "green.html",
+        "--quick",
+        "--flows",
+        folder / "green.json",
+        "--out",
+        folder / "green",
+        expected=1,
+    )
+    check(
+        "Refusing to overwrite" in msg and shot.read_bytes() == b"edited",
+        "edited capture",
+    )
+
+    out = folder / "project"
+    out.mkdir()
+    for name in ("index.html", "results.json", "start-390-dark.png"):
+        protected = out / name
+        protected.write_bytes(b"existing")
+        source = protected if name == "index.html" else folder / "green.html"
+        msg = invoke(source, "--quick", "--out", out, expected=1)
+        check(
+            "Refusing to overwrite" in msg and protected.read_bytes() == b"existing",
+            name,
+        )
+        protected.unlink()
+
+    wide = audit(
+        "wide", HEAD + '<button style="width:690px">Wide</button>', {"start": []}, 1
+    )
+    for row in wide.values():
+        check("overflow" in row["failures"] and row["outside"], "mobile layout width")
+
+    shot = out / "430-dark.png"
+    shot.write_bytes(b"existing")
+    msg = invoke(folder / "wide.html", "--out", out, expected=1, script="preview.py")
+    check(
+        "Refusing to overwrite" in msg and shot.read_bytes() == b"existing", "preview"
+    )
+    inventory = folder / "inventory.csv"
+    inventory.write_text(
+        "video,section,app,title,interaction,reference_code\n"
+        "video.mp4,shots,Telegram,Swipe,tap,1641945550\n"
+        "partial.mp4,shots,Telegram,Swipe\n",
+        encoding="utf-8-sig",
+    )
+    msg = invoke(
+        "swipe", "--inventory", inventory, expected=0, script="find_open_ui.py"
+    )
+    check("1641945550" in msg, "partial offline inventory")
 
 
 def visual_tests(page):

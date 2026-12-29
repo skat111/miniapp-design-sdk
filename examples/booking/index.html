@@ -209,6 +209,9 @@
           inset 0 2px 3px #ffffff38,
           inset 0 -2px 2px #8883;
       }
+      #book[data-confirmed] {
+        opacity: 1;
+      }
       @media (max-height: 650px) {
         main {
           padding-top: 16px;
@@ -296,6 +299,7 @@
           const button = document.createElement("button");
           button.innerHTML = value;
           button.onclick = () => {
+            if (button.getAttribute("aria-pressed") === "true") return;
             select(index);
             confirmed = false;
             render();
@@ -329,11 +333,9 @@
             "–" +
             clock(times[hour] + minutes)
           : "Выберите время";
-        book.disabled = !ready;
-        book.textContent = confirmed ? "Сбросить демо" : "Забронировать";
-        if (confirmed)
-          document.querySelector("#choice").textContent =
-            "Демо без реальной брони";
+        book.disabled = !ready || confirmed;
+        book.toggleAttribute("data-confirmed", confirmed);
+        book.textContent = confirmed ? "Демо без реальной брони" : "Забронировать";
       }
       group(
         days,
@@ -355,8 +357,7 @@
         hour = i;
       });
       book.onclick = () => {
-        confirmed = !confirmed;
-        if (!confirmed) hour = null;
+        confirmed = true;
         render();
       };
       render();

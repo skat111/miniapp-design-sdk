@@ -1,5 +1,10 @@
 (selectors) => {
   const root = document.documentElement;
+  // Mobile engines can inflate innerWidth to match an overflowing child.
+  // Use the layout viewport for document and control bounds, even at zoom.
+  const layout = document.compatMode === "BackCompat" ? document.body : root;
+  const viewportWidth = layout.clientWidth || innerWidth;
+  const viewportHeight = layout.clientHeight || innerHeight;
   const surface = document.querySelector("dialog[open]") || document;
   const painted = (el) => {
     const r = el.getBoundingClientRect();
@@ -7,7 +12,7 @@
       r.width > 1 &&
       r.height > 1 &&
       r.bottom > 0 &&
-      r.top < innerHeight &&
+      r.top < viewportHeight &&
       !el.closest("[hidden]") &&
       getComputedStyle(el).visibility !== "hidden"
     );
@@ -20,7 +25,7 @@
     ),
   ].filter(visible);
   const results = {
-    overflow: Math.max(0, root.scrollWidth - innerWidth),
+    overflow: Math.max(0, root.scrollWidth - viewportWidth),
     outside: [],
     small: [],
     covered: [],
@@ -93,7 +98,7 @@
         (el.getAttribute("aria-label") || el.innerText || el.id || "")
           .trim()
           .slice(0, 38);
-    if (r.left < -1 || r.right > innerWidth + 1) results.outside.push(id);
+    if (r.left < -1 || r.right > viewportWidth + 1) results.outside.push(id);
     if (r.width < 44 || r.height < 44)
       results.small.push([id, Math.round(r.width), Math.round(r.height)]);
     const namedBy = (el.getAttribute("aria-labelledby") || "")
@@ -113,7 +118,13 @@
       results.unlabeled.push(id);
     const x = r.left + r.width / 2,
       y = r.top + r.height / 2;
-    if (y >= 0 && y < innerHeight && x >= 0 && x < innerWidth && !el.disabled) {
+    if (
+      y >= 0 &&
+      y < viewportHeight &&
+      x >= 0 &&
+      x < viewportWidth &&
+      !el.disabled
+    ) {
       const top = document.elementFromPoint(x, y);
       if (top && !el.contains(top) && !top.contains(el))
         results.covered.push(id);
@@ -156,12 +167,12 @@
       selectors?.header ? rect("header").bottom : 0,
     );
     const bottom = Math.min(
-      innerHeight,
+      viewportHeight,
       a.bottom,
-      selectors?.dock ? rect("dock").top : innerHeight,
+      selectors?.dock ? rect("dock").top : viewportHeight,
     );
     const left = Math.max(0, a.left),
-      right = Math.min(innerWidth, a.right),
+      right = Math.min(viewportWidth, a.right),
       h = bottom - top;
     if (h <= 0 || right <= left) throw Error("Empty state has no usable area");
     const dx = Math.round((g.left + g.right - left - right) / 2),
@@ -341,16 +352,19 @@
     const rect = range.getBoundingClientRect();
     if (
       rect.bottom <= 0 ||
-      rect.top >= innerHeight ||
+      rect.top >= viewportHeight ||
       rect.right <= 0 ||
-      rect.left >= innerWidth ||
+      rect.left >= viewportWidth ||
       !rect.height
     )
       continue;
     if (el.closest(":disabled,[aria-disabled=true]")) continue;
-    const x = Math.min(innerWidth - 1, Math.max(0, rect.left + rect.width / 2));
+    const x = Math.min(
+      viewportWidth - 1,
+      Math.max(0, rect.left + rect.width / 2),
+    );
     const y = Math.min(
-      innerHeight - 1,
+      viewportHeight - 1,
       Math.max(0, rect.top + rect.height / 2),
     );
     const top = document.elementFromPoint(x, y);
@@ -395,14 +409,15 @@
     const active = inView(
       '[role="tab"][aria-selected="true"], nav [aria-current="page"], [role="navigation"] [aria-current="page"]',
     ).filter(
-      (el) => visible(el) && el.getBoundingClientRect().top > innerHeight / 2,
+      (el) =>
+        visible(el) && el.getBoundingClientRect().top > viewportHeight / 2,
     );
     const repeated = inView(
       "header h1, header h2, main > h1, [role=tabpanel] > h1",
     ).find(
       (el) =>
         visible(el) &&
-        el.getBoundingClientRect().top < innerHeight / 3 &&
+        el.getBoundingClientRect().top < viewportHeight / 3 &&
         labelOf(el) &&
         active.some((tab) => labelOf(el) === labelOf(tab)),
     );

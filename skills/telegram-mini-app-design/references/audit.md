@@ -22,7 +22,17 @@ Omit irrelevant states and explain meaningful gaps. Do not invent a loading scre
 
 ## Native interaction checks
 
-Run the scripts for affected controls from the skill folder. Each accepts `--engine webkit` in addition to the Chromium default.
+Use Python 3.10+ and start from the skill folder or pass absolute paths to the scripts. A static check needs only the Python standard library. Browser suites require Playwright, Pillow and the matching browser executables installed for that interpreter. Install the missing test dependencies in a dedicated environment. Use the existing environment when already configured.
+
+```sh
+python scripts/check_skill.py
+python -m pip install playwright pillow
+python -m playwright install chromium webkit
+python scripts/check_skill.py --browser chromium
+python scripts/check_skill.py --browser webkit
+```
+
+The Chromium suite includes the audit self-test. A WebKit run exercises the component tests with that engine. Both run locally. Use an empty, separate directory for screenshots and reports. Keep any real account or private data out of previews. For a focused change run just the affected scripts. Each script below accepts `--engine webkit` in addition to the Chromium default.
 
 | Check | What to exercise together |
 | --- | --- |
@@ -55,7 +65,7 @@ python scripts/audit.py app.html --flows work/screens.json --out work/webkit --q
 python scripts/audit.py app.html --flows work/list.json --out work/scroll --quick --frames "#list"
 ```
 
-The default captures 320×568, 390×844 and 430×932 in white and dark. Quick mode uses 390×844. Matrix mode adds 740×360 landscape, 768×1024 tablet and 1366×800 desktop with mouse. Use Chromium for the WebGL override. Without flows only the start state is captured. Use a fresh output directory for each run. Keep artifacts local.
+The default captures 320×568, 390×844 and 430×932 in white and dark. Quick mode uses 390×844. Matrix mode adds 740×360 landscape, 768×1024 tablet and 1366×800 desktop with mouse. Use Chromium for the WebGL override. Without flows only the start state is captured. Use a fresh output directory for each run. Never write into the app source directory. The auditor rejects collisions with inputs, unrecognized reports and modified screenshots. Keep artifacts local. Screenshots may show entered values.
 
 ### Action outcomes
 
@@ -79,7 +89,7 @@ Use trusted flow JSON with lowercase keys. Adapt selectors and expected values. 
 
 - An expectation accepts a selector and one condition. Use exact trimmed `text`, substring `contains`, `value`, boolean `enabled` or `checked`, `count`, or `"attribute":["aria-pressed","true"]`. Select one element except for counts. Count includes hidden matches unless the selector excludes them. Run one assertion per step.
 - Other actions include `{"press":"Enter"}`, `{"reload":true}` and `{"wait":250}` in milliseconds up to 3000. Prefer state checks. Set the step timeout with `--timeout` in milliseconds. Use a specific result for asynchronous work.
-- Without a fresh expectation after a tap, press or Escape, the runner looks for changes in text, controls, navigation or accessibility state. It flags no observed response or asks for outcome verification. Hover and focus alone do not count. Time displays can change on their own. Test copy, drawing, haptics, gestures and external actions through suitable mocks or manual checks. No crawler clicks arbitrary controls.
+- Without a fresh expectation after a tap, fill, press or Escape, the runner looks for changes in text, controls, navigation or accessibility state. It flags no observed response or asks for outcome verification. Hover and focus alone do not count. Time displays can change on their own. Test copy, drawing, haptics, gestures and external actions through suitable mocks or manual checks. No crawler clicks arbitrary controls.
 - `--frames` optionally takes a CSS scroll container. After capture, it attempts 48 animation frame intervals over a scripted scroll and returns the previous position. Inspect sampled status, travel, median, 95th percentile and intervals over 25 ms. Keep timings separate from screenshot and device conclusions. No sample means no timing evidence.
 
 ### Triage
@@ -111,7 +121,7 @@ Review flags for a displaced group or a small sticker, especially in tall window
 
 ## Evidence-based assessment
 
-For a full audit, fill review.json beside the matching results.json after looking at the screens and trying the interactions. Preserve the generated run digest. A rerun in the same folder produces review-next.json. Old evidence cannot score a changed report. Include at least one action with a checked outcome. Describe the inspected captures and before/after differences under visual, the verified user journey under interaction and any remaining prompts under triage. Name actual Telegram clients tested under realClient. Leave it empty for browser-only tests. Give an integer from zero to the listed maximum for each category. In each evidence field cite the observed screen or action and note deductions. Missing evidence leaves the review incomplete. Score comparable alternatives with the same criteria. Keep scores advisory and report concrete fixes ahead of totals.
+For a full audit, fill review.json beside the matching results.json after looking at the screens and trying the interactions. Preserve the generated run digest. Rerunning in the same report folder keeps earlier reviews and creates review-next.json, then review-next-2.json and so on. Use the path printed by the tool. A changed report invalidates old evidence. Scoring requires a tap, press, Escape or fill immediately followed by a passing assertion that was false before the action. A precondition or an unrelated change alone is insufficient. Describe the inspected captures and before/after differences under visual, the verified user journey under interaction and any remaining prompts under triage. Name actual Telegram clients tested under realClient. Leave it empty for browser-only tests. Give an integer from zero to the listed maximum for each category. In each evidence field cite the observed screen or action and note deductions. Missing evidence leaves the review incomplete. Score comparable alternatives with the same criteria. Keep scores advisory and report concrete fixes ahead of totals.
 
 | Criterion | Weight | Evidence required for full marks |
 | --- | ---: | --- |

@@ -59,12 +59,13 @@ function draw() {
   all("[data-sort]").forEach((n) =>
     n.setAttribute("aria-pressed", String(n.dataset.sort === order)),
   );
-  updateThemeLabel();
 }
-function updateThemeLabel() {
-  const dark = document.documentElement.classList.contains("dark");
+const host = telegramUI();
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark", dark);
   $("#theme span").textContent = dark ? "Светлая тема" : "Тёмная тема";
   $("#theme use").setAttribute("href", dark ? "#SunIcon" : "#MoonIcon");
+  host.syncChrome(dark);
 }
 all("[data-flow]").forEach(
   (el) =>
@@ -82,17 +83,21 @@ all("[data-lens]").forEach((el) => new GlassControl(el));
 $("#bold").onchange = (e) => items.classList.toggle("heavy", e.target.checked);
 $("#scale [data-flow-range]").oninput = (e) =>
   document.documentElement.style.setProperty("--font", e.target.value + "px");
-const palette = themeMotion((dark) => {
-  document.documentElement.classList.toggle("dark", dark);
-  updateThemeLabel();
+applyTheme(host.isDark());
+const palette = themeMotion(applyTheme);
+let pendingTheme;
+host.onTheme((dark) => {
+  clearTimeout(pendingTheme);
+  palette.set(dark);
 });
 $("#theme").onclick = () => {
   // Let the menu return to its trigger before capturing the palettes.
+  clearTimeout(pendingTheme);
   const key = $("#more [data-flow-key]");
   const origin = $("#more").getBoundingClientRect();
   const point = {x:origin.left+origin.width/2,y:origin.top+origin.height/2};
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) palette.toggle(key);
-  else setTimeout(() => palette.toggle(point), 230);
+  else pendingTheme = setTimeout(() => palette.toggle(point), 230);
 };
 all("[data-sort]").forEach(
   (b) =>
@@ -130,3 +135,4 @@ $("#delete [data-flow-confirm]").onclick = () => {
   }
 };
 draw();
+host.ready();

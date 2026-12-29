@@ -18,7 +18,7 @@ $skill-installer установи скилл из https://github.com/skat111/min
 
 Или скачайте [ZIP скилла](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/telegram-mini-app-design.zip) и распакуйте папку `telegram-mini-app-design` в `$CODEX_HOME/skills`. Если `CODEX_HOME` не задан, используйте `~/.codex/skills` на macOS и Linux или `%USERPROFILE%\.codex\skills` на Windows. Проверьте, что файл `SKILL.md` лежит сразу внутри папки скилла.
 
-В новом чате вызовите скилл по имени.
+В следующем сообщении вызовите скилл по имени. Если в приложении остался старый список скиллов, откройте новый чат.
 
 ```text
 $telegram-mini-app-design Собери прототип аренды номеров +888.
@@ -34,6 +34,12 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 строка над меню? Сохраняется ли позиция после возврата? Покажи проблемы
 на скриншотах и повтори проверку после исправлений.
 ```
+
+### Проверка установки
+
+Попросите Codex открыть `SKILL.md` из установленной папки и запустить `python scripts/check_skill.py` из неё. Для этой проверки нужен Python 3.10 или новее. Она работает без интернета и проверяет метаданные, ссылки, импорты, шрифты, иконки и SDK. Для работы самого дизайна установка Python не нужна.
+
+Проверка поведения компонентов описана в [руководстве по тестам](skills/telegram-mini-app-design/references/audit.md#native-interaction-checks). Примеры из папки `examples` доступны в репозитории. Архив скилла включает только материалы для Codex.
 
 ## Попробовать жесты
 
@@ -81,7 +87,7 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 ## Смена темы
 
-В [демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/grow-demo.html) нажмите на луну или солнце. Новая тема расходится от кнопки по экрану, повторное нажатие разворачивает волну. При смене темы через Telegram цвета плавно перетекают друг в друга. Если в системе включено уменьшение движения, палитра меняется сразу. [Как подключить](skills/telegram-mini-app-design/references/theme.md)
+В [демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/grow-demo.html) нажмите на луну или солнце. Новая тема расходится от кнопки по экрану, повторное нажатие разворачивает волну. В браузере при запуске используется системная тема. С подключённым Telegram SDK демо получает тему от клиента и плавно реагирует на её смену. Если в системе включено уменьшение движения, палитра меняется сразу. [Как подключить](skills/telegram-mini-app-design/references/theme.md)
 
 ## Заголовки вкладок
 
@@ -91,7 +97,7 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 
 | Задача | Материалы |
 | --- | --- |
-| Выбрать структуру экрана и убрать лишнее | [Восемь типов приложений](skills/telegram-mini-app-design/references/products.md) и [разбор визуального шума](skills/telegram-mini-app-design/references/deslop-ui.md) |
+| Выбрать структуру экрана и убрать лишнее | [Девять типов приложений](skills/telegram-mini-app-design/references/products.md) и [разбор визуального шума](skills/telegram-mini-app-design/references/deslop-ui.md) |
 | Настроить кириллицу, суммы, отступы и пустые состояния | [Типографика и композиция](skills/telegram-mini-app-design/references/craft.md), шрифты Onest, Golos Text и Manrope |
 | Сделать стеклянные кнопки, переключатели и плавающее меню | [Liquid Glass и Heroicons](skills/telegram-mini-app-design/references/glass.md), компоненты React и стили CSS |
 | Продумать жесты и переходы | [Движение и обратная связь](skills/telegram-mini-app-design/references/interaction.md), [поиск примеров Open UI](skills/telegram-mini-app-design/references/open-ui.md) |
@@ -110,10 +116,9 @@ Python и Playwright нужны для автоматической провер
 
 ```sh
 python -m pip install playwright pillow
-python -m playwright install chromium
-python skills/telegram-mini-app-design/scripts/selftest.py
-python skills/telegram-mini-app-design/scripts/test_flow.py
-python skills/telegram-mini-app-design/scripts/test_theme.py
+python -m playwright install chromium webkit
+python skills/telegram-mini-app-design/scripts/check_skill.py --browser chromium
+python skills/telegram-mini-app-design/scripts/check_skill.py --browser webkit
 python examples/reader/build.py
 python examples/reader/test_reader.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review

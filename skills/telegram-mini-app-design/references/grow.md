@@ -34,7 +34,7 @@ Copy [grow.css](../assets/grow.css) and [grow.mjs](../assets/grow.mjs) into the 
 </script>
 ```
 
-The wrapper reserves the original footprint. One dialog contains the button, content and confirmation. The helper promotes that same element to the native top layer and returns it to the anchor. Keep the dialog closed in markup. The helper expects native modal dialog support. Provide the project's ordinary accessible confirmation flow on older clients.
+The dialog is a short task with an accessible cancellation path. Keep a direct Cancel or Back control when a swipe is unavailable. Use the draggable [sheet pattern](interaction.md) for a swipe-down panel and omit the extra corner close icon there. The wrapper reserves the original footprint. One dialog contains the button, content and confirmation. The helper promotes that same element to the native top layer and returns it to the anchor. Keep the dialog closed in markup. The helper expects native modal dialog support. Provide the project's ordinary accessible confirmation flow on older clients.
 
 ## Interaction contract
 
