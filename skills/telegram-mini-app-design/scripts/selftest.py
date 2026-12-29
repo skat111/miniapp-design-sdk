@@ -94,6 +94,15 @@ def cli_test(folder):
         green,
     )
     review = folder / "green/review.json"
+    check(
+        "<summary>Art direction</summary>"
+        in (review.parent / "index.html").read_text("utf8")
+        and all(
+            "artDirection" in row and "artDirection" not in row["warnings"]
+            for row in green.values()
+        ),
+        "informational visual review",
+    )
     data = json.loads(review.read_text("utf8"))
     data.update(visual="test", interaction="test", triage="test")
     for item in data.values():
@@ -244,6 +253,48 @@ def visual_tests(page):
 
     def listing(value, label=""):
         return f'<li><button {label}><span class="amount">{value}</span></button></li>'
+
+    same = """<style>h2,p,button{font:500 16px system-ui}</style>
+    <h2>Title</h2><p>Instructions</p>
+    <button data-primary><span>Save</span></button><button>Cancel</button>"""
+    observations = inspect(same)
+    check(
+        observations["artDirection"]
+        == {
+            "sizesPx": [16],
+            "weights": ["500"],
+            "matchingHeadingGroups": 1,
+            "primaryActions": 1,
+            "matchingPrimaryActions": 1,
+        }
+        and not observations["designHints"],
+        observations,
+    )
+    distinct = inspect(
+        same
+        + "<style>h2{font-size:23px}button[data-primary]{background:black;color:white}</style>"
+    )
+    check(
+        distinct["artDirection"]["sizesPx"] == [16, 23]
+        and distinct["artDirection"]["matchingHeadingGroups"] == 0
+        and distinct["artDirection"]["matchingPrimaryActions"] == 0
+        and not distinct["designHints"],
+        distinct,
+    )
+    for peer in (
+        "disabled",
+        "hidden",
+        "inert",
+        'style="opacity:0"',
+        'style="position:absolute;top:200vh"',
+    ):
+        scoped = inspect(
+            same.replace("<button>Cancel", f"<button {peer}>Cancel")
+            + "<div><button>Other</button></div>"
+        )
+        check(scoped["artDirection"]["matchingPrimaryActions"] == 0, peer)
+    accent = inspect(same.replace("data-primary", 'data-accent-role="fill"'))
+    check(accent["artDirection"]["matchingPrimaryActions"] == 1, accent)
 
     joined = listing("12<small>USDT</small>")
     check(

@@ -1,0 +1,26 @@
+/* Apply a role only to elements that need emphasis. Keep the glass shell plain. */
+[data-accent] [data-accent-role="ink"] {
+  color: var(--accent-ink);
+}
+[data-accent] [data-accent-role="soft"] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+[data-accent] [data-accent-role="fill"] {
+  color: var(--accent-on-fill);
+  background: var(--accent-fill);
+}
+@media (forced-colors: active) {
+  [data-accent] [data-accent-role="ink"] {
+    color: CanvasText;
+  }
+  [data-accent] [data-accent-role="soft"] {
+    color: HighlightText;
+    background: Highlight;
+  }
+  [data-accent] [data-accent-role="fill"] {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+}

@@ -12,12 +12,14 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "telegram-mini-app-design"
 TESTS = (
+    "accent",
     "context",
     "detail",
     "feedback",
     "flow",
     "grow",
     "lens",
+    "match",
     "navigation",
     "sheet",
     "theme",

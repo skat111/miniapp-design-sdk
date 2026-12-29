@@ -12,7 +12,7 @@ Use a logo only when it identifies a real currency, service, network or product 
 
 ## Place and inspect
 
-- Use an approved symbol at roughly 16–20 CSS px beside a price. Keep the original aspect ratio, clear space and colors. Use an approved light or dark variant where necessary. A brand color belongs to the mark alone and does not create another interface theme.
+- Use an approved symbol at roughly 16–20 CSS px beside a price. Keep the original aspect ratio, clear space and colors. Use an approved light or dark variant where necessary. Preserve the third-party mark’s original colors. Choose the app’s [accent](accent.md) independently. A payment provider’s color should never silently become the app’s visual identity.
 - Pair a currency mark with an accessible text equivalent such as the ticker. Avoid reading the symbol twice. Keep totals and confirmation amounts explicit.
 - Use Heroicons for ordinary actions. Keep logos free of invented glass borders, emoji, crowns, glow, bevels and extra badges. Avoid suggesting a partnership, verified status or live integration.
 - Inspect both rendered themes at phone size. Confirm that small details survive, the amount stays aligned and the correct asset remains visible offline.

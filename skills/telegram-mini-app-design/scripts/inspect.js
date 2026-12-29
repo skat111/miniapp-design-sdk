@@ -416,6 +416,70 @@
     const r = el.getBoundingClientRect();
     return rendered(el) && painted(el) && r.right > 0 && r.left < viewportWidth;
   };
+  // Observations only. Colourful and monochrome designs use the same test.
+  // Reuse the visible text samples from the contrast pass, including nested labels.
+  const sizes = new Set(),
+    weights = new Set(),
+    titles = new Map(),
+    copy = new Map(),
+    actions = new Map();
+  for (const el of seenText) {
+    if (!rendered(el)) continue;
+    const css = style(el);
+    const size = parseFloat(css.fontSize);
+    sizes.add(size);
+    weights.add(css.fontWeight);
+    const type = [size, css.fontWeight, css.fontFamily].join("|");
+    const action = el.closest("button,a[href],[role=button]");
+    if (action) {
+      if (
+        !action.matches(":disabled,[aria-disabled=true]") &&
+        !actions.has(action)
+      )
+        actions.set(
+          action,
+          [
+            type,
+            css.color,
+            style(action).backgroundColor,
+            style(action).backgroundImage,
+          ].join("|"),
+        );
+      continue;
+    }
+    const block = el.closest("h1,h2,h3,[role=heading],p");
+    if (!block) continue;
+    const group = block.matches("p") ? copy : titles;
+    const parent = block.parentElement;
+    if (!group.has(parent)) group.set(parent, new Set());
+    group.get(parent).add(type);
+  }
+  const direction = (results.artDirection = {
+    sizesPx: [...sizes].sort((a, b) => a - b),
+    weights: [...weights].sort((a, b) => Number(a) - Number(b)),
+    matchingHeadingGroups: 0,
+    primaryActions: 0,
+    matchingPrimaryActions: 0,
+  });
+  for (const [parent, types] of titles) {
+    if ([...types].some((type) => copy.get(parent)?.has(type)))
+      direction.matchingHeadingGroups++;
+  }
+  for (const [action, face] of actions) {
+    if (
+      !action.matches(
+        '.primary,[data-primary],[data-grow-key],[data-accent-role="fill"]',
+      )
+    )
+      continue;
+    direction.primaryActions++;
+    if (
+      [...action.parentElement.children].some(
+        (el) => el !== action && actions.get(el) === face,
+      )
+    )
+      direction.matchingPrimaryActions++;
+  }
   for (const cell of surface.querySelectorAll(
     "[data-price],.price,.cost,.amount,.money,[itemprop=price]",
   )) {

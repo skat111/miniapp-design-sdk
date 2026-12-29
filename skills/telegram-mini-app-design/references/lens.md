@@ -1,6 +1,6 @@
 # Glass switches and sliders
 
-Use a switch for an immediate binary preference and a horizontal range for a continuous or stepped value. Keep the system's native input, name, form value and keyboard behavior. On press the opaque thumb expands and clears, revealing the same rail compressed around the moving center. Stretch it with velocity, then let it return to its resting size. Preserve the two neutral themes.
+Use a switch for an immediate binary preference and a horizontal range for a continuous or stepped value. Keep the system's native input, name, form value and keyboard behavior. On press the opaque thumb expands and clears, revealing the same rail compressed around the moving center. Stretch it with velocity, then let it return to its resting size. Use the same [accent roles](accent.md) for active tracks in both themes, with a clear change in thumb position.
 
 ## Drop-in controls
 

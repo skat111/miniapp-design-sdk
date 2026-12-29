@@ -404,6 +404,42 @@ def capture(browser, args, html_file, steps, label, width, height, mode):
     return item
 
 
+def art_review(observed):
+    """Keep design questions separate from warnings, failures and scoring."""
+    if not observed:
+        return ""
+    sizes = observed["sizesPx"]
+    lines = []
+    if sizes:
+        lines.append(
+            f"Sampled type spans {min(sizes):g} to {max(sizes):g} CSS px. "
+            f"Font weights include {', '.join(observed['weights'])}."
+            if len(sizes) > 1
+            else f"One sampled text size of {sizes[0]:g} CSS px. Check the reading order at phone scale."
+        )
+    if matches := observed["matchingHeadingGroups"]:
+        groups = "one group" if matches == 1 else f"{matches} groups"
+        lines.append(
+            "Heading and paragraph samples share the same typeface, size and weight "
+            f"in {groups}. "
+            "Does spacing reveal which information matters first?"
+        )
+    if observed["matchingPrimaryActions"]:
+        lines.append(
+            "A nearby control has the same label treatment and background as a primary action "
+            f"({observed['matchingPrimaryActions']} of {observed['primaryActions']} sampled). "
+            "Can you pick out the next step by shape or placement?"
+        )
+    lines.append(
+        "Which detail helps someone recognize this product and complete the task?"
+    )
+    return (
+        "<details><summary>Art direction</summary>"
+        + "".join(f"<p>{html.escape(line)}</p>" for line in lines)
+        + "</details>"
+    )
+
+
 def render_gallery(report):
     gallery = [
         """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -435,6 +471,7 @@ def render_gallery(report):
                 detail = html.escape(str(hint["detail"]))
                 gallery.append(f"<li><code>{code}</code> {detail}</li>")
             gallery.append("</ul>")
+        gallery.append(art_review(row.get("artDirection")))
         gallery.append(
             "<details><summary>Evidence</summary><pre>"
             + html.escape(json.dumps(row, ensure_ascii=False, indent=2))

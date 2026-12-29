@@ -6,6 +6,14 @@ A Codex skill for designing, building and reviewing Telegram Mini Apps. It cover
 
 <img src="booking.png" width="700" alt="A tennis court booking example in light and dark modes">
 
+## Visual identity
+
+Keep white and dark appearances while tailoring the accent to the product. Give a text search readable highlights, let real cover art lead a library or make a week of activity the main interactive surface. Compare distinct layouts at the same size and check color, focus, selection and recovery.
+
+[Art direction](../skills/telegram-mini-app-design/references/direction.md) &emsp; [Accent and contrast](../skills/telegram-mini-app-design/references/accent.md)
+
+[Numeric search](../skills/telegram-mini-app-design/references/match.md)
+
 ## Install
 
 Send this message to Codex.

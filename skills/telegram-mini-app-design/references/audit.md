@@ -123,6 +123,14 @@ Select the region with `area` and the content-sized stack with `group`. Omit `he
 
 Review flags for a displaced group or a small sticker, especially in tall windows. The tolerances are visual review prompts. Intentional optical corrections are allowed. On overflow, verify that both the first line and the last action are reachable. On short screens prioritize content, legibility and scrolling. Inspect transparent art margins visually. Test both launch into the empty state and removal of the final item.
 
+## Art direction
+
+Open **Art direction** below each capture. Compare two different tasks at the same size and theme. Cover the names and ignore the persistent navigation. Can someone still tell which screen helps them choose, read or commit? Name one useful detail worth keeping. Examples include aligned number groups with highlighted search matches or a book cover that stays in place during expansion.
+
+The `artDirection` data describes sampled visible text and enabled text actions. It never changes warnings, strict mode or scores. Compare the size range, weights and repeated heading treatments across screens. Matching heading groups count parents where a heading and a paragraph share a typeface, size and weight. A marked primary action (`.primary`, `data-primary`, `data-grow-key` or `data-accent-role="fill"`) is compared with sibling actions using the first sampled label's type and color and the control background. Icons, borders, glass, media, position and visual emphasis need human review.
+
+If different tasks have the same rhythm, test a different composition. If the main action is hard to find, try changing placement, contrast or weight, or reserve an accent for it. Preserve deliberate monochrome and consistent list rows. Repeat in both themes and verify selection without relying on hue. Record what became easier to recognize or do in the visual review.
+
 ## Evidence-based assessment
 
 Review the design hints on each captured route. `repeated-price` flags a sample of matching amounts. Verify the full rate and terms in the source before grouping. `joined-price-unit` asks for a real text separator or an accessible name. `compact-header-fragment` points to a partly visible control after collapse. `unclear-primary-action` flags a total that may be masquerading as a button label. Test the actual outcome. These are inspection prompts, so review screens that use custom markup or virtual lists manually too.

@@ -2,7 +2,9 @@
 
 ## Exactly two themes
 
-Use white and dark throughout. Start white with a #FFFFFF canvas, #141416 text and #57575E secondary text. Start dark with a #09090B canvas, #FAFAFA text and #B8B8BF secondary text. Derive neutral glass, shadows, dividers, focus and selected states from those roles. Use dark ink for the strong action on white and white ink on dark, with an inverse label. Keep the content's own colors. Avoid colored interface skins, gradient wallpapers and colored halos. Communicate success, errors and selection with explicit text, shapes and symbols.
+Use white and dark throughout. Start white with a #FFFFFF canvas, #141416 text and #57575E secondary text. Start dark with a #09090B canvas, #FAFAFA text and #B8B8BF secondary text. Keep the canvas, shadows and separators quiet. Choose [an accent](accent.md) independently for each surface brightness. Give it a consistent role in the product. A readable brand-colored action, selected state and search match can share a hue. In an image-led app the cover or photo can provide all the color. Preserve real service marks, status colors and the brand system. Include a text, shape or icon cue for each state. Never add a third theme, a colored wallpaper to simulate glass or a generic glow.
+
+When the view has depth, let real content move behind the dock, toolbar or selected lens. Use one clipped backdrop layer, a directional inner rim and a small contact shadow. On press let the rim and tint settle with the control. On a flat background favor surface contrast over extra blur. Remove overlapping live filters, animated blur radii and per-row compositing. Preserve readable solid surfaces under reduced transparency. Test the lens over text, artwork and empty space. See [Apple on color](https://developer.apple.com/design/human-interface-guidelines/color) and [Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/).
 
 Map Telegram's light scheme to white and dark scheme to dark. Where the product follows Telegram, handle themeChanged and keep native chrome in sync when supported. A host preference or system setting can choose between the two without adding a third mode. If an app offers a manual switch, expose just white and dark. Avoid adding a theme picker to screens that do not need one.
 
@@ -34,7 +36,7 @@ Make the glass visible across the entire control family. Keep text sharp. Let re
 
 | Interaction | Kit component | Material and behavior |
 | --- | --- | --- |
-| Primary and secondary buttons | GlassButton, GlassActionButton, GlassButtonGroup | Use a neutral tinted face for the primary action and clearer glass for the rest. Respond to press and prevent duplicate async actions. |
+| Primary and secondary buttons | GlassButton, GlassActionButton, GlassButtonGroup | Consider an accent tint for the primary action. Keep other glass clear enough for the action to lead. Respond to press and prevent duplicate async actions. |
 | Settings and values | [GlassControl](lens.md), Switch, Checkbox, RangeSlider | Grow a lens on press. Keep the compressed rail aligned with the thumb. Convey state by position, a check or a value. Support tapping the label. |
 | Search and input | GlassSearch, GlassInput, GlassSelect | Frost under text. Keep labels, caret, validation and clear actions readable on focus. |
 | Local filters | GlassTabs | Slide one lens within the group. Preserve the active filter on return. |
@@ -80,7 +82,7 @@ Use the [Telegram insets](https://core.telegram.org/bots/webapps#safeareainset) 
 The [React kit](../assets/liquid-glass/index.ts) comes from [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass/tree/64e81488d06060c6e5d3a4625a25d8fcf31afc0b/src/components/liquid-glass). Retain its [MIT notice](../assets/liquid-glass/LICENSE). Read only the files for the controls needed. Their headers show props and examples.
 
 - For React 19 and Tailwind 4, reuse a compatible existing kit or copy the bundled liquid-glass directory intact into the project's components folder. Customize in wrappers with props, classes and tokens. Ensure Tailwind scans the TSX files and dark mode follows the app's theme. Use the project's package manager. The tested UI SDK pair is `@ui-sdk/core@0.1.0-beta.13` and `@ui-sdk/react@0.1.0-beta.13`.
-- Use direct imports where the barrel lacks an export, such as `./glass-tab-bar`, `./controls/Switch`, `./controls/RangeSlider` and `./glass-input`. Wrap the screen with `GlassSurfaceProvider surface="hybrid"`. Compare the liquid bar with a CSS capsule and a single transform-driven lens. Use the [performance guide](performance.md) to choose the lighter path that preserves the requested appearance. Override the kit's colored defaults via --tab-bar-accent, control color props and visible neutral focus rings.
+- Use direct imports where the barrel lacks an export, such as `./glass-tab-bar`, `./controls/Switch`, `./controls/RangeSlider` and `./glass-input`. Wrap the screen with `GlassSurfaceProvider surface="hybrid"`. Compare the liquid bar with a CSS capsule and a single transform-driven lens. Use the [performance guide](performance.md) to choose the lighter path that preserves the requested appearance. Connect --tab-bar-accent and control color props to the chosen roles. Keep focus rings distinct in both themes.
 - On other stacks use native controls, translucent fill, a fine light rim, backdrop blur and a restrained shadow. Provide sufficiently opaque fills when blur is unavailable. Keep pressed, checked, focus and selected states. Describe CSS glass accurately when refraction is unavailable.
 
 ## Heroicons

@@ -10,7 +10,7 @@ Start with a short design decision you could defend from the actual task. Identi
 
 - A tracker opens on the selected date and today's actions. A compact count beside the list can replace a separate percentage panel. Keep rows in place when checked so another tap can undo.
 - A store can lead with tactile product photography and a legible price. Keep the size selection and cart action close. Avoid adding a decorative hero above the inventory.
-- A ticket can give the code a quiet, high-contrast field with the event and time nearby. Move the glass to wallet controls. Give dense tools their identity through typography and alignment alone.
+- A ticket can give the code a quiet, high-contrast field with the event and time nearby. Move the glass to wallet controls. Give dense tools character through type, rhythm and a deliberate highlight for the detail people compare.
 
 An image or illustration earns its space by conveying the product, place, time or state. Commission or create a coherent image when it serves that purpose. Keep text away from its busiest part. Check where it crops on a short phone. Remove unrelated wireframes, shiny blobs, ornamental stat panels and generic illustrations. If a graphic repeats a number without clarifying it, spend the space on useful content.
 
@@ -111,7 +111,7 @@ Use an isolated preview with representative data. If Python Playwright and Chrom
 
 1. Open the rendered screen at phone scale. After five seconds, name the task, strongest visual element and first action. If any differs from the intended priority, change the hierarchy. Check the first useful row before scrolling.
 2. Compare the same data in white and dark. Trace the leading and trailing edges, text baselines, numeral widths, glyph weight, corners and gaps. Inspect glass over both dense content and an empty background. Check visible art bounds and the space above and below the whole empty group.
-3. Pick the most distracting detail and try removing or changing it. Compare side by side at the same size. Prefer the version that improves the task. When both work, retain the simpler composition.
+3. Pick the most distracting detail and try removing or changing it. Compare side by side at the same size. Prefer the version that improves the task. When both work, keep the identifying detail that improves recognition. Simplify the supporting controls first.
 4. Watch each important transition at normal speed and inspect a frame in motion. Interrupt it, reverse a gesture, commit twice, open the keyboard and return through Back. Check first and last scroll positions, long Russian labels and reduced motion.
 5. For each defect record the screen, visible symptom, reason and smallest fix. Implement in scope, capture again under the same conditions and reopen the new image. Recheck neighboring states and both themes. Repeat until each finding is fixed or clearly documented as a remaining limitation. An audit-only request gets findings and proposed fixes.
 

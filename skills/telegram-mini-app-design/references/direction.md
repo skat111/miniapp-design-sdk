@@ -2,7 +2,17 @@
 
 ## Decide before drawing
 
-Write a short working brief. Name the returning user's first decision, the content that answers it, what should remain anchored during an action and what should change on success. Choose a visual property the product can own. A timeline, an unusually legible route diagram, product photography or precisely aligned prices can each supply character. Choose one that survives a change of content and theme.
+Make a brief choice grounded in the content. For example, “A precise number finder. People compare endings. The matching run stays blue and underlined as the row opens.” For a reading app, “A quiet personal shelf. Covers supply the color. Reopening a book returns to the last line.” Let this choice determine type, density, accent and interaction. Keep it as a working note.
+
+### Reference pass
+
+For new work and substantial redesigns, inspect two relevant examples before committing to a layout. Start with the user's own product. When online research is allowed, seek a comparable mobile task in [Mobbin](https://mobbin.com/) or [Refero](https://refero.design/), a different composition in [Layers](https://layers.to/) or an interaction in [Open UI](open-ui.md). Consult [Apple branding](https://developer.apple.com/design/human-interface-guidelines/branding) for emphasis and [Telegram](telegram.md) for host constraints.
+
+Record the exact reference, a visible decision worth borrowing and a limitation. Inspect the screen or frames before drawing conclusions about appearance. A gallery homepage is only a starting point. Do not copy another product’s identity, assets or screen. Respect an offline request, login walls and missing access. Fall back to the project, supplied screenshots and the alternatives below without pretending to have seen an external design. Keep small fixes local.
+
+### Compare compositions
+
+Name the returning user’s first decision, the content that answers it, what should remain anchored during an action and what should change on success. Choose a visual property the product can own. A timeline, an unusually legible route diagram, product photography or precisely aligned prices can each supply character. Choose one that survives a change of content and theme.
 
 | Product | Composition A | Composition B | Test that decides |
 | --- | --- | --- | --- |
@@ -16,6 +26,18 @@ Write a short working brief. Name the returning user's first decision, the conte
 | Dense team tools | Grouped lists with inline status | Search and filters above a compact table | Can someone find an exception, update it and regain their previous place? |
 
 Use the closest pair or devise your own. Keep the underlying content, viewport, audience and primary action constant. Compare how much usable content is visible, the number of taps, the clarity of recovery and how clearly the screen belongs to this product. Avoid a forced design presentation unless requested. A short review note is sufficient.
+
+## Identity check
+
+Compare the two rendered candidates at phone scale before expanding the rest of the flow. A recolor of the same layout counts as one option. Evaluate these questions on the actual screenshots.
+
+1. With the app name and dock labels hidden, what identifies this product? If a generic dashboard remains, promote an actual object or visualization.
+2. Where does the eye land? Check that a dense list, gallery, editorial page, schedule, map or single large interactive object matches the task. Avoid repeating a header, panel, card and pill at every level.
+3. Is the screen unintentionally gray? On a text-heavy surface try an [accent](accent.md) tied to a choice or match. On a colorful surface test quieter chrome. Remove any highlight that competes with the primary decision.
+4. Would the selection, total, status and recovery still be understandable with color and motion removed? Use a second cue and verify contrast on the real surface.
+5. What detail rewards an action? Try keeping a matched sequence aligned into detail, carrying a book cover to its reading position, or updating the actual week when a habit is completed. Avoid adding a decorative animation.
+
+If both versions feel interchangeable, change one structural decision and compare again. Record a concrete reason for the final choice and any missing verification. A visual judgment has no automatic passing score.
 
 ## Patterns by decision
 

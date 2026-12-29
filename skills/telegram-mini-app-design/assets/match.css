@@ -1,0 +1,17 @@
+[data-digit-prefix] {
+  color: var(--digit-muted, inherit);
+}
+[data-digit-match] {
+  background: var(--accent-soft, transparent);
+  color: var(--accent-ink, inherit);
+  border-radius: 0.18em;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  text-decoration-thickness: 0.075em;
+}
+@media (forced-colors: active) {
+  [data-digit-match] {
+    color: HighlightText;
+    background: Highlight;
+  }
+}
