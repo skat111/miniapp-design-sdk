@@ -90,6 +90,27 @@ def run(browser, demo, width, height):
     tap("#readTab")
     p.wait_for_timeout(700)
     assert p.locator("#books").evaluate("el=>el.scrollTop") == 0
+    # The edge owns the same outline as Back. Drag partway, cancel, then commit.
+    tap("#books .read")
+    p.wait_for_selector("#detail:not([data-detail-moving])")
+    p.mouse.move(7, 136)
+    p.mouse.down()
+    p.mouse.move(86, 136, steps=4)
+    p.wait_for_function(
+        """() => getComputedStyle(document.querySelector('#detail')).clipPath.startsWith('inset(')"""
+    )
+    assert p.locator("#detail").evaluate("el=>!el.style.translate")
+    p.mouse.move(28, 136)
+    p.mouse.up()
+    p.wait_for_selector("#detail:not([data-detail-moving])")
+    assert p.locator("#home").evaluate("el=>el.inert")
+    p.mouse.move(9, 136)
+    p.mouse.down()
+    p.mouse.move(206, 136, steps=5)
+    p.mouse.up()
+    p.locator("#detail").wait_for(state="hidden")
+    assert p.locator("#books .read").first.evaluate("el=>document.activeElement===el")
+    assert p.locator("#books").evaluate("el=>el.scrollTop===0")
     field.fill("море")
     p.set_viewport_size({"width": width, "height": height - 240})
     p.wait_for_selector("#reader[data-tma-keyboard]")

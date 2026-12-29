@@ -37,6 +37,7 @@ The Chromium suite includes the audit self-test. A WebKit run exercises the comp
 | Check | What to exercise together |
 | --- | --- |
 | [test_navigation.py](../scripts/test_navigation.py) | Scrub across three tabs, reverse and release outside. Switch with a query and a scrolled list, come back, then tap the active tab. Cancel and finish an edge return. Check host Back independently. |
+| [test_detail.py](../scripts/test_detail.py) | Open a top and a bottom row. Inspect the rounded outline and one sharp cover or number halfway. Keep copy clear of the moving feature. Reverse, cancel, rotate, remove the source and check scroll, focus and reduced motion. |
 | [test_viewport.py](../scripts/test_viewport.py) | Scroll both ways, focus and edit, rotate, hide the keyboard and preserve the caret. Check both reducing the layout and overlaying a keyboard. |
 | [test_context.py](../scripts/test_context.py) | Hold a row, slide onto an action and release. A scroll, cancellation or initial release over a destructive command cannot commit it. Check the visible actions button and focus return. |
 | [test_feedback.py](../scripts/test_feedback.py) | Verify heart and disclosure states, pause and swipe an undo, interrupt a save, race two loads and count bridge calls. Confirm no skeleton on a fast response and no live spinner at rest. |

@@ -47,7 +47,7 @@ Connect the event to the app's sort state. Use an accessible Heroicon on icon-on
 
 The initial pointer press reveals the surface. Capture belongs to that pointer until release or cancellation. Motion under 8 CSS px is a tap. Release over an enabled choice commits once. A release outside cancels the gesture. Pointer cancellation must never choose an item. Outside press, Escape and focus leaving close the panel. Use arrow keys, Home and End on the buttons. Keep native keyboard behavior in fields.
 
-Use `flow.open`, `flow.turn(true)`, `flow.turn(false)` and `flow.measure()` for state and explicit layout changes. Use `onChange(open)` to coordinate existing application state. In the app's **single** Telegram Back dispatcher, call the exported `closeActiveFlow()` first. It returns true if a panel consumed Back. Keep the host Back control visible while a panel owns it, including on the root screen. Restore the previous navigation state when it closes. Follow the [Telegram adapter guide](telegram.md).
+Use `flow.open`, `flow.turn(true)`, `flow.turn(false)` and `flow.measure()` for state and explicit layout changes. Use `onChange(open)` to coordinate existing application state. In the app's **single** Telegram Back dispatcher, call the exported `closeActiveFlow()` when Flow is the topmost open layer. It returns true if a panel consumed Back. Keep the host Back control visible while a panel owns it, including on the root screen. Restore the previous navigation state when it closes. Follow the [Telegram adapter guide](telegram.md).
 
 ## Geometry and material
 

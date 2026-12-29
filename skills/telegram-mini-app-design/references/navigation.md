@@ -32,6 +32,8 @@ const dock = bindDock(document.querySelector('#dock'), {
 
 ## Interactive return
 
+For an item opened from a catalog, library or results list, use [the selected item's transition](detail.md#drag-the-same-transition). Pass it to `bindEdgeBack` as `transition`. Its own `onBack` handles completion. This replaces the slide and parallax below. Use the slide for child screens with no corresponding item.
+
 Use sibling layers in a clipped viewport. The full-screen detail covers its previous view, which stays mounted and inert. Give each a dedicated wrapper with a free CSS translate property. Keep a visible Back action and support Telegram Back. Edge swipes are off by default. Enable only on a child route where the host, OS and horizontal controls leave the leading edge free.
 
 ```js

@@ -292,12 +292,10 @@ const dock = bindDock(dockEl, {
 });
 
 if (host.active) detail.removeAttribute("data-edge-zone");
-const edge = bindEdgeBack(detail, {
+const storyTransition = bindDetail(detail, {
   under: home,
-  enabled: () => !host.active && !detail.hidden,
-  onBack() {
-    reading.set(current.id, detail.scrollTop);
-    detail.hidden = true;
+  onBack(row, scrollTop) {
+    reading.set(current.id, scrollTop);
     home.inert = false;
     current = null;
     (origin?.isConnected
@@ -309,32 +307,33 @@ const edge = bindEdgeBack(detail, {
     syncBack();
   },
 });
+const edge = bindEdgeBack(detail, {
+  transition: storyTransition,
+  enabled: () => !host.active && !detail.hidden,
+});
 function openStory(book, button) {
+  if (current) return;
   query.blur();
   toast.dismiss();
   origin = button;
   current = book;
   $("#storyBody").innerHTML =
     cover(book) +
-    '<h1 id="storyName">' +
+    '<div data-detail-reveal><h1 id="storyName">' +
     book.title +
     "</h1><small>" +
     book.place +
-    "</small>" +
-    book.text.map((t) => "<p>" + t + "</p>").join("");
+    "</small></div><div data-detail-fade>" +
+    book.text.map((t) => "<p>" + t + "</p>").join("") +
+    "</div>";
   home.inert = true;
-  detail.hidden = false;
-  detail.scrollTop = reading.get(book.id) || 0;
   paintLike(book, false);
-  if (!motion.matches && perf.value.level < 3) {
-    detail.animate(
-      [
-        { transform: "translateX(32px)", opacity: 0.4 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: 195, easing: "ease-out" },
-    );
-  }
+  storyTransition.open(button.closest(".row"), {
+    from: button.querySelector(".cover"),
+    to: $("#storyBody .cover"),
+    scrollTop: reading.get(book.id) || 0,
+    valid: (row) => +row.dataset.id === book.id,
+  });
   syncBack();
   $("#back").focus({ preventScroll: true });
 }

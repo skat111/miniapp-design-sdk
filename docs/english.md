@@ -29,6 +29,8 @@ To verify an installation, run `python scripts/check_skill.py` inside the instal
 
 ## Reader and gestures
 
+Try opening a story near the bottom of the list. Its cover stays sharp as the detail view grows from the row and its title comes into focus. Back folds it into the same place. [Use this transition for books, phone numbers and other listings](../skills/telegram-mini-app-design/references/detail.md).
+
 [Download the offline reader](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/reader-demo.html). Drag across the dock, scroll until search folds away and reverse direction. Search and return to check view memory. Open a story and return from the left edge where the host allows it. Long-press a cover to save it. Remove it, hold the undo message or swipe it away. Try magnetic text sizes and save.
 
 The demo uses local storage for preferences and favorites. A simulated save shows busy and success states. Append `#slow` and reload to try the skeleton fixture. Host haptics require a supported Telegram client and SDK. [Source](../examples/reader) and [interaction checks](../skills/telegram-mini-app-design/references/audit.md#native-interaction-checks).

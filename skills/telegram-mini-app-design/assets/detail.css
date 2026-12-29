@@ -1,0 +1,9 @@
+/* Keep the detail's own scrolling box and the list's scroll offset intact.
+   Never add a rectangular border or a shadow layer around the moving clip. */
+[data-detail-moving] {
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+[data-detail-moving]::-webkit-scrollbar {
+  display: none;
+}

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "telegram-mini-app-design"
 TESTS = (
     "context",
+    "detail",
     "feedback",
     "flow",
     "grow",

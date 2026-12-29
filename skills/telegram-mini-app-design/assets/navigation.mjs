@@ -267,10 +267,10 @@ export function bindDock(nav, { onChange, onRepeat } = {}) {
 // the system back gesture, block vertical scrolling or alter browser history.
 export function bindEdgeBack(
   detail,
-  { under, onBack, enabled = () => false, edge = 24 } = {},
+  { under, onBack, enabled = () => false, edge = 24, transition } = {},
 ) {
-  if (typeof onBack !== "function")
-    throw new Error("Provide an onBack callback.");
+  if (!transition && typeof onBack !== "function")
+    throw new Error("Provide an onBack callback or a detail transition.");
   const ev = navigationEvents(detail);
   let finger,
     frame = 0,
@@ -279,6 +279,7 @@ export function bindEdgeBack(
     dead = false,
     saved;
   function paint(x, w) {
+    if (transition) return transition.seek(1 - x / w);
     detail.style.translate = x + "px 0";
     if (under) under.style.translate = (x - w) * 0.16 + "px 0";
   }
@@ -303,10 +304,12 @@ export function bindEdgeBack(
     }
   }
   function cancel() {
-    endTracking();
+    const t = endTracking();
     reset();
+    if (t?.drag) transition?.settle(false);
   }
   function settleBack(commit, x, w) {
+    if (transition) return transition.settle(commit);
     const finish = () => {
       reset();
       if (commit && !dead) onBack();
@@ -337,6 +340,10 @@ export function bindEdgeBack(
   }
   function close() {
     if (dead || detail.hidden) return;
+    if (transition) {
+      endTracking();
+      return transition.close();
+    }
     const x = slide
       ? parseFloat(getComputedStyle(detail).translate) || 0
       : finger?.amount || 0;
@@ -393,7 +400,9 @@ export function bindEdgeBack(
       }
       detail.setPointerCapture(t.id);
       t.drag = true;
-      saved = { front: detail.style.translate, back: under?.style.translate };
+      if (transition) t.start = (1 - transition.progress) * t.width;
+      else
+        saved = { front: detail.style.translate, back: under?.style.translate };
     }
     t.amount = Math.max(0, Math.min(t.width, dx + t.start));
     t.speed = (e.clientX - t.last) / Math.max(8, e.timeStamp - t.time);

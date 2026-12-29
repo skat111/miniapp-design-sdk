@@ -22,6 +22,7 @@ for source, names in (
     ("lens", "GlassControl"),
     ("viewport", "scrollHeader,keyboardLayout"),
     ("navigation", "bindDock,bindEdgeBack"),
+    ("detail", "bindDetail"),
     ("context", "ContextMenu"),
     ("feedback", "haptics,actionButton,undoToast,delayedSkeleton,animateIcon"),
 ):
