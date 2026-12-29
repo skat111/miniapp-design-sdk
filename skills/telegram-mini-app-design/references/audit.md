@@ -6,6 +6,8 @@ Review the real build. Record the viewport, theme, starting data, action and exp
 
 | State | What to verify |
 | --- | --- |
+| Bottom tabs | Check if a heading adds information beyond the selected label. The duplicate-tab-heading hint catches visible text matches. Review synonyms manually and keep true detail headings. Check panel names and top insets. |
+| Theme | Check first paint, the soft edge halfway through both directions, a second tap mid-wave, a host change and reduced motion. Verify scroll, selection, drafts and focus. See [theme checks](theme.md#verify). |
 | First use and empty | A clear next action, without invented history. Distinguish an empty result from an empty collection. |
 | Loading and slow response | Keep control dimensions and focus stable. Preserve cached content. Never flash an empty screen before data arrives. |
 | Populated and dense | Typical and long Russian labels, large values, small screens and enough rows to scroll. Verify the last actionable row clears floating chrome. |

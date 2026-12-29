@@ -23,6 +23,9 @@ page = page.replace("<!--SYMBOLS-->", "\n".join(symbols))
 page = page.replace("/*GROW*/", read(assets / "grow.css")).replace(
     "/*MODULE*/", read(assets / "grow.mjs")
 )
+page = page.replace("/*THEME_CSS*/", read(assets / "theme.css")).replace(
+    "/*THEME_JS*/", read(assets / "theme.mjs")
+)
 page = page.replace("/*APP*/", app)
 page = page.replace(
     "FONT_DATA", b64encode((assets / "fonts/Onest.woff2").read_bytes()).decode("ascii")

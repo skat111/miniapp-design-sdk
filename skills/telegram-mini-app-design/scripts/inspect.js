@@ -386,6 +386,29 @@
   results.designHints = [];
   const hint = (code, detail) => results.designHints.push({ code, detail });
   const inView = (sel) => [...surface.querySelectorAll(sel)].filter(painted);
+  if (surface === document) {
+    const labelOf = (el) =>
+      (el.innerText || el.getAttribute("aria-label") || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    const active = inView(
+      '[role="tab"][aria-selected="true"], nav [aria-current="page"], [role="navigation"] [aria-current="page"]',
+    ).filter(
+      (el) => visible(el) && el.getBoundingClientRect().top > innerHeight / 2,
+    );
+    const repeated = inView(
+      "header h1, header h2, main > h1, [role=tabpanel] > h1",
+    ).find(
+      (el) =>
+        visible(el) &&
+        el.getBoundingClientRect().top < innerHeight / 3 &&
+        labelOf(el) &&
+        active.some((tab) => labelOf(el) === labelOf(tab)),
+    );
+    if (repeated)
+      hint("duplicate-tab-heading", repeated.innerText.trim().slice(0, 64));
+  }
   for (const node of inView(
     "h1,h2,h3,h4,header,section,[data-feature],.hero,aside,b,strong,span",
   )) {

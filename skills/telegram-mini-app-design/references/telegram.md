@@ -8,19 +8,21 @@ Use the [Telegram Mini Apps documentation](https://core.telegram.org/bots/webapp
 
 ```js
 import { telegramUI } from './bridge.mjs'
+import { themeMotion } from './theme.mjs'
 const host = telegramUI()
 function applyTheme(dark) {
   document.documentElement.classList.toggle('dark', dark)
   host.syncChrome(dark)
 }
 applyTheme(host.isDark())
-const unsubscribe = host.onTheme(applyTheme)
+const palette = themeMotion(applyTheme)
+const unsubscribe = host.onTheme(dark => palette.set(dark))
 // Once the first usable screen has mounted
 host.ready()
-// On teardown, call unsubscribe()
+// On teardown, call unsubscribe() and palette.destroy()
 ```
 
-In React, keep theme state in the app, subscribe in an effect and return the unsubscribe function. Sync native chrome on local changes too. Use ready({expand:true}) only for layouts that benefit from full available height. Leave fullscreen and vertical swipe behavior unchanged unless the design needs them.
+Copy the [theme module and stylesheet](theme.md) alongside the adapter for animated updates. To keep the adapter independent, pass applyTheme directly to host.onTheme. In React, keep theme state in the app, subscribe in an effect and return the unsubscribe function. Sync native chrome on local changes too. Use ready({expand:true}) only for layouts that benefit from full available height. Leave fullscreen and vertical swipe behavior unchanged unless the design needs them.
 
 - Use the SDK's --tg-viewport-stable-height for the settled app shell. Respect the four system and content safe areas. Keep fallback CSS for a normal browser. See [dock spacing](glass.md#floating-bottom-capsule). For live sizing during transitions use viewportChanged and check isStateStable before locking dimensions.
 - Assign one owner to Back. For a secondary view use `const release = host.back(goBack)`. Call release on exit. At the root use `host.back(null)` if this shell owns the button. Preserve the running task across navigation.

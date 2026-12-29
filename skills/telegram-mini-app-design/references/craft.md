@@ -14,11 +14,17 @@ Start with a short design decision you could defend from the actual task. Identi
 
 An image or illustration earns its space by conveying the product, place, time or state. Commission or create a coherent image when it serves that purpose. Keep text away from its busiest part. Check where it crops on a short phone. Remove unrelated wireframes, shiny blobs, ornamental stat panels and generic illustrations. If a graphic repeats a number without clarifying it, spend the space on useful content.
 
+## Tab destinations
+
+At the root of a selected tab, ask what a second label adds. A rental market can start with search and filters. “Мои номера” can open directly on the rented numbers, with the next expiry alongside each. Remove a redundant “Аренда номеров” or “Мои номера” plus its row height. Respect the top safe area. If one utility remains, integrate it into the first useful row where it fits.
+
+Keep a meaningful date, a changing result count, a particular item's name, an empty-state explanation or a task title on a detail screen. A standalone route or unclear icon-only navigation can still need a title. Keep a descriptive document title and a programmatic name for the visible region. In a tab list, connect each tab and panel with `aria-controls` and `aria-labelledby`. Preserve the active state and focus behavior.
+
 ## Full-page empty states
 
-Treat an empty destination such as Favorites as one composition. Keep the screen header and bottom capsule anchored. Center the entire stack of sticker, heading, explanation and action horizontally and vertically in the usable area. An inline message below search results, a sheet or a partially populated page can follow the relevant content.
+Treat an empty destination such as Favorites as one composition. Keep the bottom capsule and any useful header controls anchored. Center the entire stack of sticker, heading, explanation and action horizontally and vertically in the usable area. An inline message below search results, a sheet or a partially populated page can follow the relevant content.
 
-- Compute the usable region from the actual header bottom and dock top, including persistent controls and host insets once. A CSS grid with rows `auto minmax(0, 1fr) auto` can allocate the middle region. When the dock floats, reserve its footprint including its bottom inset once. Avoid a fixed top margin, a fraction of viewport height or positioning just the sticker at the center.
+- Compute the usable region from the actual header bottom (or safe top edge if absent) and dock top, including persistent controls and host insets once. A CSS grid with rows `auto minmax(0, 1fr) auto` can allocate the middle region. When the dock floats, reserve its footprint including its bottom inset once. Avoid a fixed top margin, a fraction of viewport height or positioning just the sticker at the center.
 - A supplied sticker that explains the empty state can be its largest visual element. Start around 144–160 CSS px square on a 390 × 844 phone, 112–128 px on a compact 320 × 568 phone and cap it near 176 px on tall displays. Inspect the visible drawing, including transparent padding. Preserve aspect ratio. Use an appropriately sized source for high pixel density and check the [asset budget](performance.md).
 - Start with 16–22 px from art to title, 8–12 px to the explanation and 20–24 px to the action. Center the copy, allow wrapping and retain the full touch area. Keep header alignment consistent with the populated screen.
 - On short windows, a raised keyboard or larger text, reduce artwork and vertical gaps first. Let the stack scroll from its top when it cannot fit. Keep the action reachable above navigation. Keep the same view centered when the last saved item is removed.

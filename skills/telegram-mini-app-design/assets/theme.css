@@ -1,0 +1,113 @@
+/* Scoped to a deliberate theme change. The two captures share the same geometry. */
+:root[data-tma-theme-motion="iris"]::view-transition {
+  pointer-events: none;
+}
+:root[data-tma-theme-motion="iris"]::view-transition-group(root),
+:root[data-tma-theme-motion="iris"]::view-transition-image-pair(root),
+:root[data-tma-theme-motion="iris"]::view-transition-old(root),
+:root[data-tma-theme-motion="iris"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  isolation: auto;
+}
+:root[data-tma-theme-motion="iris"]::view-transition-new(root) {
+  z-index: 1;
+  mask-image: radial-gradient(
+    closest-side,
+    #000 89%,
+    rgb(0 0 0 / 0.9) 91%,
+    rgb(0 0 0 / 0.1) 98%,
+    transparent 100%
+  );
+  mask-repeat: no-repeat;
+  animation: tma-iris var(--tma-time) cubic-bezier(0.34, 0.15, 0.29, 1) both;
+}
+[data-tma-theme-icon] {
+  view-transition-name: tma-theme-glyph;
+}
+:root[data-tma-theme-motion="iris"]::view-transition-group(tma-theme-glyph) {
+  animation: none;
+  z-index: 2;
+}
+:root[data-tma-theme-motion="iris"]::view-transition-old(tma-theme-glyph) {
+  mix-blend-mode: normal;
+  animation: tma-glyph-out var(--tma-time) ease-in both;
+}
+:root[data-tma-theme-motion="iris"]::view-transition-new(tma-theme-glyph) {
+  mix-blend-mode: normal;
+  animation: tma-glyph-in var(--tma-time) cubic-bezier(0.22, 0.85, 0.28, 1) both;
+}
+@keyframes tma-glyph-out {
+  19%,
+  to {
+    opacity: 0;
+    transform: rotate(26deg) scale(0.6);
+  }
+}
+@keyframes tma-glyph-in {
+  from,
+  10% {
+    opacity: 0;
+    transform: rotate(-36deg) scale(0.62);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(3deg) scale(1.05);
+  }
+  69%,
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tma-iris {
+  from {
+    mask-size: 0px 0px;
+    mask-position: var(--tma-x) var(--tma-y);
+  }
+  to {
+    mask-size: var(--tma-size) var(--tma-size);
+    mask-position: var(--tma-left) var(--tma-top);
+  }
+}
+/* A short color transition for host events, constrained devices and older WebViews. */
+:root[data-tma-theme-motion="fade"],
+:root[data-tma-theme-motion="fade"]
+  :where(
+    body,
+    main,
+    header,
+    footer,
+    nav,
+    section,
+    article,
+    aside,
+    dialog,
+    button,
+    input,
+    label,
+    p,
+    a,
+    h1,
+    h2,
+    h3,
+    span,
+    small,
+    strong,
+    div,
+    [data-theme-surface]
+  ) {
+  transition-property:
+    background-color, border-color, color, box-shadow, outline-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  :root[data-tma-theme-motion="iris"]::view-transition-new(root) {
+    animation: none;
+  }
+  :root[data-tma-theme-motion="fade"],
+  :root[data-tma-theme-motion="fade"] * {
+    transition-duration: 0s;
+  }
+}

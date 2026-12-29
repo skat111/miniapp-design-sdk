@@ -131,6 +131,14 @@ def visual_tests(page):
     clean = inspect("""<span>All notes</span> <span>10</span>
         <button aria-label="More">…</button><script>const example=String.fromCodePoint(183)</script>""")
     check(not clean["middleDots"], clean)
+    dock = """<nav role="tablist" style="position:fixed;bottom:0">
+        <button role="tab" aria-selected="true">Мои номера</button></nav>"""
+    repeat = inspect("<header><h1>МОИ  номера</h1></header>" + dock)
+    check(
+        any(h["code"] == "duplicate-tab-heading" for h in repeat["designHints"]), repeat
+    )
+    detail = inspect("<main><h1>+888 0123 4567</h1></main>" + dock)
+    check(not detail["designHints"], detail)
     flags = inspect("""<main><header><h1>Привет, Иван</h1></header>
     <div class=promo style="height:100px"><h2><svg width=18 height=18 class=crown aria-hidden=true></svg>Номер дня</h2><img alt="SIM карта"></div>
     <div class=price><svg height="12" width="12"></svg>0,12</div>

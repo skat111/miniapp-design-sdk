@@ -41,11 +41,19 @@ Open **Аа** in the notes demo. Press and drag the slider to change the font si
 
 ## Button to dialog
 
+Use this for short tasks such as booking a slot, renaming a list or confirming an order. The demo uses a simulated checkout.
+
 [Download the offline demo](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/grow-demo.html). Press **Оплатить**, then **Привязать карту** and **Заполнить**. Confirm the test card, then the simulated order. The primary action grows into one measured surface and returns to its starting position. Each step has a 500 ms guard against duplicate activation.
 
 <img src="grow.gif" width="390" alt="One button expands to show an order, a simulated card and a confirmation">
 
 Use test data only. The demo has no network or payment integration. See the [integration guide](../skills/telegram-mini-app-design/references/grow.md) and [example source](../examples/grow).
+
+## Theme and tab changes
+
+Press the moon or sun in the dialog demo. A [soft reveal](../skills/telegram-mini-app-design/references/theme.md) spreads from the button. Tap again to reverse it. Host changes use a short color fade. Reduced motion applies the palette immediately.
+
+Open a selected tab directly on useful controls or content. The audit flags repeated tab headings for review. Keep meaningful context such as a date or an item name.
 
 ## Try the example
 
@@ -58,6 +66,7 @@ python -m pip install playwright pillow
 python -m playwright install chromium
 python skills/telegram-mini-app-design/scripts/selftest.py
 python skills/telegram-mini-app-design/scripts/test_flow.py
+python skills/telegram-mini-app-design/scripts/test_theme.py
 python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.html --flows examples/booking/flows.json --matrix --out work/review
 ```
 

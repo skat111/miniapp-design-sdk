@@ -20,10 +20,11 @@ function themeLabel() {
     .setAttribute("href", dark ? "#SunIcon" : "#MoonIcon");
 }
 themeLabel();
-get("theme").onclick = () => {
-  document.documentElement.classList.toggle("dark");
+const palette = themeMotion((dark) => {
+  document.documentElement.classList.toggle("dark", dark);
   themeLabel();
-};
+});
+get("theme").onclick = () => palette.toggle(get("theme"));
 
 function checksum(s) {
   if (s.length !== 16) return false;

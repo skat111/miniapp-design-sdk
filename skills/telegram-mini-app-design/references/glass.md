@@ -6,6 +6,8 @@ Use white and dark throughout. Start white with a #FFFFFF canvas, #141416 text a
 
 Map Telegram's light scheme to white and dark scheme to dark. Where the product follows Telegram, handle themeChanged and keep native chrome in sync when supported. A host preference or system setting can choose between the two without adding a third mode. If an app offers a manual switch, expose just white and dark. Avoid adding a theme picker to screens that do not need one.
 
+Follow [theme transitions](theme.md) to switch palettes while keeping content and glass in place. Check the first paint, a reversal and both settled states.
+
 ## Apply Apple guidance to a web interface
 
 Use the following primary sources when a design choice needs clarification. The web implementation and values below are project defaults. They approximate the native effects.
