@@ -248,6 +248,14 @@ def visual_tests(page):
         page.set_content(HEAD + body)
         return page.evaluate(INSPECT, None)
 
+    check_box = '<input type="checkbox" style="width:22px;height:22px">'
+    row = '<label style="display:flex;align-items:center;height:44px">{}</label>'
+    check(not inspect(row.format(check_box + "Task"))["small"], "44px label")
+    check(inspect("<label>" + check_box + "Task</label>")["small"], "small label")
+    check(inspect(row.format("Task") + check_box)["small"], "unrelated label")
+    blocked = row.replace("display:flex", "display:flex;pointer-events:none")
+    check(inspect(blocked.format(check_box + "Task"))["small"], "inactive label")
+
     def prompts(body):
         return {hint["code"] for hint in inspect(body)["designHints"]}
 
@@ -295,6 +303,27 @@ def visual_tests(page):
         check(scoped["artDirection"]["matchingPrimaryActions"] == 0, peer)
     accent = inspect(same.replace("data-primary", 'data-accent-role="fill"'))
     check(accent["artDirection"]["matchingPrimaryActions"] == 1, accent)
+
+    booking = """<style>article{display:flex;width:350px;justify-content:space-between}
+    button{color:white;background:#0753ca;width:110px}</style>""" + "".join(
+        f"<article><span>{hour}:00</span><button>Выбрать</button></article>"
+        for hour in (10, 11, 12)
+    )
+    clutter = inspect(booking)["artDirection"]
+    check(clutter.get("repeatedWideActions") == 3, clutter)
+    check(clutter.get("controlColors") == ["#0753ca"], clutter)
+    for edited in (
+        booking.replace("110px", "60px"),
+        booking.replace("Выбрать", "Изменить", 1),
+        booking.replace("<button>", "<button disabled>", 1),
+        booking.replace("<article>", "<article hidden style='display:none'>", 1),
+    ):
+        check(not inspect(edited)["artDirection"].get("repeatedWideActions"), edited)
+    marks = """<button data-brand style="background:#02f">Brand</button>
+    <button disabled style="color:red">Unavailable</button>
+    <button style="color:#146242">Open</button>
+    <button style="color:#146242">Edit</button>"""
+    check(inspect(marks)["artDirection"].get("controlColors") == ["#146242"], marks)
 
     joined = listing("12<small>USDT</small>")
     check(

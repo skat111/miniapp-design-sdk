@@ -37,6 +37,11 @@ Connect the event to the app's sort state. Use an accessible Heroicon on icon-on
 
 ## Contents and gestures
 
+Choose the trigger behavior before mounting `new Flow(root)`.
+
+- For a stationary toolbar or floating button, keep `<div data-flow>`. Press to open. Drag to an ordinary choice and release to select it, or tap the trigger and then tap a choice.
+- For an actions button repeated in a scrolling list, use `<div data-flow="tap">`. A vertical swipe starting on the button scrolls the list. A native click opens the panel after the tap. Select a choice or adjust a range in a second gesture. Keep native panning enabled on the ancestors too.
+
 | Purpose | Contract |
 | --- | --- |
 | Ordinary action | A button with `data-flow-choice` accepts tap or press, drag and release. Attach the action to its click event exactly once. |
@@ -45,7 +50,9 @@ Connect the event to the app's sort state. Use an accessible Heroicon on icon-on
 | Confirmation | Use `data-flow-confirm` on a separate button and `data-flow-close` on Cancel. Both require a fresh activation. Keep deletion, payment, submission and irreversible actions out of the sliding selection set. |
 | Local adjustment | Leave selection attributes off controls that should keep the panel open. Call `order.turn(false)` when the task ends. |
 
-The initial pointer press reveals the surface. Capture belongs to that pointer until release or cancellation. Motion under 8 CSS px is a tap. Release over an enabled choice commits once. A release outside cancels the gesture. Pointer cancellation must never choose an item. Outside press, Escape and focus leaving close the panel. Use arrow keys, Home and End on the buttons. Keep native keyboard behavior in fields.
+In the default mode, the trigger captures the pointer until release or cancellation. Motion under 8 CSS px is a tap. Release over an enabled choice commits once. A release outside cancels the gesture. Pointer cancellation must never choose an item.
+
+In both modes, outside press, Escape and focus leaving close the panel. Use arrow keys, Home and End on the buttons. Keep native keyboard behavior in fields.
 
 Use `flow.open`, `flow.turn(true)`, `flow.turn(false)` and `flow.measure()` for state and explicit layout changes. Use `onChange(open)` to coordinate existing application state. In the app's **single** Telegram Back dispatcher, call the exported `closeActiveFlow()` when Flow is the topmost open layer. It returns true if a panel consumed Back. Keep the host Back control visible while a panel owns it, including on the root screen. Restore the previous navigation state when it closes. Follow the [Telegram adapter guide](telegram.md).
 

@@ -2,12 +2,10 @@
   color: var(--digit-muted, inherit);
 }
 [data-digit-match] {
-  background: var(--accent-soft, transparent);
-  color: var(--accent-ink, inherit);
+  background: var(--accent-soft, rgb(128 128 134 / 0.18));
+  color: inherit;
   border-radius: 0.18em;
-  text-decoration: underline;
-  text-underline-offset: 0.12em;
-  text-decoration-thickness: 0.075em;
+  text-decoration: none;
 }
 @media (forced-colors: active) {
   [data-digit-match] {

@@ -165,12 +165,12 @@ export class Flow {
     node.prepend(skin);
     const listen = (el, name, fn, opts = {}) =>
       el.addEventListener(name, fn, { ...opts, signal: this.unlisten.signal });
-    listen(key, "pointerdown", (e) => this.begin(e));
-    // The opening gesture is owned by pointerdown/up. Only non-pointer
-    // activation (keyboard or assistive technology) toggles on click.
+    // Let the browser distinguish a tap from a pan on scrolling rows.
+    const tap = node.dataset.flow === "tap";
+    if (!tap) listen(key, "pointerdown", (e) => this.begin(e));
     listen(key, "click", (e) => {
       e.preventDefault();
-      if (!e.detail) {
+      if (tap || !e.detail) {
         this.turn(!this.open);
         if (this.open) this.focusFirst();
       }

@@ -39,15 +39,16 @@ Choose the nearest task. Use its primary action and two failure cases to design 
 
 ## Habit tracker
 
-- Keep the selected date, actionable rows and completion count together. Use the weekday strip for quick changes. A full history view can handle deeper navigation.
-- Update the tapped row in place. Provide an immediate way to reverse it. Animate a final completion once, only when crossing the threshold.
+- Lead with the selected date and checkable rows. Add a compact date switcher if changing days is frequent. Keep progress near the action when useful. Put optional history charts behind an explicit request for trends. Avoid per-row decorative symbols, duplicate dates and headings for tiny groups.
+- Use a [native checkbox](checklist.md) and a full-row label. Group independent tasks by completion. Keep a prescribed routine in its original sequence. Save separate state for each local date. Verify reversal after changing days and after reload.
 - Verify the first day, a skipped day, a long habit title, undo, repeat taps and changing dates. Never invent a streak or show an empty chart before the first record.
 
 ## Booking
 
+- Choose the comparison axis by the actual question. For “when can I go?” anchor the times in one column and keep the class and availability together. For “when is this class next?” lead with the chosen class and compare its dates. Omit a repeated heading or a full-width action on every option when the row itself opens a review. Keep an accessible name with item and time, and make unavailable rows visibly distinct.
 - Put the resource, duration, date and available slots in reading order. Group slots around the decision, such as morning and evening on a dense day. Make local time clear when zones differ.
 - Invalidate a stale slot when the day changes. Restate date, start, end and applicable price beside the final action. Preserve valid input if a slot is taken.
-- Verify an unavailable day, a last slot, a stale confirmation and returning to edit. Prevent a double submission. A success state names exactly what was reserved.
+- Verify an unavailable day, a last slot, a stale confirmation and returning to edit. Prevent a double submission. A success state names exactly what was reserved. Keep the booking discoverable after changing dates, show how to change or cancel it when available, and update capacity everywhere. When the result is uncertain, [check the original request](feedback.md#recovery) before another attempt.
 
 ## Personal account
 

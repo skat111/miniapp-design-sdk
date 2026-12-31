@@ -2,22 +2,22 @@
 
 ## Decide before drawing
 
-Make a brief choice grounded in the content. For example, “A precise number finder. People compare endings. The matching run stays blue and underlined as the row opens.” For a reading app, “A quiet personal shelf. Covers supply the color. Reopening a book returns to the last line.” Let this choice determine type, density, accent and interaction. Keep it as a working note.
+Start with an ordinary iOS or Telegram interaction. In a number search, preserve grouping and softly mark the entered sequence until the query is cleared. In a reading app, let covers provide color and reopen a book at the last line. In a tracker, make the next check immediately reachable. Keep this brief internal. New categories, illustrations, charts and custom gestures need a task or product requirement.
 
 ### Reference pass
 
-For new work and substantial redesigns, inspect two relevant examples before committing to a layout. Start with the user's own product. When online research is allowed, seek a comparable mobile task in [Mobbin](https://mobbin.com/) or [Refero](https://refero.design/), a different composition in [Layers](https://layers.to/) or an interaction in [Open UI](open-ui.md). Consult [Apple branding](https://developer.apple.com/design/human-interface-guidelines/branding) for emphasis and [Telegram](telegram.md) for host constraints.
+For a significant visual choice, start with the actual product, supplied examples and [offline studies](composition.md). When a question remains and online research is allowed, compare a similar mobile task in [Mobbin](https://mobbin.com/) or [Refero](https://refero.design/), a different composition in [Layers](https://layers.to/) or an interaction in [Open UI](open-ui.md). Consult [Apple branding](https://developer.apple.com/design/human-interface-guidelines/branding) for emphasis and [Telegram](telegram.md) for host constraints.
 
 Record the exact reference, a visible decision worth borrowing and a limitation. Inspect the screen or frames before drawing conclusions about appearance. A gallery homepage is only a starting point. Do not copy another product’s identity, assets or screen. Respect an offline request, login walls and missing access. Fall back to the project, supplied screenshots and the alternatives below without pretending to have seen an external design. Keep small fixes local.
 
 ### Compare compositions
 
-Name the returning user’s first decision, the content that answers it, what should remain anchored during an action and what should change on success. Choose a visual property the product can own. A timeline, an unusually legible route diagram, product photography or precisely aligned prices can each supply character. Choose one that survives a change of content and theme.
+Name the first decision, the content that answers it, what should remain anchored and what should change on success. Compare the leanest useful start with an alternative that addresses a real constraint. A different arrangement of the same controls is enough. Never add features just to make the options look different.
 
 | Product | Composition A | Composition B | Test that decides |
 | --- | --- | --- | --- |
 | Personal finance | Amount with a compact transaction list | Activity ledger with running totals | Can someone distinguish available funds, pending items and the exact action before tapping? |
-| Habit or task tracker | Date strip and checkable rows | Current routine with next action and collapsed remainder | Can someone check two items and undo one without hunting for a moved row? |
+| Habit or task tracker | Date strip and checkable rows | Current routine with next action and collapsed remainder | Can someone find the newly checked item at the start of the completed block and undo it without losing their place? |
 | Products distinguished by real images | Product gallery with a pinned filter | Compact rows with actual thumbnails and price | Do the images help distinguish items, and is the selection retained on return? |
 | Numbers, usernames and other text-based rentals | A shared tariff above a list of identifiers | Per-item terms aligned next to distinguishing digits | Which facts actually change between items? Can users find the exceptions and understand the billing period? See [catalogs](catalog.md). |
 | Booking or transport | Route or selected date above slots | Earliest available options with editable criteria | Are place, time, total and cancellation terms clear before commitment? |
@@ -29,15 +29,15 @@ Use the closest pair or devise your own. Keep the underlying content, viewport, 
 
 ## Identity check
 
-Compare the two rendered candidates at phone scale before expanding the rest of the flow. A recolor of the same layout counts as one option. Evaluate these questions on the actual screenshots.
+Compare the two candidates at phone scale using the same real content. Look at the actual screenshots.
 
-1. With the app name and dock labels hidden, what identifies this product? If a generic dashboard remains, promote an actual object or visualization.
-2. Where does the eye land? Check that a dense list, gallery, editorial page, schedule, map or single large interactive object matches the task. Avoid repeating a header, panel, card and pill at every level.
-3. Is the screen unintentionally gray? On a text-heavy surface try an [accent](accent.md) tied to a choice or match. On a colorful surface test quieter chrome. Remove any highlight that competes with the primary decision.
+1. What can someone do immediately? If decorative sections or a large chart push the action down, open on the actionable content. Keep history and analytics available when needed.
+2. Do floating controls help? Preserve recognizable navigation and gestures. Keep one clear layer over the content. Remove redundant capsules, shadows and extra rows of filters.
+3. Which state or action deserves [color](accent.md)? Calm surrounding text, icons and repeated rows. Keep an unfiltered list free of automatic highlights. Reserve underlines for genuine links.
 4. Would the selection, total, status and recovery still be understandable with color and motion removed? Use a second cue and verify contrast on the real surface.
-5. What detail rewards an action? Try keeping a matched sequence aligned into detail, carrying a book cover to its reading position, or updating the actual week when a habit is completed. Avoid adding a decorative animation.
+5. Does an action keep the person oriented? Preserve the matched sequence in detail, a book’s reading position or the exact row after a check. Avoid repetitive celebrations.
 
-If both versions feel interchangeable, change one structural decision and compare again. Record a concrete reason for the final choice and any missing verification. A visual judgment has no automatic passing score.
+When both versions work, preserve the one with clearer grouping and easier recovery. Break a tie in favor of useful content and fewer competing controls. An extra row has little value if people lose the relationship between a price and its item. Preserve the product’s existing familiarity. Record the reason and any missing verification. A visual judgment has no automatic passing score.
 
 ## Patterns by decision
 

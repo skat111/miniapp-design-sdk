@@ -4,6 +4,8 @@ Use a logo only when it identifies a real currency, service, network or product 
 
 ## Source the original
 
+An invented product name in a demo does not require an invented logo. When the host already identifies the product, try leading with the selected object or date. If a standalone preview needs an identity, use the name in type. Reserve a custom symbol or a brand lockup for an actual branding request or a supplied brand system.
+
 1. Check the user’s files and the existing design system. Confirm the exact entity and its role. For example, a blockchain, its token and a wallet can use different symbols.
 2. When a needed asset is missing, search the web by the exact project name plus “brand assets”, “media kit”, “logo SVG” or “press”. Prefer the project’s official media page or its linked repository. Open the source and verify the actual file, allowed variants, attribution and usage terms. Search thumbnails and third-party icon packs are leads only.
 3. For Gram and TON start at [official media assets](https://www.ton.org/media). Check which asset represents the token and which represents the network. For a Bitcoin payment, search for “Bitcoin BTC original symbol SVG” and check the provenance of the specific asset. Recheck the source when implementing. Use a Bitcoin mark only for Bitcoin.

@@ -8,11 +8,17 @@ A Codex skill for designing, building and reviewing Telegram Mini Apps. It cover
 
 ## Visual identity
 
-Keep white and dark appearances while tailoring the accent to the product. Give a text search readable highlights, let real cover art lead a library or make a week of activity the main interactive surface. Compare distinct layouts at the same size and check color, focus, selection and recovery.
+Compare departure times and fares in aligned columns. Keep the route, seat and total together when reviewing a trip. In a library, let covers help people recognize books. Compare layouts at the same size with the same data and check how people choose, see the result and recover from a mistake.
+
+[White theme](../skills/telegram-mini-app-design/references/composition-light.png) &emsp; [Dark theme](../skills/telegram-mini-app-design/references/composition-dark.png) &emsp; [Design decisions](../skills/telegram-mini-app-design/references/composition.md)
 
 [Art direction](../skills/telegram-mini-app-design/references/direction.md) &emsp; [Accent and contrast](../skills/telegram-mini-app-design/references/accent.md)
 
-[Numeric search](../skills/telegram-mini-app-design/references/match.md)
+[Numeric search](../skills/telegram-mini-app-design/references/match.md) highlights matching ASCII digits across spaces with a soft background. You can exclude a fixed prefix. Clearing the query removes all highlights.
+
+## Tasks and habits
+
+In the [native checklist](../skills/telegram-mini-app-design/references/checklist.md), tap the row or press Space on its checkbox. A two-stroke check appears as the task moves to the start of the completed group. Unchecking restores the original position. Ordered routines can keep their sequence.
 
 ## Install
 
@@ -54,6 +60,8 @@ The demo uses local storage for preferences and favorites. A simulated save show
 <img src="flow.gif" width="390" alt="A menu grows from its button and returns to it">
 
 The recording plays at half speed. See the [integration guide](../skills/telegram-mini-app-design/references/flow.md). Build the demo with `python examples/flow/build.py` from the repository root.
+
+For triggers inside a scrolling list, set `data-flow="tap"` on the wrapper before initializing the menu. A swipe starting on the button scrolls the list. A tap opens the menu.
 
 ## Glass switches and sliders
 
@@ -102,5 +110,7 @@ python skills/telegram-mini-app-design/scripts/audit.py examples/booking/index.h
 ```
 
 Open `work/review/index.html` to compare screenshots, flag small targets and inspect the results of each action. Review translucent surfaces visually. Test host gestures, keyboards and haptics in a real Telegram client.
+
+The Art direction section shows color samples from text controls and points out wide actions repeated across adjacent rows. Review these in context. Neither observation changes the score.
 
 [Audit guide](../skills/telegram-mini-app-design/references/audit.md) &emsp; [Product patterns](../skills/telegram-mini-app-design/references/products.md) &emsp; [Third-party notices](../README.md#источники-и-лицензии-компонентов)

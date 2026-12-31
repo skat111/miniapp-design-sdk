@@ -1,12 +1,20 @@
 # An accent in two themes
 
-Choose one recognizable accent family for a purpose. A quiet inventory can use a saturated selection and search highlights. In a gallery the covers may already supply all the color. Keep glass over busy imagery legible and neutral. Never sample a random hue from each item to recolor the navigation.
+Use a small amount of color to clarify a specific state or action. A glass lens, a check or an outline may already communicate selection. Keep the rest quiet. Let covers, photographs and verified service marks retain their own colors.
+
+## Match the colors across a flow
+
+Set the canvas, text, secondary text, divider and glass from one family of neutrals. Choose one intentional accent. Define its foreground, selected surface, strong fill and on-fill as pairs for white and dark. A product can retain recognizable brand marks, required safety cues and existing semantic colors. Keep controls around them quiet.
+
+Review a populated list, its detail, a selected state and the return screen side by side. Keep the accent tied to the same meaning on each. A link and selected date can share an interaction color when shape distinguishes them. Avoid that color on static headings or passive status. If the interface is gray and the next step hard to find, try a distinct foreground on the interactive control or one filled action. Leave content at full readable contrast. A blue lens, pink heart, green check and gold mark all fighting for attention is a reason to simplify. Try a neutral lens and a filled heart in the current text color. A warm [checklist](checklist.md) can pair amber checks with a neutral date selector. The example hue is optional. When an element uses a strong accent already, reinforce it with shape or text before introducing another hue.
+
+Inspect the glyph against the fill and the ring against the surrounding surface. Verify soft, pressed, disabled and selected states on the actual composite background. Check in gray and forced colors. Restore native controls under forced colors where practical. Respect existing user palettes and avoid tinting the canvas just to show a theme.
 
 ## Decide what deserves attention
 
 1. Name the first decision. Give its most important visible action the strongest emphasis. Some screens need no filled button.
-2. Echo the accent sparingly in the content. Highlight the exact matching digits of a search, a selected date or the active path on a map. Leave unrelated icons and repeated rows quiet.
-3. Pair selection with a check, underline, changed icon shape or explicit text. Keep the corresponding accessible state. Reserve destructive and error cues for their own meanings.
+2. Pick the most useful emphasis in context. A selected date or the primary action can lead. Avoid repeating a color on the heading, value, icon, prefix and selection at once. Keep search results plain until someone enters a query.
+3. Pair selection with a check, changed icon shape, position or explicit text. Keep the accessible state synchronized. Reserve destructive and error cues for their own meanings.
 4. Choose related light and dark values for the same identity. Respect the project's palette, [brand marks](brand-marks.md) and host preferences. A service logo can keep its own color.
 
 ## Optional helper

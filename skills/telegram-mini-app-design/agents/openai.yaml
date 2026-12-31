@@ -1,4 +1,4 @@
 interface:
   display_name: "Telegram Mini App Design"
-  short_description: "Design distinctive Telegram Mini Apps with Liquid Glass"
-  default_prompt: "Use $telegram-mini-app-design to build or review this Telegram Mini App. Choose art direction, an accent and a useful interaction for this product. Verify both themes."
+  short_description: "Design and test native-feeling Telegram Mini Apps"
+  default_prompt: "Use $telegram-mini-app-design to build or review this Telegram Mini App. Start with the main task, give its content a clear hierarchy, and test the action and return in both themes."

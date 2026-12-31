@@ -35,9 +35,31 @@ with sync_playwright() as pw:
             "(el,[s,q]) => markDigits(el,s,digitMatches(s,q),3)", [original, query]
         )
         assert "".join(label.locator("mark").all_inner_texts()) == expected
+        if expected:
+            assert label.locator("mark").first.evaluate(
+                """el => {
+                    const css = getComputedStyle(el)
+                    return css.textDecorationLine === 'none' &&
+                        css.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
+                        css.color === getComputedStyle(el.parentElement).color
+                }"""
+            )
+        else:
+            assert label.locator("mark").count() == 0
         assert label.text_content() == original
         assert page.get_by_role("button", name=original, exact=True).count() == 1
         assert abs(label.bounding_box()["width"] - width) < 1
+    for query, hits in [
+        ("8", []),
+        ("+888 0123 4567", [[3, 11]]),
+        ("88801234567", [[3, 11]]),
+        ("34", [[6, 8]]),
+        ("+888", []),
+    ]:
+        assert (
+            page.evaluate("([s,q]) => digitMatches(s,q,3)", [original, query]) == hits
+        )
+    assert page.evaluate("digitMatches('+888 8888 1234','88',3)") == [[3, 7]]
     label.evaluate("el => markDigits(el,'<img src=x> 100',[[1,3]])")
     assert not label.locator("img").count()
     assert label.locator("mark").inner_text() == "00"

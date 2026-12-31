@@ -114,7 +114,7 @@ export class Grow {
       this.outside = outside(e);
     });
     on(shell, "click", (e) => {
-      if (this.open && this.outside && outside(e)) this.close();
+      if (this.open && this.outside && outside(e)) this.back();
       this.outside = false;
     });
     // Block a press that started before the deadline, even when released later.

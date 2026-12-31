@@ -49,7 +49,8 @@ function syncBack() {
 const base = bindSheet(places, {onChange: syncBack})
 const picker = bindSheet(times, {onChange: syncBack})
 document.querySelector('#choose').onclick = event => {
-  picker.open('mid', event.currentTarget)
+  // Open the long schedule at full height so scrolling needs no preliminary drag.
+  picker.open('full', event.currentTarget)
   syncBack()
 }
 // In the single host Back dispatcher, after any higher layer:

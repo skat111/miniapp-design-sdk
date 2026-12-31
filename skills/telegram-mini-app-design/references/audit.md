@@ -2,6 +2,10 @@
 
 Review the real build. Record the viewport, theme, starting data, action and expected result for each important route. Cover the primary task end to end. Use isolated synthetic data. Avoid entering real credentials or submitting live actions. If only a static design is available, mark behavioral checks as pending.
 
+## First review the actual decision
+
+Treat the [composition studies](composition.md) as examples. Open the start, choice, result and return at the same scale. Identify the first object, the information needed to decide and the visible correction path in each. Can someone tell what changed after the animation and notification are gone? Try a wrong choice and reopen the saved state. Record any missing step. Fix loss of work, ambiguous commitment, blocked input and unreadable content before polishing motion.
+
 ## What to exercise
 
 | State | What to verify |
@@ -38,6 +42,7 @@ The Chromium suite includes the audit self-test. A WebKit run exercises the comp
 
 | Check | What to exercise together |
 | --- | --- |
+| [test_checklist.py](../scripts/test_checklist.py) | Check the label, both strokes, focus and movement. Interrupt, undo, reload and verify order. Check that a fixed routine stays in place. |
 | [test_navigation.py](../scripts/test_navigation.py) | Scrub across three tabs, reverse and release outside. Switch with a query and a scrolled list, come back, then tap the active tab. Cancel and finish an edge return. Check host Back independently. |
 | [test_sheet.py](../scripts/test_sheet.py) | Check background taps, a partial pull, held finger, fling, middle stop, full-height scroll, extra stops, cancellation, focus return and vetoed dismissal. Verify rounded glass in both themes and on the target device. |
 | [test_detail.py](../scripts/test_detail.py) | Open a top and a bottom row. Inspect the rounded outline and one sharp cover or number halfway. Keep copy clear of the moving feature. Reverse, cancel, rotate, remove the source and check scroll, focus and reduced motion. |
@@ -98,6 +103,8 @@ Use trusted flow JSON with lowercase keys. Adapt selectors and expected values. 
 
 ### Triage
 
+Open Art direction in the report while comparing the same objects across screens. The optional controlColors field shows up to eight chromatic, opaque CSS color samples from visible text actions. Artwork, transparent fills, icon-only actions and quiet neutrals can be absent. Verify real composite colors and semantic meaning by eye. The repeatedWideActions field highlights at least three sibling rows that repeat a label in a control taking 25–65% of each row. Compare a whole-row target for navigation, a separate action for commitment or more room for varying content. Both observations are prompts for judgment. Neither changes the score.
+
 Open index.html, compare the actual PNGs and inspect results.json. The script records launch mode, engine, viewport, build digest, actions, assertions and possible defects. Read errors first. Fix the test if its selector or expectation is wrong.
 
 - U+00B7 is forbidden in UI copy. The audit fails with `forbidden-middle-dot` even without `--strict`. Check `middleDots` for element locations. Review localization, formatted strings and states that are absent from the capture separately. Inspect images and canvas text visually.
@@ -151,5 +158,7 @@ For a full audit, fill review.json beside the matching results.json after lookin
 Run `python scripts/audit.py --score work/review/review.json` to validate and total the reviewer assessment. Record unresolved critical defects in the blockers array. An inaccessible main action, unwanted external action, loss of a draft or data, incorrect totals, broken navigation or unreadable essential text takes priority over any score. Fix the root cause, replay the affected states, compare the captures and update the evidence. If further checks depend on a missing host or account, finish the rest and name the gap.
 
 ## Maintain the checks
+
+For an installation, run [check_skill.py](../scripts/check_skill.py) with Python 3.10+ and use [browser checks](#native-interaction-checks) when available. When revising the skill, convert repeated feedback into a decision rule with a positive example and a failing regression case where measurable. Re-run the affected components in both engines. For a significant instruction change, use an independent fresh run on a realistic prompt and inspect what it actually built. Keep private demos, captures and sticker packs out of the installation and public package. Only purpose-built teaching assets belong in the references.
 
 Run `python scripts/selftest.py` with Playwright and Chromium after changing the audit, type, motion or quality helpers. The local fixtures exercise both defective and corrected cases. Include an intentionally failing outcome when adding a new critical interaction. Keep real customer data and credentials out of fixtures.

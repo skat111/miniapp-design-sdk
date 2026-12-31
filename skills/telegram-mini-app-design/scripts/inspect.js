@@ -99,7 +99,26 @@
           .trim()
           .slice(0, 38);
     if (r.left < -1 || r.right > viewportWidth + 1) results.outside.push(id);
-    if (r.width < 44 || r.height < 44)
+    // A real label can make the full row tappable around a small check or radio.
+    const largeLabel =
+      el.matches('input[type="checkbox"],input[type="radio"]') &&
+      [...(el.labels || [])].some((label) => {
+        if (!visible(label) || getComputedStyle(label).pointerEvents === "none")
+          return false;
+        const rect = label.getBoundingClientRect();
+        if (rect.width < 44 || rect.height < 44) return false;
+        const hit = document.elementFromPoint(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+        );
+        return (
+          hit &&
+          label.contains(hit) &&
+          (hit === el ||
+            !hit.closest("a,button,input,textarea,select,[role=button]"))
+        );
+      });
+    if ((r.width < 44 || r.height < 44) && !largeLabel)
       results.small.push([id, Math.round(r.width), Math.round(r.height)]);
     const namedBy = (el.getAttribute("aria-labelledby") || "")
       .trim()
@@ -461,6 +480,44 @@
     primaryActions: 0,
     matchingPrimaryActions: 0,
   });
+  // Show opaque control colors for comparison across states. Ignore quiet
+  // neutrals and artwork. A swatch is a CSS sample, never a contrast verdict.
+  const swatches = new Set();
+  const repeats = new Map();
+  for (const action of actions.keys()) {
+    if (action.closest("[data-brand]") || !onScreen(action)) continue;
+    const css = style(action);
+    for (const paint of [css.color, css.backgroundColor]) {
+      const rgb = rgba(paint);
+      if (!rgb || rgb[3] < 1 || swatches.size >= 8) continue;
+      const channels = rgb.slice(0, 3);
+      if (Math.max(...channels) - Math.min(...channels) < 38) continue;
+      swatches.add(
+        "#" + channels.map((v) => v.toString(16).padStart(2, "0")).join(""),
+      );
+    }
+    // A wide identical action beside varying content can compete with it.
+    // Group siblings only, retaining the count without recording their labels.
+    const row = action.closest(rowSelector);
+    if (!row || row === action || !row.parentElement) continue;
+    const ratio =
+      action.getBoundingClientRect().width / row.getBoundingClientRect().width;
+    if (ratio < 0.25 || ratio > 0.65) continue;
+    const text = action.innerText.trim().replace(/\s+/g, " ");
+    if (!text || text === row.innerText.trim().replace(/\s+/g, " ")) continue;
+    if (!repeats.has(row.parentElement))
+      repeats.set(row.parentElement, new Map());
+    const labels = repeats.get(row.parentElement);
+    if (!labels.has(text)) labels.set(text, new Set());
+    const rows = labels.get(text);
+    rows.add(row);
+    if (rows.size >= 3)
+      direction.repeatedWideActions = Math.max(
+        direction.repeatedWideActions || 0,
+        rows.size,
+      );
+  }
+  if (swatches.size) direction.controlColors = [...swatches];
   for (const [parent, types] of titles) {
     if ([...types].some((type) => copy.get(parent)?.has(type)))
       direction.matchingHeadingGroups++;

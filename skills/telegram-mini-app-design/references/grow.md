@@ -12,13 +12,14 @@ Copy [grow.css](../assets/grow.css) and [grow.mjs](../assets/grow.mjs) into the 
 <link rel="stylesheet" href="./grow.css">
 <div data-grow id="reserve">
   <dialog aria-label="Подтверждение времени">
-    <button type="button" data-grow-key>Выбрать</button>
+    <button type="button" data-grow-key>Выбрать время</button>
     <div data-grow-window inert>
       <div data-grow-content>
         <p>Корт № 2</p>
         <p>15 июня, 14:00–15:00</p>
+        <button type="button" id="cancel-time">Отмена</button>
       </div>
-      <button type="button" data-grow-action>Подтвердить</button>
+      <button type="button" data-grow-action>Выбрать 14:00–15:00</button>
     </div>
   </dialog>
 </div>
@@ -31,10 +32,11 @@ Copy [grow.css](../assets/grow.css) and [grow.mjs](../assets/grow.mjs) into the 
       return true
     }
   })
+  document.querySelector('#cancel-time').onclick = () => reserve.back()
 </script>
 ```
 
-The dialog is a short task with an accessible cancellation path. Keep a direct Cancel or Back control when a swipe is unavailable. Use the draggable [sheet pattern](interaction.md) for a swipe-down panel and omit the extra corner close icon there. The wrapper reserves the original footprint. One dialog contains the button, content and confirmation. The helper promotes that same element to the native top layer and returns it to the anchor. Keep the dialog closed in markup. The helper expects native modal dialog support. Provide the project's ordinary accessible confirmation flow on older clients.
+Keep a visible Cancel or Back button in the dialog. Use the draggable [sheet pattern](sheet.md) for a swipe-down panel and omit the extra corner close icon there. The wrapper reserves the original footprint. One dialog contains the button, content and confirmation. The helper promotes that same element to the native top layer and returns it to the anchor. Keep the dialog closed in markup. The helper expects native modal dialog support. Provide the project's ordinary accessible confirmation flow on older clients.
 
 ## Interaction contract
 
@@ -43,7 +45,8 @@ The dialog is a short task with an accessible cancellation path. Keep a direct C
 - Use `new Grow(root, { width: 366, guard: 500, onOpen, onAction, onBack, onClose })`. The confirmation waits at least 500 ms after opening and after a step changes. The first release, a quick double tap and a press begun during the delay cannot confirm. A pending action blocks duplicate submissions.
 - Route actions through `onAction(instance)`. Return true only when the operation succeeds. Return false to stay open. For asynchronous work return a promise, handle errors in the callback and show a useful recovery message. If a form submits on Enter, prevent native submission, ignore autorepeat and call `instance.commit()` so it uses the same guard. Do not bind a second action to the button.
 - To edit an option, replace only the contents inside `data-grow-content` or switch its child sections with `hidden`. Then call `instance.update({label, focus})` with the new action text and the field to focus. The same shell follows the new measured height. Keep the footer outside the scroll area. Use `[data-grow-short]` to compact nonessential spacing when the available height falls below 362 px.
-- Use `instance.show()`, `instance.open`, `instance.measure()`, `instance.back()`, `instance.close()` and `instance.destroy()` for lifecycle and host integration. In the single [Telegram Back handler](telegram.md), let `instance.back()` consume Back when Grow is the topmost open layer. Return true from `onBack(instance)` to return from editing to review. Escape follows the same path. A tap outside dismisses the dialog. `onClose(completed)` runs after focus returns to the trigger. Clear temporary fields then. Unmount with `destroy()`.
+- Route the visible Cancel or Back button and the single [Telegram Back handler](telegram.md) through `instance.back()` when Grow is the topmost open layer. Escape and a tap outside take the same path. To keep an unsaved draft or return from editing to review, handle that step in `onBack(instance)` and return true synchronously. Return false to dismiss. Preserve input until the user saves or explicitly discards it.
+- Use `instance.show()`, `instance.open` and `instance.measure()` for lifecycle and layout. Reserve `instance.close()` for an already approved dismissal because it bypasses `onBack`. `onClose(completed)` runs after focus returns to the trigger. Unmount with `instance.destroy()`.
 - Use the host safe areas in `--grow-top` and `--grow-bottom` as resolved CSS pixel values when they exceed the device insets. Keep placement in sync with the visual viewport. Recheck after the keyboard appears, after it closes and after rotation.
 
 ## Payment demo boundary

@@ -410,6 +410,24 @@ def art_review(observed):
         return ""
     sizes = observed["sizesPx"]
     lines = []
+    swatches = "".join(
+        f'<span style="display:inline-block;margin:4px 12px 0 0">'
+        f'<i style="display:inline-block;vertical-align:middle;border-radius:50%;'
+        f'width:16px;height:16px;background:{paint}"></i> {paint}</span>'
+        for paint in observed.get("controlColors", [])
+        if re.fullmatch(r"#[a-f0-9]{6}", paint)
+    )
+    if swatches:
+        lines.append(
+            "Compare these CSS colors across views. Can people tell what is tappable "
+            "and what is selected? Check pressed, semantic and glass states by eye."
+        )
+    if repeat := observed.get("repeatedWideActions"):
+        lines.append(
+            f"{repeat} visible rows devote at least a quarter of their width to the same action. "
+            "Compare a clearer reading order or a single row target for navigation. "
+            "Keep explicit controls for commitments."
+        )
     if sizes:
         lines.append(
             f"Sampled type spans {min(sizes):g} to {max(sizes):g} CSS px. "
@@ -435,6 +453,7 @@ def art_review(observed):
     )
     return (
         "<details><summary>Art direction</summary>"
+        + swatches
         + "".join(f"<p>{html.escape(line)}</p>" for line in lines)
         + "</details>"
     )

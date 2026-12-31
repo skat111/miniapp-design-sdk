@@ -72,7 +72,8 @@ def fixture():
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>body{margin:0}main{position:relative;height:100dvh}
     main>[data-flow]{position:absolute}#more{top:12px;right:12px}#query{bottom:12px;right:12px}
-    #size{bottom:12px;left:12px}input{width:90%}</style>
+    #size{bottom:12px;left:12px}input{width:90%}
+    #feed{position:absolute;inset:23% 10%;overflow:auto}#row{margin:64px 8px 600px}</style>
     <main data-flow-bounds>
     <div data-flow id="more"><button data-flow-key aria-label="More">…</button>
     <div data-flow-panel>
@@ -84,6 +85,8 @@ def fixture():
     <div data-flow-panel><input id="input" data-flow-focus aria-label="Find"></div></div>
     <div data-flow id="size"><button data-flow-key>Size</button>
     <div data-flow-panel><input data-flow-range type="range" min="0" max="100" value="50" aria-label="Size"></div></div>
+    <section id="feed"><div data-flow="tap" id="row"><button data-flow-key>Actions</button>
+    <div data-flow-panel><button id="save" data-flow-choice>Save</button></div></div></section>
     </main>"""
 
 
@@ -112,6 +115,9 @@ def run(browser, engine):
       for(const b of document.querySelectorAll('#more [data-flow-panel] button'))
         b.onclick=()=>window.choices.push(b.id)
       window.instances=Array.from(document.querySelectorAll('[data-flow]'),node=>new Flow(node))
+      const rowKey=document.querySelector('#row [data-flow-key]')
+      rowKey.addEventListener('pointerdown',e=>window.rowPress=[e.defaultPrevented,rowKey.getAttribute('aria-expanded')])
+      document.querySelector('#save').onclick=()=>choices.push('save')
       window.closeActive=closeActiveFlow
     """,
     )
@@ -200,7 +206,7 @@ def run(browser, engine):
     )
     page.mouse.click(10, 260)
     closed()
-    if engine == "chromium":
+    if engine in ("chromium", "chrome"):
         touch = page.context.new_cdp_session(page)
 
         def send(kind, pt=None):
@@ -227,6 +233,40 @@ def run(browser, engine):
         send("Cancel")
         closed()
         assert slider.input_value() == before
+    # A row action opens on a native click and leaves pointerdown to the browser.
+    row = page.locator("#row [data-flow-key]")
+    before = events()
+    assert row.evaluate("el=>getComputedStyle(el).touchAction") == "manipulation"
+    row.tap()
+    ready("row")
+    assert page.evaluate("rowPress") == [False, "false"]
+    assert events() == before
+    page.locator("#save").tap()
+    closed()
+    assert events() == before + ["save"]
+    row.press("Space")
+    ready("row")
+    expect(page.locator("#save")).to_be_focused()
+    page.keyboard.press("Escape")
+    closed()
+    expect(row).to_be_focused()
+    # Starting a pan on the same button must scroll without activating anything.
+    page.evaluate("window.rowPress=null")
+    if engine in ("chromium", "chrome"):
+        x, y = center(row)
+        send("Start", (x, y))
+        for dy in (12, 32, 54, 74):
+            send("Move", (x, y - dy))
+        send("End")
+    else:
+        # Playwright mobile WebKit has tap but no native swipe injection.
+        row.dispatch_event("pointerdown", {"pointerType": "touch", "isPrimary": True})
+        row.dispatch_event("pointercancel", {"pointerType": "touch", "isPrimary": True})
+        page.locator("#feed").evaluate("el=>el.scrollBy(0,48)")
+    page.wait_for_function("document.querySelector('#feed').scrollTop > 20")
+    assert page.evaluate("rowPress") == [False, "false"]
+    closed()
+    assert events() == before + ["save"]
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_function("matchMedia('(prefers-reduced-motion: reduce)').matches")
     key.tap()
@@ -242,7 +282,7 @@ def run(browser, engine):
     print(
         "PASS",
         engine,
-        "tap, drag, safeguards, range, focus, interruption, resize, reduced motion and teardown",
+        "tap, row actions, drag, safeguards, range, focus, interruption, resize, reduced motion and teardown",
     )
 
 

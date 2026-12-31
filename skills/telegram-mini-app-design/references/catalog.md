@@ -17,12 +17,16 @@ For instance, a collection priced at 8 credits per week can show “8 креди
 ## Compose one decision at a time
 
 - Put search and the first useful results within quick reach. Give a common editable price a chevron, an accessible name and a comfortable hit area. If people constantly compare durations, keep the relevant control inline. Move infrequent configuration into one editor. Avoid a wall of equally prominent glass capsules.
-- For an identifier search, [highlight the actual match](match.md) even across visual grouping spaces. Compute offsets against the normalized identifier and map them back to the displayed string. Keep the full accessible name, digits and layout stable. Clear stale marks on reset. Use [accent roles](accent.md) with weight, an underline or another visible cue. Never inject the query as HTML.
-- Give repeated patterns a visual treatment only when they help someone choose. Derive them from real data. Define each filter, show its result immediately and preserve the query on return. A library may rely on readable cover art or the current reading position instead.
+- In an active search, [mark the entered digits](match.md) with a soft background. Keep glyphs aligned and the full accessible name intact. For a fixed prefix, search the variable part and accept a pasted full identifier. Never inject the query as HTML.
+- Start with the actual inventory. Avoid invented categories, prominent pattern filters and automatic emphasis on repetitions. If the product requires pattern matching, expose it as an explicit option and clear its marks on reset. Keep the query and scroll position on return.
 - Align identifiers, grouping digits naturally. Keep a shared prefix readable with less emphasis. Use tabular numerals, a real space between value and unit, restrained separators and stable independent open and favorite targets. Use a short glass layer where content passes behind controls. Leave repeated rows simple.
 - Keep the identifier sharp during [expansion](detail.md). Restore the exact search, position and focus on return. A compact picker can use [Flow](flow.md). An extensive filter can use [a sheet](sheet.md). Choose one transition per action.
 - Recalculate the total immediately. Keep duration, currency, consequences and status clear before commitment. A quote does not establish availability. Save a reversible draft directly with a verb, success feedback and [undo](feedback.md). Name the destination after the stored object. Keep a real order review, amount due and required host confirmation for an actual purchase. Never simulate a completed reservation on local save.
 - Respect the supplied brand and artwork. Check project assets before drawing placeholders. For an empty collection use a relevant supplied [animated sticker](performance.md#animated-telegram-stickers) when available. Keep the list free of decorative art.
+
+## Recover without starting over
+
+Distinguish a collection with no items, an empty result, a server error and data still loading. Preserve the query and filters on a failed request and retry that request. If the query still matches items outside the filters, show “С этими фильтрами ничего не найдено” and “Сбросить фильтры” beside the results. Keep the typed text. For a query with no matches offer “Очистить поиск” and preserve other filters. If the cause is unknown, describe the result neutrally and let people change each active criterion. Keep editing and recovery reachable with the keyboard open.
 
 ## Optional example
 

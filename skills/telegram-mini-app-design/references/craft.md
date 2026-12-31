@@ -2,13 +2,15 @@
 
 ## Interface copy
 
+Read the final screen in its language, including small labels. Use locale-aware short weekdays and format time in the service's time zone. In Russian check “Пн Вт Ср Чт Пт Сб Вс” and “1 место”, “2 места”, “5 мест”, “11 мест”, “21 место”. Slicing the first two characters of a full weekday produces wrong labels. Include a full date in each accessible name, handle month boundaries, and verify that the displayed weekday and selected date agree. Check what happens when the view stays open past a cutoff.
+
 Exclude U+00B7 from titles, controls, captions, prices, dates, counters, placeholders, notifications, accessible names and generated content. Group a section label and its count with a small CSS gap. Combine related facts naturally, as in “Крытый корт с покрытием хард”. Check the final text after translation and formatting. Preserve stored user data.
 
 ## Give the product its own character
 
 Start with a short design decision you could defend from the actual task. Identify the first object the eye should land on, what belongs within thumb reach and what stays still as the user acts. On a new screen, compare alternatives by how quickly someone can recognize the primary content, reach an action and see its result.
 
-- A tracker opens on the selected date and today's actions. A compact count beside the list can replace a separate percentage panel. Keep rows in place when checked so another tap can undo.
+- A tracker opens on the selected date and today's actions. A compact count beside the list can replace a separate percentage panel. Use the [checklist](checklist.md) for independent tasks. A completed task leads the completed block. A second tap restores its original place. Keep prescribed steps stationary.
 - A store can lead with tactile product photography and a legible price. Keep the size selection and cart action close. Avoid adding a decorative hero above the inventory.
 - A ticket can give the code a quiet, high-contrast field with the event and time nearby. Move the glass to wallet controls. Give dense tools character through type, rhythm and a deliberate highlight for the detail people compare.
 
@@ -46,7 +48,7 @@ Check white and dark screens at phone scale using the [empty-state check](audit.
 
 ## Type in the user's language
 
-Respect an existing brand face when it supports the content. Otherwise try a bundled variable WOFF2 in the actual language. The [font samples](../assets/fonts/OFL.txt) include Cyrillic and Latin. Use only the chosen file in the app and preserve the license.
+Respect an existing brand face when it supports the content. For a native feel try the system UI stack first. Compare it with one bundled variable WOFF2 in the actual language if the system fallback changes the tone or breaks the layout. Use a single reliable working face and give important numerals stable metrics. The [font samples](../assets/fonts/OFL.txt) include Cyrillic and Latin. Use only the chosen file in the app and preserve the license.
 
 | Face | First place to try it | Check in the render |
 | --- | --- | --- |
@@ -74,7 +76,7 @@ These are starting values for this style. Keep scale responsive to user font set
 
 ## Proportion and optical alignment
 
-At 390 px, start around 22–24 px from the edges. Set the main left edge and the list text edge once. Align titles, content and trailing actions to those guides. A full-bleed illustration may deliberately break the grid. Give the outer margin, section gap, row gap and title-to-caption gap noticeably different sizes. Start near 24, 28, 12 and 3 px respectively.
+At 390 px, start around 22–24 px from the edges. Set the main left edge and the list text edge once. Align titles, content and trailing actions to those guides. A full-bleed illustration may deliberately break the grid. Give the outer margin, section gap, row gap and title-to-caption gap noticeably different sizes. Start near 24, 28, 12 and 3 px respectively. On a compact screen with a dense list, try a 16 px outer margin before taking space from labels. Avoid spacing every pair equally. A caption belongs closer to its owner than to the next item.
 
 - Compare the loaded screen at 320, 390 and 430 px. Reduce decorative height and gaps before shrinking text or hit targets. Reserve the actual dock and safe area. Let long content scroll.
 - Center icons optically. A crescent, a triangle and an outlined square of equal dimensions can look unequal. Fit them in the same slot and adjust the artwork by a pixel where helpful. Avoid automatically putting an icon inside a second circle.
@@ -96,7 +98,7 @@ Write down the resting state, press, commitment, cancellation and result. Keep t
 | Event | Starting point | Check |
 | --- | --- | --- |
 | Touch a small control | 80–120 ms compression, 160–220 ms recovery | Affect the control face while keeping its hit box and surrounding text stable. |
-| Complete an item | 180–320 ms check stroke, one quiet update to the count | Update the data immediately. Make undo equally clear. |
+| Complete an item | [Two strokes](checklist.md) ending at 370 ms, concurrent 320 ms reflow | Update the data immediately. Make undo equally clear. |
 | Change tabs | 220–300 ms directional shift of 12–20 px plus a short fade | Keep the dock mounted and still. Let its existing lens own the selection. |
 | Change a date or segment | Move the selection backing between measured slots | Keep labels fixed. On week changes, move the strip in the correct direction. |
 | Open a sheet | 230–320 ms lift and backdrop fade, 140–210 ms return | Preserve the underlying scroll position, focus the editor and return focus on dismissal. |

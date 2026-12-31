@@ -47,6 +47,16 @@ button.onclick = () => action.run(async signal => {
 
 Wrap all label content in the first span. Keep the button mounted. The helper owns busy and disabled ARIA attributes during the task and adds a sibling live region. Route activation through run. It rejects duplicate activation through the result phase, delays the spinner for 140 ms, draws a check or shows an error in the original bounds, then restores the label after 900 ms. Use `delay`, `settle` and `labels: {busy, success, error}` to adjust timing and translate announcements. Show an actionable explanation for errors. Reject failed operations and resolve only after confirmation. Use application-level protection for consequential writes.
 
+## Recovery
+
+Show a persistent result in the object or its destination. A toast can give immediate feedback, but it may disappear before someone reads it. After saving, check the visible row, the detail and the return state for the same value. Preserve the exact item and previous position on undo.
+
+- Invalid field. Keep valid values. Explain the specific correction beside the field and associate it programmatically. Move focus to the first invalid field on submit. Example — “Выберите время после 14:30”.
+- Confirmed failure. Stop progress and preserve the draft. Offer the smallest useful recovery. If the slot is gone, retain the day and other choices and show available alternatives.
+- Unknown outcome after a booking, order or payment. A lost response can follow a successful write. Keep the original operation reference and check its status through the existing integration before offering another submission. Show “Проверить статус” only when supported. Keep a way back to that operation. Do not treat a timeout as a decline or show unverified success.
+
+See [Apple feedback](https://developer.apple.com/design/human-interface-guidelines/feedback) and the [GOV.UK error guidance](https://design-system.service.gov.uk/components/error-message/).
+
 ## A placeholder only for a real wait
 
 Put `data-skeleton` on individual text or image slots inside a container. Give slots their final dimensions, aspect ratio and line height. Use noninteractive placeholders and hide dummy content from assistive technology. Preserve cached content during a refresh. Avoid shimmer loops. Optionally set `--tma-skeleton-color` for a neutral marker that suits the current theme.

@@ -1,11 +1,20 @@
 // Compare ASCII digit strings without losing leading zeroes or grouping.
-export function digitMatches(display, query) {
+export function digitMatches(display, query, prefixLength = 0) {
   const digits = display.replace(/\D/g, "");
-  const needle = query.replace(/\D/g, "");
+  let needle = query.replace(/\D/g, "");
+  const start = Math.min(
+    digits.length,
+    Math.max(0, Math.trunc(prefixLength) || 0),
+  );
+  const pasted =
+    query.trimStart().startsWith("+") || needle.length > digits.length - start;
+  if (start && pasted && needle.startsWith(digits.slice(0, start))) {
+    needle = needle.slice(start);
+  }
   if (!needle) return [];
   const ranges = [];
   for (
-    let i = digits.indexOf(needle);
+    let i = digits.indexOf(needle, start);
     i >= 0;
     i = digits.indexOf(needle, i + 1)
   ) {

@@ -10,7 +10,7 @@ Adapted from [Deslop UI by Grant Evans](https://github.com/gwevans/skills/blob/m
 
 ## Remove invented merchandising
 
-A rental marketplace for +888 numbers opens with search, filters and actual listings. The number itself is the product. Give digits, terms and prices strong alignment. A compact [official token mark](brand-marks.md) may identify a price. Keep the same restraint on detail, saved, confirmation and empty screens.
+A rental marketplace for +888 numbers opens with search and actual listings. Expose relevant filters only when the task needs them. The number itself is the product. Give digits, terms and prices strong alignment. A compact [official token mark](brand-marks.md) may identify a price. Keep the same restraint on detail, saved, confirmation and empty screens.
 
 - Before adding a banner or featured row, identify the requested campaign or actual merchandising data and its effect on the decision. Omit it when neither exists. Demo data does not justify invented rankings, scarce supply, “Номер дня”, VIP crowns or badges.
 - Do not illustrate abstract inventory with literal stand-ins such as decorative SIM cards, coins, floating glass objects or a generic render. Do not fill the freed space with an unrelated logo.

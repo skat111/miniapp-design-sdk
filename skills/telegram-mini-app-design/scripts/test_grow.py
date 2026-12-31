@@ -37,6 +37,11 @@ def run(browser, engine):
     window.source=root.firstElementChild;
     window.grow=new Grow(root,{
       onAction(){events.push('action'); return new Promise(resolve=>window.complete=resolve)},
+      onBack(){
+        if (!document.querySelector('#field').value) return false;
+        events.push('kept');
+        return true;
+      },
       onClose(done){events.push(done?'done':'cancel')}
     });
     """,
@@ -143,6 +148,24 @@ def run(browser, engine):
     assert events().count("action") == 1
     page.evaluate("grow.back()")
     assert page.evaluate("!source.open && !grow.frameId")
+    # A backdrop tap must honor the same draft guard as Back and Escape.
+    page.touchscreen.tap(*center(key))
+    frame(550)
+    field = page.locator("#field")
+    field.fill("Unfinished")
+    before = len(events())
+    page.keyboard.press("Escape")
+    page.wait_for_function("n => events.length > n", arg=before)
+    assert events()[before:] == ["kept"] and page.evaluate("source.open"), events()
+    page.evaluate("grow.back()")
+    page.touchscreen.tap(6, 6)
+    assert events()[before:] == ["kept"] * 3, events()
+    assert page.evaluate("source.open")
+    assert field.input_value() == "Unfinished"
+    field.fill("")
+    page.touchscreen.tap(6, 6)
+    assert events()[before:] == ["kept"] * 3 + ["cancel"]
+    assert page.evaluate("!source.open && document.activeElement===grow.key")
     page.evaluate("grow.destroy()")
     page.mouse.click(*center(key))
     assert not page.evaluate("source.open")
@@ -151,7 +174,7 @@ def run(browser, engine):
     print(
         "PASS",
         engine,
-        "single surface, spring order, position, delay, resize, busy state, focus, cancellation and reduced motion",
+        "single surface, spring order, position, delay, resize, busy state, focus, draft guard on Escape, Back and backdrop, reduced motion",
     )
 
 

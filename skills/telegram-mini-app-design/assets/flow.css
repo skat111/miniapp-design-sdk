@@ -55,6 +55,9 @@
   position: relative;
   touch-action: none;
 }
+[data-flow="tap"] > [data-flow-key] {
+  touch-action: manipulation;
+}
 [data-flow-key] > * {
   pointer-events: none;
 }
@@ -184,9 +187,14 @@
 }
 /* Some desktop WebKit compositors advertise blur but leave the text
    beneath the pane sharp. Keep its contours and use a denser tint. */
-@supports (-webkit-backdrop-filter: blur(1px)) and (not (-webkit-touch-callout: none)) {
-  [data-flow] { --flow-glass: rgb(255 255 255 / .97); }
-  :is(.dark, [data-theme="dark"]) [data-flow] { --flow-glass: rgb(32 32 36 / .97); }
+@supports (-webkit-backdrop-filter: blur(1px)) and
+  (not (-webkit-touch-callout: none)) {
+  [data-flow] {
+    --flow-glass: rgb(255 255 255 / 0.97);
+  }
+  :is(.dark, [data-theme="dark"]) [data-flow] {
+    --flow-glass: rgb(32 32 36 / 0.97);
+  }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   [data-flow]:not([data-flow-state]) > [data-flow-key],
