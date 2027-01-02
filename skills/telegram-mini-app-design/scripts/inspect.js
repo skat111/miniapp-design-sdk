@@ -1,4 +1,7 @@
 (selectors) => {
+  const website = selectors?.website === true;
+  if (website) selectors = null;
+  const targetSize = website && !navigator.maxTouchPoints ? 24 : 44;
   const root = document.documentElement;
   // Mobile engines can inflate innerWidth to match an overflowing child.
   // Use the layout viewport for document and control bounds, even at zoom.
@@ -106,7 +109,7 @@
         if (!visible(label) || getComputedStyle(label).pointerEvents === "none")
           return false;
         const rect = label.getBoundingClientRect();
-        if (rect.width < 44 || rect.height < 44) return false;
+        if (rect.width < targetSize || rect.height < targetSize) return false;
         const hit = document.elementFromPoint(
           rect.left + rect.width / 2,
           rect.top + rect.height / 2,
@@ -118,7 +121,9 @@
             !hit.closest("a,button,input,textarea,select,[role=button]"))
         );
       });
-    if ((r.width < 44 || r.height < 44) && !largeLabel)
+    const inlineLink = website && el.matches("a[href]") &&
+      el.closest("p,blockquote,figcaption,dd") && getComputedStyle(el).display === "inline";
+    if ((r.width < targetSize || r.height < targetSize) && !largeLabel && !inlineLink)
       results.small.push([id, Math.round(r.width), Math.round(r.height)]);
     const namedBy = (el.getAttribute("aria-labelledby") || "")
       .trim()
@@ -128,6 +133,7 @@
       !el.innerText?.trim() &&
       !el.getAttribute("aria-label")?.trim() &&
       !namedBy &&
+      !(website && el.matches('input[type="submit"],input[type="reset"],input[type="button"]') && el.value.trim()) &&
       ![...(el.labels || [])].some((l) => l.innerText?.trim()) &&
       !el.title?.trim() &&
       ![...el.querySelectorAll("img[alt],svg title")].some((c) =>
@@ -632,7 +638,7 @@
       "unclear-primary-action",
       "A total names a value. Check that the visible label explains what tapping does.",
     );
-  if (surface === document) {
+  if (!website && surface === document) {
     const labelOf = (el) =>
       (el.innerText || el.getAttribute("aria-label") || "")
         .trim()
@@ -671,7 +677,7 @@
     }
   }
   if (
-    inView("[data-promo],.promo,.hero,[data-feature],.banner").some(
+    !website && inView("[data-promo],.promo,.hero,[data-feature],.banner").some(
       (e) => e.querySelector("img,svg,canvas") && e.offsetHeight >= 90,
     )
   )
@@ -705,7 +711,7 @@
   const grab = inView(
     ".grab i,[data-sheet-bar],.sheet-handle,.tma-grip,[data-grip]",
   )[0];
-  if (grab) {
+  if (!website && grab) {
     const sheet = grab.closest(".sheet,[data-sheet],[role=dialog],dialog");
     if (sheet) {
       const offset = Math.round(
@@ -730,7 +736,7 @@
     )
   )
     hint("greeting", "Review relevance to the task");
-  if (inView(".card,[data-card]").length >= 4)
+  if (!website && inView(".card,[data-card]").length >= 4)
     hint("card-list", "Compare against a single list with dividers");
   const panels = inView("[role=tabpanel],main,.sheet,[data-scroll]");
   results.panelOverflow = panels

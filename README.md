@@ -1,6 +1,40 @@
-# Telegram Mini App Design
+# Сайты и Telegram Mini Apps
 
-Скилл для Codex, который помогает спроектировать Telegram Mini App, собрать интерфейс и проверить, удобно ли им пользоваться на телефоне. Работает с новыми проектами и существующими приложениями.
+Скилл `$telegram-mini-app-design` помогает спроектировать, собрать и проверить сайт или Telegram Mini App. Codex выбирает режим по задаче. Его можно указать и явно.
+
+## Режим сайта
+
+```text
+$telegram-mini-app-design Режим сайта. Сделай адаптивный сайт студии керамики.
+Покажи коллекции, дай выбрать глазурь и открыть отдельную страницу изделия.
+При возврате сохрани фильтры. Проверь сайт на телефоне и компьютере.
+```
+
+[Сайт](skills/telegram-mini-app-design/references/website.md) и мини-апп используют один визуальный язык в духе Apple. Управление появляется на лёгком стекле, выбранный пункт отмечает подвижная линза, а детали открываются из своего источника. У сайта остаются обычные ссылки, история браузера, прокрутка и клавиатура. Лендинг бота с кнопкой «Открыть в Telegram» тоже относится к сайтам.
+
+<img src="skills/telegram-mini-app-design/references/website-layout.jpg" width="900" alt="Программа фестиваля Тираж на компьютере и телефоне. Выбор дня и расписание остаются на первом экране.">
+
+[Скачать демо «Тираж»](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/website-demo.html) &emsp; [Посмотреть переходы в MP4](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/website-motion.mp4)
+
+Откройте скачанный HTML в браузере. Переключите день, выберите формат через фильтр и откройте событие. Добавьте его в закладки и вернитесь к программе. Демо работает без сервера.
+
+[Стекло и переходы на сайтах](skills/telegram-mini-app-design/references/web.md) &emsp; [Фильтр и открытие события](skills/telegram-mini-app-design/references/website-interactions.jpg)
+
+Для автономной страницы запустите команду из корня репозитория. Подставьте путь к своему файлу.
+
+```sh
+python skills/telegram-mini-app-design/scripts/audit.py index.html --site --matrix --out work/site-review
+```
+
+Для сайта из нескольких файлов передайте `--site-root` с путём к каталогу публичной сборки. Отчёт сохраните за его пределами. [Проверка сайта и примеры сценариев](skills/telegram-mini-app-design/references/website-checks.md).
+
+## Режим мини-аппа
+
+```text
+$telegram-mini-app-design Режим мини-аппа. Собери каталог внутри Telegram.
+```
+
+[Режим Telegram](skills/telegram-mini-app-design/references/mini-app.md) учитывает WebApp SDK, жесты, безопасные отступы, белую и тёмную темы. Он подходит и для локального предпросмотра мини-аппа в браузере. Если нужны оба варианта, скилл разделяет точки входа и проверки.
 
 [Открыть демо](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/reader-demo.html) &emsp; [Установка](#установка) &emsp; [Меню](#из-кнопки-в-меню) &emsp; [Кнопка в окно](#из-кнопки-в-окно) &emsp; [Смена темы](#смена-темы) &emsp; [Пример](#пример) &emsp; [Проверка интерфейса](#проверка-интерфейса) &emsp; [English](docs/english.md)
 
@@ -97,6 +131,12 @@ $telegram-mini-app-design Проверь экран каталога. Досту
 <img src="docs/lens.gif" width="390" alt="Изменение размера текста и переключение жирного начертания в заметках">
 
 [Как подключить оба элемента](skills/telegram-mini-app-design/references/lens.md) &emsp; [Стили](skills/telegram-mini-app-design/assets/lens.css) &emsp; [Модуль](skills/telegram-mini-app-design/assets/lens.mjs)
+
+## Сливающиеся кнопки
+
+В плеере или редакторе историй потяните кнопку к соседней. Их края соединяются, значки остаются чёткими. После отпускания кнопки расходятся. Перетягивание не запускает действие. Доступны цветные кнопки, стекло поверх фото и тёмная панель с синей кнопкой.
+
+[Подключить Drops](skills/telegram-mini-app-design/references/drops.md)
 
 ## Из кнопки в окно
 

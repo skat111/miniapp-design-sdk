@@ -176,6 +176,11 @@ export class Flow {
       }
     });
     listen(node, "keydown", (e) => this.navigate(e));
+    // WebKit can focus a tabindex=-1 section on mouse down, closing the
+    // panel before the tapped choice receives its native click.
+    listen(panel, "mousedown", (e) => {
+      if (e.button === 0 && e.target.closest("button:enabled")) e.preventDefault();
+    });
     listen(node, "focusout", (e) => {
       if (this.open && e.relatedTarget && !node.contains(e.relatedTarget))
         this.turn(false, false);

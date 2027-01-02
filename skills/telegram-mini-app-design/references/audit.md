@@ -157,6 +157,8 @@ For a full audit, fill review.json beside the matching results.json after lookin
 
 Run `python scripts/audit.py --score work/review/review.json` to validate and total the reviewer assessment. Record unresolved critical defects in the blockers array. An inaccessible main action, unwanted external action, loss of a draft or data, incorrect totals, broken navigation or unreadable essential text takes priority over any score. Fix the root cause, replay the affected states, compare the captures and update the evidence. If further checks depend on a missing host or account, finish the rest and name the gap.
 
+For [merging controls](drops.md), inspect the bridge during a drag and its disappearance on release. Check cancellation, keyboard and a tap after the gesture. Verify idle rendering stops and that removing the group mid-drag cannot submit a form.
+
 ## Maintain the checks
 
 For an installation, run [check_skill.py](../scripts/check_skill.py) with Python 3.10+ and use [browser checks](#native-interaction-checks) when available. When revising the skill, convert repeated feedback into a decision rule with a positive example and a failing regression case where measurable. Re-run the affected components in both engines. For a significant instruction change, use an independent fresh run on a realistic prompt and inspect what it actually built. Keep private demos, captures and sticker packs out of the installation and public package. Only purpose-built teaching assets belong in the references.

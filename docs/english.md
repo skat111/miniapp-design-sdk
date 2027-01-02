@@ -1,6 +1,36 @@
-# Telegram Mini App Design
+# Websites and Telegram Mini Apps
 
-A Codex skill for designing, building and reviewing Telegram Mini Apps. It covers white and dark themes, Liquid Glass controls, floating navigation, Cyrillic typography, gestures, safe areas, rendering performance and visual regression checks.
+A single Codex skill for designing, building and reviewing browser websites and Telegram Mini Apps. It chooses the mode by destination. Request one explicitly when useful.
+
+## Website mode
+
+```text
+$telegram-mini-app-design Website mode. Build a responsive ceramics store.
+Let me choose a glaze, open a product page and return to the same filtered results.
+Check keyboard and touch interaction on desktop and phone.
+```
+
+[Websites](../skills/telegram-mini-app-design/references/website.md) and Mini Apps share Apple-inspired typography, glass controls, a moving selection and transitions from their source. A website keeps its own links, browser history, scrolling and keyboard navigation. This includes sites promoting a Telegram bot. See the [browser kit](../skills/telegram-mini-app-design/references/web.md) and [control states](../skills/telegram-mini-app-design/references/website-interactions.jpg).
+
+<img src="../skills/telegram-mini-app-design/references/website-layout.jpg" width="900" alt="The same festival schedule on desktop and phone with a visible date selector and first events.">
+
+[Download the festival demo](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/website-demo.html) or [watch the transitions in MP4](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/website-motion.mp4). Open the HTML in a browser, choose a day, filter by format, and open an event. Bookmark it and go back to the schedule. The demo works offline.
+
+For a self-contained HTML page run the following command from the repository root.
+
+```sh
+python skills/telegram-mini-app-design/scripts/audit.py index.html --site --matrix --out work/site-review
+```
+
+Use `--site-root` for a multi-file static export. Keep the report outside the public directory. See the [website review guide](../skills/telegram-mini-app-design/references/website-checks.md).
+
+## Mini App mode
+
+```text
+$telegram-mini-app-design Mini App mode. Build a catalog inside Telegram.
+```
+
+The [Telegram guide](../skills/telegram-mini-app-design/references/mini-app.md) covers hosting, glass controls, gestures, safe areas and two themes. Browser previews of a Telegram Mini App still use this mode. When both products are requested, keep separate entry points and tests.
 
 [Русский](../README.md) &emsp; [Skill instructions](../skills/telegram-mini-app-design/SKILL.md) &emsp; [Download the skill](https://github.com/skat111/miniapp-design-sdk/releases/latest/download/telegram-mini-app-design.zip)
 
@@ -68,6 +98,10 @@ For triggers inside a scrolling list, set `data-flow="tap"` on the wrapper befor
 Open **Аа** in the notes demo. Press and drag the slider to change the font size, then hold the bold switch to see its track through the moving thumb. [Install the controls](../skills/telegram-mini-app-design/references/lens.md) on native checkbox and range inputs.
 
 <img src="lens.gif" width="390" alt="A glass slider and switch change text size and weight">
+
+## Merging buttons
+
+[Use Drops](../skills/telegram-mini-app-design/references/drops.md) for adjacent playback or story controls. Their surfaces join under pressure and separate on release. Icons stay sharp and dragging triggers no action. Choose a color blend, refractive glass over a photo or a blue action on a dark toolbar.
 
 ## Button to dialog
 

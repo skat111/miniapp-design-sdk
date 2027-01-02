@@ -144,6 +144,13 @@ def run(browser, engine):
     key.tap()
     ready()
     assert not events()
+    # A focusable ancestor must not steal a WebKit tap before the click.
+    page.locator("#first").evaluate(
+        """el => {
+          el.closest('[data-flow]').parentElement.setAttribute('tabindex','-1');
+          el.focus();
+        }"""
+    )
     page.locator("#second").tap()
     closed()
     assert events() == ["second"]

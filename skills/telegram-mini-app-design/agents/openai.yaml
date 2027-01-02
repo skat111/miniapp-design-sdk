@@ -1,4 +1,4 @@
 interface:
-  display_name: "Telegram Mini App Design"
-  short_description: "Design and test native-feeling Telegram Mini Apps"
-  default_prompt: "Use $telegram-mini-app-design to build or review this Telegram Mini App. Start with the main task, give its content a clear hierarchy, and test the action and return in both themes."
+  display_name: "Websites & Telegram Mini Apps"
+  short_description: "Apple-inspired sites and Telegram Mini Apps"
+  default_prompt: "Use $telegram-mini-app-design to build or review this interface. Keep the same restrained Apple-inspired type, glass controls and source-based transitions in both modes. Choose browser or Telegram behavior and test the main task."

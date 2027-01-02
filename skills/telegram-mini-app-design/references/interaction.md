@@ -4,6 +4,8 @@ Pick only the transitions used by the product. Set the destination state immedia
 
 For tabs and child routes, use [navigation](navigation.md). For scrolling search and editor insets, use [viewport](viewport.md). Use the [context menu](context.md) for a secondary action on an existing row and [feedback](feedback.md) for icon changes, undo, async status and optional haptics. Keep one controller per gesture and one animation per property. A swipe or cancelled press must never also activate the underlying row.
 
+For adjacent media buttons use [Drops](drops.md) when a merging surface helps the group feel connected. Keep vertical scrolling, stationary hit targets and a separate, sharp icon layer. A drag must leave both actions untouched.
+
 ## Continuity
 
 - **Card → detail.** [Grow the detail screen from the selected item](detail.md). Keep the shared cover or identifier sharp as the rounded surface opens. Let supporting text follow below the moving feature. Preserve the crop, route identity and scroll position. If the origin is gone on return, use a short fade.

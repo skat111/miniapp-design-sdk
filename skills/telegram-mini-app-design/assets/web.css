@@ -1,0 +1,271 @@
+/* The website owns its grid and content. Use glass on interactive layers. */
+[data-web-ui] {
+  color-scheme: light;
+  --page: #fff;
+  --ink: #131416;
+  --secondary: #60636b;
+  --line: rgb(24 36 56/0.105);
+  --action: #0066d7;
+  --pressed: #eaf3ff;
+  --quiet: #f1f3f6;
+  --material: rgb(248 250 253/0.68);
+  --highlight: rgb(255 255 255/0.96);
+  --rim: rgb(20 34 48/0.09);
+  --lift: 0 2px 6px rgb(26 39 61/0.045), 0 6px 16px rgb(26 39 61/0.035);
+  --lens: rgb(255 255 255/0.96);
+  --pop: rgb(252 253 255/0.94);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  background: var(--page);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, Onest, system-ui, sans-serif;
+  letter-spacing: -0.014em;
+}
+[data-web-ui]:is(.dark, [data-theme="dark"]),
+.dark [data-web-ui] {
+  color-scheme: dark;
+  --page: #090a0d;
+  --ink: #f7f8fb;
+  --secondary: #a7abb4;
+  --line: rgb(255 255 255/0.125);
+  --action: #64aeff;
+  --pressed: #16263a;
+  --quiet: #1c1e23;
+  --material: rgb(41 44 51/0.61);
+  --highlight: rgb(255 255 255/0.18);
+  --rim: rgb(255 255 255/0.105);
+  --lift: 0 3px 12px rgb(0 0 0/0.15);
+  --lens: rgb(80 83 92/0.88);
+  --pop: rgb(28 29 34/0.95);
+}
+[data-web-ui]
+  :where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+:where(button[data-web-glass], [data-web-switch] > button) {
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0 1rem;
+}
+:where(button[data-web-glass]:has(> svg:only-child)[aria-label]) {
+  padding: 0;
+}
+[data-web-glass],
+[data-web-switch] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--quiet);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 2px 2px var(--highlight),
+    var(--lift);
+}
+[data-web-glass] {
+  min-width: 44px;
+  min-height: 44px;
+  gap: 0.45rem;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 240ms var(--ease),
+    background-color 170ms,
+    color 170ms;
+}
+[data-web-glass]:is(button:enabled, a[href]):active {
+  transform: scale(0.955);
+  transition-duration: 85ms;
+}
+[data-web-switch] {
+  position: relative;
+  isolation: isolate;
+  padding: 4px;
+  background: #eff1f5;
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 2px 3px rgb(18 25 43/0.036);
+}
+:is(.dark, [data-theme="dark"]) [data-web-switch] {
+  background: var(--quiet);
+}
+[data-web-switch] > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  min-height: 40px;
+  border-radius: 999px;
+  padding-inline: 1.2rem;
+  color: var(--secondary);
+  transition: color 0.18s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+[data-web-switch]
+  > :is(
+    [aria-current]:not([aria-current="false"]),
+    [aria-pressed="true"],
+    [aria-selected="true"]
+  ) {
+  color: var(--ink);
+  background: var(--lens);
+}
+[data-web-switch][data-web-ready] > :is(a, button) {
+  background: transparent;
+}
+[data-web-lens] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  background: var(--lens);
+  box-shadow:
+    inset 0 1.5px 1.5px var(--highlight),
+    inset 0 0 0 0.5px var(--rim),
+    0 1px 5px rgb(16 32 59/0.13);
+}
+dialog[data-web-panel] {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 28px));
+  max-width: 100%;
+  max-height: calc(100% - 40px);
+  max-height: calc(100dvh - 40px);
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  margin: auto;
+  overflow: visible;
+  isolation: isolate;
+}
+dialog[data-web-panel]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--quiet);
+  border-radius: inherit;
+  z-index: -1;
+  box-shadow:
+    inset 0 1px 1px var(--highlight),
+    inset 0 0 0 1px var(--rim),
+    0 24px 80px rgb(0 0 0/0.19);
+}
+dialog[data-web-panel]::backdrop {
+  background: rgb(0 6 18/0.25);
+  transition: opacity 0.22s;
+}
+dialog[data-web-panel][data-web-closing]::backdrop {
+  opacity: 0;
+  transition-delay: 68ms;
+}
+@starting-style {
+  dialog[data-web-panel][open]::backdrop {
+    opacity: 0;
+  }
+}
+[data-web-moving] {
+  visibility: hidden;
+}
+[data-web-body] {
+  box-sizing: border-box;
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  padding: clamp(20px, 4vw, 30px);
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  [data-web-glass] {
+    background: var(--material);
+    -webkit-backdrop-filter: blur(16px) saturate(1.45);
+    backdrop-filter: blur(16px) saturate(1.45);
+  }
+  dialog[data-web-panel]::before {
+    background: var(--pop);
+    -webkit-backdrop-filter: blur(22px) saturate(1.25);
+    backdrop-filter: blur(22px) saturate(1.25);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-web-glass]:is(a[href], button:enabled):hover {
+    color: var(--action);
+    background-color: var(--pressed);
+  }
+  [data-web-switch] > :is(a, button):hover {
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-web-lens] {
+    transition:
+      scale 0.22s var(--ease),
+      box-shadow 0.22s var(--ease);
+  }
+  [data-web-switch]:has(> :is(button, a):active) [data-web-lens] {
+    scale: 1.04 1.07;
+    box-shadow:
+      inset 0 2px 3px var(--highlight),
+      inset 0 0 0 1px var(--rim),
+      0 3px 8px rgb(16 32 59/0.14);
+  }
+}
+@media (pointer: coarse) {
+  [data-web-switch] > :is(a, button) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-web-glass],
+  [data-web-switch] > * {
+    transition: none !important;
+    transform: none;
+  }
+  [data-web-glass]:is(button:enabled, a[href]):active {
+    transform: none;
+  }
+  dialog[data-web-panel]::backdrop {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  [data-web-glass],
+  dialog[data-web-panel]::before {
+    background: var(--quiet);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-web-glass],
+  dialog[data-web-panel]::before,
+  [data-web-lens] {
+    border: 1px solid ButtonText;
+  }
+  [data-web-switch]
+    > :is(
+      [aria-current]:not([aria-current="false"]),
+      [aria-pressed="true"],
+      [aria-selected="true"]
+    ) {
+    text-decoration: underline;
+  }
+}

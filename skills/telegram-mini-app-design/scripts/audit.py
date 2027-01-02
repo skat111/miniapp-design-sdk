@@ -10,6 +10,8 @@ from io import BytesIO
 from pathlib import Path
 from time import monotonic
 
+import website
+
 WEIGHTS = {
     "composition": 20,
     "typography": 15,
@@ -20,6 +22,12 @@ WEIGHTS = {
     "usability": 10,
     "telegram": 5,
 }
+
+
+def review_weights(report):
+    if report and all(row.get("site") for row in report.values()):
+        return {("browser" if k == "telegram" else k): v for k, v in WEIGHTS.items()}
+    return WEIGHTS
 
 
 INSPECT = Path(__file__).with_name("inspect.js").read_text(encoding="utf-8-sig")
@@ -80,7 +88,7 @@ def summary(path):
         raise SystemExit("Unresolved blockers: " + str(review["blockers"]))
     total = 0
     missing = []
-    for key, weight in WEIGHTS.items():
+    for key, weight in review_weights(rows).items():
         entry = review.get(key, {})
         mark = entry.get("points")
         if (
@@ -106,6 +114,11 @@ def summary(path):
 
 
 def predicate(page, kind, value):
+    if kind == "focused":
+        # A skip link and header link can share a destination.
+        return page.locator(value).evaluate_all(
+            "els => els.some(el => el.matches(':focus'))"
+        )
     if kind in ("visible", "hidden"):
         loc = page.locator(value)
         return loc.is_visible() if kind == "visible" else loc.is_hidden()
@@ -143,7 +156,7 @@ def execute(page, steps, item, timeout):
 
     selectors = None
     pending = None
-    checks = ("visible", "hidden", "expect")
+    checks = ("visible", "hidden", "expect", "focused")
     for index, step in enumerate(steps):
         if not isinstance(step, dict) or len(step) != 1:
             raise ValueError("One operation per step")
@@ -165,7 +178,9 @@ def execute(page, steps, item, timeout):
             if pending is not None:
                 pending["result"] = "assertion passed"
                 pending = None
-        elif action in ("tap", "press", "escape", "fill"):
+        elif action in ("tap", "press", "escape", "fill", "back", "forward"):
+            if action in ("back", "forward") and value is not True:
+                raise ValueError(f"{action} expects true")
             if action == "escape" and value is not True:
                 raise ValueError("escape expects true")
             if action == "fill" and not (
@@ -179,7 +194,11 @@ def execute(page, steps, item, timeout):
             explicit = check in checks
             held = explicit and predicate(page, check, nxt[check])
             before = page.evaluate(STATE)
-            if action == "tap":
+            if action == "back":
+                page.go_back()
+            elif action == "forward":
+                page.go_forward()
+            elif action == "tap":
                 loc = page.locator(value)
                 if page.evaluate("navigator.maxTouchPoints>0"):
                     loc.tap()
@@ -350,10 +369,9 @@ def capture(browser, args, html_file, steps, label, width, height, mode):
         "reducedMotion": args.reduced,
         "webglDisabledByFlag": args.no_webgl,
     }
-    mobile = width < 1100
-    # WebKit on Windows cannot reliably use offline file: URLs. Intercept exactly
-    # one local document on an isolated origin. Abort all other requests.
-    virtual = args.engine == "webkit"
+    mobile = width < (1024 if args.site else 1100)
+    # Use a routed origin for website assets and WebKit's file URL limitation.
+    virtual = args.site or args.engine == "webkit"
     page = browser.new_page(
         viewport={"width": width, "height": height},
         is_mobile=mobile,
@@ -365,7 +383,11 @@ def capture(browser, args, html_file, steps, label, width, height, mode):
     )
     page.set_default_timeout(args.timeout)
     page.on("pageerror", lambda e: item["errors"].append(str(e)[:250]))
-    if virtual:
+    start = html_file.as_uri()
+    if args.site:
+        start = website.mount(page, html_file, args.site_root, item)
+    elif virtual:
+        start = "https://mini.test/"
         page.route(
             "**/*",
             lambda route: (
@@ -376,11 +398,19 @@ def capture(browser, args, html_file, steps, label, width, height, mode):
         )
         page.route_web_socket("**/*", lambda ws: ws.close())
     try:
-        page.goto("https://mini.test/" if virtual else html_file.as_uri())
+        page.goto(start)
         page.evaluate("document.fonts.ready")
         selectors = execute(page, steps, item, args.timeout)
         page.wait_for_timeout(450)
-        item.update(page.evaluate(INSPECT, selectors))
+        if args.site:
+            page.evaluate("document.fonts.ready")
+            item.update(page.evaluate(INSPECT, {"website": True}))
+            checks = page.evaluate(website.INSPECT)
+            for key in ("failures", "warnings"):
+                item[key].extend(checks.pop(key))
+            item["browserChecks"] = checks
+        else:
+            item.update(page.evaluate(INSPECT, selectors))
         item["fcpMs"] = page.evaluate(
             "performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null"
         )
@@ -469,6 +499,15 @@ def render_gallery(report):
     b{color:#9e1d26}details{margin-top:12px}summary{cursor:pointer}a{color:inherit}@media(max-width:680px){main{grid-template-columns:1fr}}</style>
     <h1>Mini App Review</h1><p>Compare the two themes. Inspect flags and verify the outcome of every action.</p><main>"""
     ]
+    if report and all(row.get("site") for row in report.values()):
+        gallery[0] = (
+            gallery[0]
+            .replace("Mini App Review", "Website Review")
+            .replace(
+                "Compare the two themes.",
+                "Compare layouts and interaction at each width.",
+            )
+        )
     for label, row in report.items():
         if not re.fullmatch(r"[a-z0-9_-]+", label):
             raise ValueError("Invalid capture label")
@@ -559,12 +598,15 @@ def write_report(folder, report):
     )
     (folder / "index.html").write_text(render_gallery(report), encoding="utf8")
     template = {
-        **{k: {"max": v, "points": None, "evidence": ""} for k, v in WEIGHTS.items()},
+        **{
+            k: {"max": v, "points": None, "evidence": ""}
+            for k, v in review_weights(report).items()
+        },
         "run": digest(results.read_bytes()),
         "visual": "",
         "interaction": "",
         "triage": "",
-        "realClient": "",
+        **({} if "browser" in review_weights(report) else {"realClient": ""}),
         "blockers": [],
     }
     name = "review.json"
@@ -607,10 +649,13 @@ def run(args):
     args.build = digest(args.html.read_bytes())
     report = {}
     sizes = [PROFILES[1]] if args.quick else PROFILES + (EXTRA if args.matrix else [])
+    if args.site:
+        sizes = website.profiles(args)
+    themes = ("light", "dark") if args.theme == "both" else (args.theme,)
     check_output(args, flows, sizes)
-    if args.engine == "webkit" and not hasattr(Page, "route_web_socket"):
+    if (args.site or args.engine == "webkit") and not hasattr(Page, "route_web_socket"):
         raise SystemExit(
-            "WebKit requires Python Playwright with WebSocket routing support."
+            "This review requires Python Playwright with WebSocket routing support."
         )
     with sync_playwright() as pw:
         try:
@@ -625,7 +670,7 @@ def run(args):
         for width, height in sizes:
             for flow, steps in flows.items():
                 key = f"{flow}-{width}-"
-                for mode in ("light", "dark"):
+                for mode in themes:
                     label = key + mode
                     report[label] = capture(
                         browser,
@@ -637,8 +682,9 @@ def run(args):
                         height,
                         mode,
                     )
-                pair(report[key + "light"], report[key + "dark"])
-                for mode in ("light", "dark"):
+                if len(themes) == 2:
+                    pair(report[key + "light"], report[key + "dark"])
+                for mode in themes:
                     row = report[key + mode]
                     print(
                         key + mode,
@@ -662,6 +708,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("html", nargs="?", type=Path)
     p.add_argument("--out", type=Path)
+    p.add_argument(
+        "--site", action="store_true", help="Review an ordinary browser website"
+    )
+    p.add_argument(
+        "--site-root", type=Path, help="Local public static output folder for --site"
+    )
+    p.add_argument(
+        "--theme",
+        choices=("light", "dark", "both"),
+        help="System preference for --site",
+    )
     p.add_argument("--flows", type=Path)
     profile = p.add_mutually_exclusive_group()
     profile.add_argument("--quick", action="store_true")
@@ -674,6 +731,8 @@ if __name__ == "__main__":
     p.add_argument("--no-webgl", action="store_true")
     p.add_argument("--score", type=Path)
     args = p.parse_args()
+    if not args.site and (args.site_root or args.theme):
+        p.error("--theme and --site-root require --site")
     if args.score:
         summary(args.score)
     elif (
@@ -686,4 +745,13 @@ if __name__ == "__main__":
     elif args.timeout < 1 or args.engine == "webkit" and args.no_webgl:
         p.error("Use a positive timeout and select Chromium for --no-webgl")
     else:
+        args.theme = args.theme or ("light" if args.site else "both")
+        if args.site_root:
+            args.site_root = args.site_root.resolve()
+            if not args.site_root.is_dir() or not args.html.resolve().is_relative_to(
+                args.site_root
+            ):
+                p.error("Use a static output folder containing the entry HTML file")
+            if args.out.resolve().is_relative_to(args.site_root):
+                p.error("Choose --out outside the public static site folder")
         run(args)

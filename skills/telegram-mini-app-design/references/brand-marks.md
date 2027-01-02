@@ -16,5 +16,5 @@ An invented product name in a demo does not require an invented logo. When the h
 
 - Use an approved symbol at roughly 16–20 CSS px beside a price. Keep the original aspect ratio, clear space and colors. Use an approved light or dark variant where necessary. Preserve the third-party mark’s original colors. Choose the app’s [accent](accent.md) independently. A payment provider’s color should never silently become the app’s visual identity.
 - Pair a currency mark with an accessible text equivalent such as the ticker. Avoid reading the symbol twice. Keep totals and confirmation amounts explicit.
-- Use Heroicons for ordinary actions. Keep logos free of invented glass borders, emoji, crowns, glow, bevels and extra badges. Avoid suggesting a partnership, verified status or live integration.
-- Inspect both rendered themes at phone size. Confirm that small details survive, the amount stays aligned and the correct asset remains visible offline.
+- Use Heroicons for Mini App actions. On websites keep the established icon family. Keep logos free of invented glass borders, emoji, crowns, glow, bevels and extra badges. Avoid suggesting a partnership, verified status or live integration.
+- Inspect each supported theme at actual display sizes. For Mini Apps include both themes at phone size. Confirm that small details survive, the amount stays aligned and the correct asset remains visible offline.

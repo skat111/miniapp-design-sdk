@@ -1,0 +1,106 @@
+/* The hit boxes never move. The group owns the surface, buttons own input. */
+[data-drops] {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-block: 32px;
+  --drop-base: #1666d4;
+}
+[data-drops="glass"] {
+  --drop-base: #292a32;
+  gap: 12px;
+}
+[data-drops="story"] {
+  --drop-base: #252527;
+  gap: 7px;
+}
+[data-drops] > [data-drop-blue] {
+  --drop-color: #0088fc;
+}
+[data-drops] > :is(button, [data-drop-fixed]) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--drop-color, var(--drop-base));
+  color: #fff;
+  font: inherit;
+}
+[data-drops] > button {
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+[data-drops][data-drops-axis="free"] > button {
+  touch-action: pinch-zoom;
+}
+[data-drops] > button:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+[data-drops] > button:focus-visible {
+  outline: 2px solid var(--drop-focus, Highlight);
+  outline-offset: 3px;
+}
+[data-drops] > button > * {
+  pointer-events: none;
+  translate: var(--drop-x, 0px) var(--drop-y, 0px);
+}
+[data-drops-renderer] > :is(button, [data-drop-fixed]) {
+  background: transparent;
+}
+[data-drops] > [data-drops-layer],
+[data-drops] > [data-drops-defs] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-drops] > [data-drops-layer] {
+  width: 100%;
+  height: 100%;
+}
+[data-drops] > [data-drops-defs] {
+  width: 0;
+  height: 0;
+}
+[data-drops-layer] > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+}
+[data-drops="glass"][data-drops-renderer="svg"] > [data-drops-layer] {
+  opacity: 0.72;
+}
+[data-drops]:not([data-drops-renderer]) > button:enabled:active {
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-drops] > button:enabled:active {
+    opacity: 0.7;
+  }
+}
+@media (forced-colors: active) {
+  [data-drops] > :is(button, [data-drop-fixed]) {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  [data-drops] > [data-drops-layer] {
+    display: none;
+  }
+}

@@ -16,6 +16,7 @@ TESTS = (
     "checklist",
     "context",
     "detail",
+    "drops",
     "feedback",
     "flow",
     "grow",
@@ -25,6 +26,7 @@ TESTS = (
     "sheet",
     "theme",
     "viewport",
+    "web",
 )
 
 
@@ -52,6 +54,15 @@ def validate():
 
     # Check case as well as existence, including on case-insensitive filesystems.
     files = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file()}
+    for guide in ("mini-app", "website"):
+        check(f"](references/{guide}.md)" in text, "Missing mode entry " + guide)
+    for key in (
+        "scripts/website.py",
+        "scripts/inspect_site.js",
+        "scripts/test_website.py",
+        "references/website-checks.md",
+    ):
+        check(key in files, "Missing website file " + key)
     for test in TESTS:
         for key in (
             f"scripts/test_{test}.py",
@@ -183,7 +194,7 @@ def main():
         engine = getattr(pw, args.browser)
         if not Path(engine.executable_path).is_file():
             raise SystemExit(f"Run python -m playwright install {args.browser}")
-    for test in TESTS:
+    for test in (*TESTS, "website"):
         path = ROOT / "scripts" / f"test_{test}.py"
         result = subprocess.run(
             [sys.executable, "-B", str(path), "--engine", args.browser], check=False
